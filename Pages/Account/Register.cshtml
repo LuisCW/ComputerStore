@@ -13,16 +13,16 @@
                         <i class="fas fa-user-plus me-2"></i>
                         Crear Cuenta Nueva
                     </h2>
-                    <p class="mb-0 mt-2 opacity-75">Únete a la familia CompuHiperMegaRed</p>
+                    <p class="mb-0 mt-2 opacity-75">Ãšnete a la familia CompuHiperMegaRed</p>
                 </div>
                 <div class="card-body p-5">
                     <form id="registerForm" method="post">
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-                        <!-- Información Personal -->
+                        <!-- InformaciÃ³n Personal -->
                         <div class="mb-4">
                             <h5 class="text-primary border-bottom pb-2">
-                                <i class="fas fa-user me-2"></i>Información Personal
+                                <i class="fas fa-user me-2"></i>InformaciÃ³n Personal
                             </h5>
                             <div class="row g-3">
                                 <div class="col-md-6">
@@ -37,12 +37,12 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label asp-for="Input.PrimerApellido" class="form-label fw-bold">Primer Apellido *</label>
-                                    <input asp-for="Input.PrimerApellido" class="form-control" placeholder="García" />
+                                    <input asp-for="Input.PrimerApellido" class="form-control" placeholder="GarcÃ­a" />
                                     <span asp-validation-for="Input.PrimerApellido" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-6">
                                     <label asp-for="Input.SegundoApellido" class="form-label fw-bold">Segundo Apellido</label>
-                                    <input asp-for="Input.SegundoApellido" class="form-control" placeholder="López" />
+                                    <input asp-for="Input.SegundoApellido" class="form-control" placeholder="LÃ³pez" />
                                     <span asp-validation-for="Input.SegundoApellido" class="text-danger small"></span>
                                 </div>
                             </div>
@@ -58,8 +58,8 @@
                                     <label asp-for="Input.TipoDocumento" class="form-label fw-bold">Tipo de Documento *</label>
                                     <select asp-for="Input.TipoDocumento" class="form-select">
                                         <option value="">Seleccionar...</option>
-                                        <option value="CC">Cédula de Ciudadanía</option>
-                                        <option value="CE">Cédula de Extranjería</option>
+                                        <option value="CC">CÃ©dula de CiudadanÃ­a</option>
+                                        <option value="CE">CÃ©dula de ExtranjerÃ­a</option>
                                         <option value="PP">Pasaporte</option>
                                         <option value="TI">Tarjeta de Identidad</option>
                                         <option value="NIT">NIT</option>
@@ -67,46 +67,46 @@
                                     <span asp-validation-for="Input.TipoDocumento" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-8">
-                                    <label asp-for="Input.NumeroDocumento" class="form-label fw-bold">Número de Documento *</label>
+                                    <label asp-for="Input.NumeroDocumento" class="form-label fw-bold">NÃºmero de Documento *</label>
                                     <input asp-for="Input.NumeroDocumento" class="form-control" placeholder="12345678" />
                                     <span asp-validation-for="Input.NumeroDocumento" class="text-danger small"></span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Información de Contacto -->
+                        <!-- InformaciÃ³n de Contacto -->
                         <div class="mb-4">
                             <h5 class="text-primary border-bottom pb-2">
-                                <i class="fas fa-phone me-2"></i>Información de Contacto
+                                <i class="fas fa-phone me-2"></i>InformaciÃ³n de Contacto
                             </h5>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label asp-for="Input.Email" class="form-label fw-bold">Correo Electrónico *</label>
+                                    <label asp-for="Input.Email" class="form-label fw-bold">Correo ElectrÃ³nico *</label>
                                     <input asp-for="Input.Email" class="form-control" placeholder="tu@email.com" />
                                     <span asp-validation-for="Input.Email" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-6">
-                                    <label asp-for="Input.PhoneNumber" class="form-label fw-bold">Teléfono *</label>
+                                    <label asp-for="Input.PhoneNumber" class="form-label fw-bold">TelÃ©fono *</label>
                                     <input asp-for="Input.PhoneNumber" class="form-control" placeholder="300 123 4567" />
                                     <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Dirección de Envío -->
+                        <!-- DirecciÃ³n de EnvÃ­o -->
                         <div class="mb-4">
                             <h5 class="text-primary border-bottom pb-2">
-                                <i class="fas fa-map-marker-alt me-2"></i>Dirección de Envío
+                                <i class="fas fa-map-marker-alt me-2"></i>DirecciÃ³n de EnvÃ­o
                             </h5>
                             <div class="row g-3">
                                 <div class="col-12">
-                                    <label asp-for="Input.Direccion" class="form-label fw-bold">Dirección Principal *</label>
+                                    <label asp-for="Input.Direccion" class="form-label fw-bold">DirecciÃ³n Principal *</label>
                                     <input asp-for="Input.Direccion" class="form-control" placeholder="Calle 123 #45-67" />
                                     <span asp-validation-for="Input.Direccion" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-4">
                                     <label asp-for="Input.Ciudad" class="form-label fw-bold">Ciudad *</label>
-                                    <input asp-for="Input.Ciudad" class="form-control" placeholder="Bogotá" />
+                                    <input asp-for="Input.Ciudad" class="form-control" placeholder="BogotÃ¡" />
                                     <span asp-validation-for="Input.Ciudad" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-4">
@@ -115,12 +115,12 @@
                                     <span asp-validation-for="Input.Departamento" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label asp-for="Input.CodigoPostal" class="form-label fw-bold">Código Postal *</label>
+                                    <label asp-for="Input.CodigoPostal" class="form-label fw-bold">CÃ³digo Postal *</label>
                                     <input asp-for="Input.CodigoPostal" class="form-control" placeholder="110221" />
                                     <span asp-validation-for="Input.CodigoPostal" class="text-danger small"></span>
                                 </div>
                                 <div class="col-12">
-                                    <label asp-for="Input.DireccionSecundaria" class="form-label fw-bold">Dirección Adicional (Opcional)</label>
+                                    <label asp-for="Input.DireccionSecundaria" class="form-label fw-bold">DirecciÃ³n Adicional (Opcional)</label>
                                     <input asp-for="Input.DireccionSecundaria" class="form-control" placeholder="Apartamento, conjunto, etc." />
                                     <span asp-validation-for="Input.DireccionSecundaria" class="text-danger small"></span>
                                 </div>
@@ -132,16 +132,16 @@
                             </div>
                         </div>
 
-                        <!-- Contraseña -->
+                        <!-- ContraseÃ±a -->
                         <div class="mb-4">
                             <h5 class="text-primary border-bottom pb-2">
-                                <i class="fas fa-lock me-2"></i>Contraseña de Acceso
+                                <i class="fas fa-lock me-2"></i>ContraseÃ±a de Acceso
                             </h5>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label asp-for="Input.Password" class="form-label fw-bold">Contraseña *</label>
+                                    <label asp-for="Input.Password" class="form-label fw-bold">ContraseÃ±a *</label>
                                     <div class="input-group">
-                                        <input asp-for="Input.Password" class="form-control" type="password" placeholder="Mínimo 6 caracteres" />
+                                        <input asp-for="Input.Password" class="form-control" type="password" placeholder="MÃ­nimo 6 caracteres" />
                                         <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                                             <i class="fas fa-eye" id="eyeIcon"></i>
                                         </button>
@@ -149,9 +149,9 @@
                                     <span asp-validation-for="Input.Password" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-6">
-                                    <label asp-for="Input.ConfirmPassword" class="form-label fw-bold">Confirmar Contraseña *</label>
+                                    <label asp-for="Input.ConfirmPassword" class="form-label fw-bold">Confirmar ContraseÃ±a *</label>
                                     <div class="input-group">
-                                        <input asp-for="Input.ConfirmPassword" class="form-control" type="password" placeholder="Repetir contraseña" />
+                                        <input asp-for="Input.ConfirmPassword" class="form-control" type="password" placeholder="Repetir contraseÃ±a" />
                                         <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
                                             <i class="fas fa-eye" id="eyeIconConfirm"></i>
                                         </button>
@@ -161,12 +161,12 @@
                             </div>
                         </div>
 
-                        <!-- Términos y Condiciones -->
+                        <!-- TÃ©rminos y Condiciones -->
                         <div class="mb-4">
                             <div class="form-check">
                                 <input asp-for="Input.AceptaTerminos" class="form-check-input" />
                                 <label asp-for="Input.AceptaTerminos" class="form-check-label">
-                                    Acepto los <a href="/Privacy" target="_blank">términos y condiciones</a> y las políticas de privacidad *
+                                    Acepto los <a href="/Privacy" target="_blank">tÃ©rminos y condiciones</a> y las polÃ­ticas de privacidad *
                                 </label>
                                 <span asp-validation-for="Input.AceptaTerminos" class="text-danger small d-block"></span>
                             </div>
@@ -181,9 +181,9 @@
                         </div>
 
                         <div class="text-center">
-                            <p class="text-muted">¿Ya tienes una cuenta?</p>
+                            <p class="text-muted">Â¿Ya tienes una cuenta?</p>
                             <a class="btn btn-outline-primary" asp-page="./Login">
-                                <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                <i class="fas fa-sign-in-alt me-2"></i>Iniciar SesiÃ³n
                             </a>
                         </div>
                     </form>
@@ -257,7 +257,7 @@
             const documentInput = document.getElementById('Input_NumeroDocumento');
             if (documentInput) {
                 documentInput.addEventListener('input', function(e) {
-                    // Solo permitir números
+                    // Solo permitir nÃºmeros
                     e.target.value = e.target.value.replace(/\D/g, '');
                 });
             }

@@ -30,7 +30,7 @@
 <div class="card shadow">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">
-            <i class="fas fa-info-circle me-2"></i>InformaciÛn del Producto
+            <i class="fas fa-info-circle me-2"></i>Informaci√≥n del Producto
         </h6>
     </div>
     <div class="card-body">
@@ -43,11 +43,11 @@
             <input asp-for="Product.StockMinimo" type="hidden" />
             <input asp-for="Product.SKU" type="hidden" />
             
-            <!-- InformaciÛn B·sica -->
+            <!-- Informaci√≥n B√°sica -->
             <div class="row mb-4">
                 <div class="col-12">
                     <h5 class="text-primary border-bottom pb-2">
-                        <i class="fas fa-tag me-2"></i>InformaciÛn B·sica
+                        <i class="fas fa-tag me-2"></i>Informaci√≥n B√°sica
                     </h5>
                 </div>
                 <div class="col-md-6">
@@ -66,12 +66,12 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Category" class="form-label">CategorÌa *</label>
+                        <label asp-for="Product.Category" class="form-label">Categor√≠a *</label>
                         <select asp-for="Product.Category" class="form-select" required onchange="toggleSpecifications()">
-                            <option value="">Seleccione una categorÌa</option>
+                            <option value="">Seleccione una categor√≠a</option>
                             <option value="Laptops">Laptops</option>
                             <option value="Computadores">Computadores</option>
-                            <option value="PerifÈricos">PerifÈricos</option>
+                            <option value="Perif√©ricos">Perif√©ricos</option>
                             <option value="Monitores">Monitores</option>
                             <option value="Componentes">Componentes</option>
                             <option value="Accesorios">Accesorios</option>
@@ -81,7 +81,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Price" class="form-label">?? Precio de Venta *</label>
+                        <label asp-for="Product.Price" class="form-label">Precio de Venta *</label>
                         <div class="input-group">
                             <span class="input-group-text">$</span>
                             <input asp-for="Product.Price" type="number" step="0.01" class="form-control" required />
@@ -91,12 +91,12 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.PrecioCompra" class="form-label">?? Precio Mayorista</label>
+                        <label asp-for="Product.PrecioCompra" class="form-label">Precio Mayorista</label>
                         <div class="input-group">
                             <span class="input-group-text">$</span>
                             <input asp-for="Product.PrecioCompra" type="number" step="0.01" class="form-control" />
                         </div>
-                        <small class="text-muted">Costo de reposiciÛn/compra al proveedor</small>
+                        <small class="text-muted">Costo de reposici√≥n/compra al proveedor</small>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -124,24 +124,24 @@
                             <option value="Gaming">Gaming</option>
                             <option value="Oficina">Oficina</option>
                             <option value="Profesional">Profesional</option>
-                            <option value="B·sico">B·sico</option>
+                            <option value="B√°sico">B√°sico</option>
                             <option value="Premium">Premium</option>
                         </select>
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Description" class="form-label">DescripciÛn</label>
+                        <label asp-for="Product.Description" class="form-label">Descripci√≥n</label>
                         <textarea asp-for="Product.Description" class="form-control" rows="3"></textarea>
                     </div>
                 </div>
                 
-                <!-- ?? GESTI”N DE M⁄LTIPLES IM¡GENES -->
+                <!-- ?? GESTI√ìN DE M√öLTIPLES IM√ÅGENES -->
                 <div class="col-12">
                     <div class="row">
                         <div class="col-md-6">
                             <h6 class="text-primary mb-3">
-                                <i class="fas fa-images me-2"></i>Im·genes Actuales
+                                <i class="fas fa-images me-2"></i>Im√°genes Actuales
                             </h6>
                             
                             @if (Model.ProductImages.Any())
@@ -161,7 +161,7 @@
                                                         </button>
                                                         <button type="submit" formaction="?handler=DeleteImage" formmethod="post"
                                                                 name="imageId" value="@image.Id" class="btn btn-sm btn-danger" title="Eliminar"
-                                                                onclick="return confirm('øEliminar esta imagen?')">
+                                                                onclick="return confirm('¬øEliminar esta imagen?')">
                                                             <i class="fas fa-trash"></i>
                                                         </button>
                                                     </div>
@@ -176,27 +176,27 @@
                             {
                                 <div class="alert alert-info">
                                     <i class="fas fa-info-circle me-2"></i>
-                                    No hay im·genes para este producto.
+                                    No hay im√°genes para este producto.
                                 </div>
                             }
                         </div>
                         
                         <div class="col-md-6">
                             <h6 class="text-primary mb-3">
-                                <i class="fas fa-upload me-2"></i>Subir Nuevas Im·genes
+                                <i class="fas fa-upload me-2"></i>Subir Nuevas Im√°genes
                             </h6>
                             
                             <div class="form-group mb-3">
-                                <label for="imageFiles" class="form-label">Seleccionar Im·genes</label>
+                                <label for="imageFiles" class="form-label">Seleccionar Im√°genes</label>
                                 <input type="file" asp-for="Product.ImageFiles" multiple accept="image/*" 
                                        class="form-control" id="imageFiles" onchange="previewNewImages(this)">
                                 <div class="form-text">
-                                    Selecciona m˙ltiples im·genes (JPG, PNG, WebP). 
-                                    <strong>M·ximo 10MB por imagen.</strong>
+                                    Selecciona m√∫ltiples im√°genes (JPG, PNG, WebP). 
+                                    <strong>M√°ximo 10MB por imagen.</strong>
                                 </div>
                             </div>
                             
-                            <!-- Vista previa de nuevas im·genes -->
+                            <!-- Vista previa de nuevas im√°genes -->
                             <div id="newImagePreviewContainer" class="row g-2 mb-3" style="display: none;"></div>
                             
                             <!-- Placeholder -->
@@ -204,7 +204,7 @@
                                  style="height: 120px; border: 2px dashed #dee2e6; border-radius: 8px;">
                                 <div class="text-center text-muted">
                                     <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
-                                    <br>Arrastra im·genes aquÌ o haz clic en "Seleccionar"
+                                    <br>Arrastra im√°genes aqu√≠ o haz clic en "Seleccionar"
                                 </div>
                             </div>
                         </div>
@@ -239,7 +239,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.TarjetaGrafica" class="form-label">Tarjeta Gr·fica</label>
+                        <label asp-for="Product.TarjetaGrafica" class="form-label">Tarjeta Gr√°fica</label>
                         <input asp-for="Product.TarjetaGrafica" class="form-control" placeholder="Ej: NVIDIA RTX 4070 12GB" />
                     </div>
                 </div>
@@ -257,11 +257,11 @@
                 </div>
             </div>
 
-            <!-- Especificaciones para PerifÈricos -->
+            <!-- Especificaciones para Perif√©ricos -->
             <div id="specs-perifericos" class="row mb-4" style="display: none;">
                 <div class="col-12">
                     <h5 class="text-info border-bottom pb-2">
-                        <i class="fas fa-mouse me-2"></i>Especificaciones de PerifÈricos
+                        <i class="fas fa-mouse me-2"></i>Especificaciones de Perif√©ricos
                     </h5>
                 </div>
                 <!-- Mouse -->
@@ -295,14 +295,14 @@
                     </div>
                     <div class="col-md-4">
                         <div class="form-group mb-3">
-                            <label asp-for="Product.Retroiluminacion" class="form-label">RetroiluminaciÛn</label>
+                            <label asp-for="Product.Retroiluminacion" class="form-label">Retroiluminaci√≥n</label>
                             <input asp-for="Product.Retroiluminacion" class="form-control" placeholder="Ej: RGB por tecla" />
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group mb-3">
                             <label asp-for="Product.Layout" class="form-label">Layout</label>
-                            <input asp-for="Product.Layout" class="form-control" placeholder="Ej: EspaÒol" />
+                            <input asp-for="Product.Layout" class="form-control" placeholder="Ej: Espa√±ol" />
                         </div>
                     </div>
                 </div>
@@ -317,7 +317,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Resolucion" class="form-label">ResoluciÛn</label>
+                        <label asp-for="Product.Resolucion" class="form-label">Resoluci√≥n</label>
                         <input asp-for="Product.Resolucion" class="form-control" placeholder="Ej: 2560 x 1440 (QHD)" />
                     </div>
                 </div>
@@ -356,13 +356,13 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Garantia" class="form-label">GarantÌa</label>
-                        <input asp-for="Product.Garantia" class="form-control" placeholder="Ej: 2 aÒos" />
+                        <label asp-for="Product.Garantia" class="form-label">Garant√≠a</label>
+                        <input asp-for="Product.Garantia" class="form-control" placeholder="Ej: 2 a√±os" />
                     </div>
                 </div>
             </div>
 
-            <!-- ?? SECCI”N DE DESCUENTOS -->
+            <!-- ?? SECCI√ìN DE DESCUENTOS -->
             <div class="row mb-4">
                 <div class="col-12">
                     <h5 class="text-danger border-bottom pb-2">
@@ -374,10 +374,10 @@
                         <input asp-for="Product.TieneDescuento" class="form-check-input" type="checkbox" 
                                id="tieneDescuentoSwitch" onchange="toggleDescuentoFields()">
                         <label class="form-check-label" for="tieneDescuentoSwitch">
-                            <strong>øAplicar descuento a este producto?</strong>
+                            <strong>¬øAplicar descuento a este producto?</strong>
                         </label>
                     </div>
-                    <small class="text-muted">Activa esta opciÛn para ofrecer un descuento temporal en este producto</small>
+                    <small class="text-muted">Activa esta opci√≥n para ofrecer un descuento temporal en este producto</small>
                 </div>
                 
                 <!-- Campos de descuento -->
@@ -404,7 +404,7 @@
                                 </label>
                                 <input asp-for="Product.FechaInicioDescuento" type="datetime-local" 
                                        class="form-control" id="fechaInicioDescuento">
-                                <small class="text-muted">Opcional: dÈjalo vacÌo para que inicie ahora</small>
+                                <small class="text-muted">Opcional: d√©jalo vac√≠o para que inicie ahora</small>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -414,7 +414,7 @@
                                 </label>
                                 <input asp-for="Product.FechaFinDescuento" type="datetime-local" 
                                        class="form-control" id="fechaFinDescuento">
-                                <small class="text-muted">Opcional: dÈjalo vacÌo para descuento permanente</small>
+                                <small class="text-muted">Opcional: d√©jalo vac√≠o para descuento permanente</small>
                             </div>
                         </div>
                     </div>
@@ -490,14 +490,14 @@
             document.getElementById('mouse-specs').style.display = 'none';
             document.getElementById('keyboard-specs').style.display = 'none';
             
-            // Mostrar especificaciones seg˙n categorÌa
+            // Mostrar especificaciones seg√∫n categor√≠a
             if (category === 'laptops' || category === 'computadores') {
                 document.getElementById('specs-laptops').style.display = 'block';
-            } else if (category === 'perifÈricos') {
+            } else if (category === 'perif√©ricos') {
                 document.getElementById('specs-perifericos').style.display = 'block';
                 
-                // Detectar tipo de perifÈrico
-                if (productName.includes('mouse') || productName.includes('ratÛn')) {
+                // Detectar tipo de perif√©rico
+                if (productName.includes('mouse') || productName.includes('rat√≥n')) {
                     document.getElementById('mouse-specs').style.display = 'block';
                 } else if (productName.includes('teclado') || productName.includes('keyboard')) {
                     document.getElementById('keyboard-specs').style.display = 'block';
@@ -569,7 +569,7 @@
             }
         }
         
-        // ?? FUNCI”N PARA VISTA PREVIA DE NUEVAS IM¡GENES
+        // ?? FUNCI√ìN PARA VISTA PREVIA DE NUEVAS IM√ÅGENES
         function previewNewImages(input) {
             const container = document.getElementById('newImagePreviewContainer');
             const placeholder = document.getElementById('uploadPlaceholder');
@@ -630,7 +630,7 @@
             previewNewImages(input);
         }
         
-        // Drag & Drop para im·genes
+        // Drag & Drop para im√°genes
         function setupDragAndDrop() {
             const placeholder = document.getElementById('uploadPlaceholder');
             const fileInput = document.getElementById('imageFiles');
@@ -661,7 +661,7 @@
             });
         }
         
-        // Llamar al cargar la p·gina
+        // Llamar al cargar la p√°gina
         document.addEventListener('DOMContentLoaded', function() {
             toggleSpecifications();
             setupDragAndDrop();
@@ -678,10 +678,10 @@
                 porcentajeInput.addEventListener('input', calcularDescuentoPreview);
             }
             
-            // TambiÈn al cambiar el nombre del producto
+            // Tambi√©n al cambiar el nombre del producto
             document.getElementById('Product_Name').addEventListener('input', toggleSpecifications);
             
-            // Mostrar alertas de Èxito/error si existen
+            // Mostrar alertas de √©xito/error si existen
             @if (TempData["SuccessMessage"] != null)
             {
                 <text>

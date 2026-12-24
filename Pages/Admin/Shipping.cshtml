@@ -1,14 +1,14 @@
 @page
 @model ComputerStore.Pages.Admin.ShippingModel
 @{
-    ViewData["Title"] = "GestiÛn de EnvÌos";
+    ViewData["Title"] = "Gesti√≥n de Env√≠os";
     Layout = "_AdminLayout";
 }
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">
         <i class="fas fa-shipping-fast me-2"></i>
-        GestiÛn de EnvÌos
+        Gesti√≥n de Env√≠os
     </h1>
     <div>
         <div class="dropdown d-inline-block me-2">
@@ -17,10 +17,10 @@
             </button>
             <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="#" onclick="exportarEnviosFiltrados()">
-                    <i class="fas fa-list me-2"></i>Lista de EnvÌos
+                    <i class="fas fa-list me-2"></i>Lista de Env√≠os
                 </a></li>
                 <li><a class="dropdown-item" href="#" onclick="exportarAnalisisEnvios()">
-                    <i class="fas fa-chart-bar me-2"></i>An·lisis y EstadÌsticas
+                    <i class="fas fa-chart-bar me-2"></i>An√°lisis y Estad√≠sticas
                 </a></li>
             </ul>
         </div>
@@ -49,14 +49,14 @@
     </div>
 }
 
-<!-- EstadÌsticas Mejoradas -->
+<!-- Estad√≠sticas Mejoradas -->
 <div class="row mb-4">
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-primary shadow h-100 py-2">
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total EnvÌos</div>
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Env√≠os</div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalEnvios</div>
                     </div>
                     <div class="col-auto">
@@ -72,7 +72,7 @@
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">En PreparaciÛn</div>
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">En Preparaci√≥n</div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.EnviosEnPreparacion</div>
                     </div>
                     <div class="col-auto">
@@ -88,7 +88,7 @@
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">En Tr·nsito</div>
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">En Tr√°nsito</div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.EnviosEnTransito</div>
                     </div>
                     <div class="col-auto">
@@ -120,18 +120,18 @@
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">
-            <i class="fas fa-filter me-2"></i>Filtros de B˙squeda
+            <i class="fas fa-filter me-2"></i>Filtros de B√∫squeda
         </h6>
     </div>
     <div class="card-body">
         <form method="get" class="row g-3" id="filtrosForm">
             <div class="col-md-3">
-                <label for="filtroBusqueda" class="form-label">?? Buscar</label>
+                <label for="filtroBusqueda" class="form-label">Buscar</label>
                 <input type="text" class="form-control" name="filtroBusqueda" id="filtroBusqueda" 
-                       value="@Model.FiltroBusqueda" placeholder="GuÌa, TransactionID, producto...">
+                       value="@Model.FiltroBusqueda" placeholder="Gu√≠a, TransactionID, producto...">
             </div>
             <div class="col-md-3">
-                <label for="filtroUsuario" class="form-label">?? Usuario</label>
+                <label for="filtroUsuario" class="form-label">Usuario</label>
                 <select name="filtroUsuario" id="filtroUsuario" class="form-select">
                     <option value="">Todos los usuarios</option>
                     @foreach (var usuario in Model.Usuarios)
@@ -143,14 +143,14 @@
                 </select>
             </div>
             <div class="col-md-3">
-                <label for="filtroEstado" class="form-label">?? Estado</label>
+                <label for="filtroEstado" class="form-label">Estado</label>
                 <select name="filtroEstado" id="filtroEstado" class="form-select">
                     <option value="">Todos los estados</option>
                     <option value="PREPARANDO" selected="@(Model.FiltroEstado == "PREPARANDO")">? Preparando</option>
-                    <option value="RECOLECTADO" selected="@(Model.FiltroEstado == "RECOLECTADO")">?? Recolectado</option>
-                    <option value="EN_CENTRO_DISTRIBUCION" selected="@(Model.FiltroEstado == "EN_CENTRO_DISTRIBUCION")">?? En Centro</option>
-                    <option value="EN_TRANSITO" selected="@(Model.FiltroEstado == "EN_TRANSITO")">?? En Tr·nsito</option>
-                    <option value="EN_RUTA_ENTREGA" selected="@(Model.FiltroEstado == "EN_RUTA_ENTREGA")">??? En Ruta</option>
+                    <option value="RECOLECTADO" selected="@(Model.FiltroEstado == "RECOLECTADO")">Recolectado</option>
+                    <option value="EN_CENTRO_DISTRIBUCION" selected="@(Model.FiltroEstado == "EN_CENTRO_DISTRIBUCION")">En Centro</option>
+                    <option value="EN_TRANSITO" selected="@(Model.FiltroEstado == "EN_TRANSITO")">En Tr√°nsito</option>
+                    <option value="EN_RUTA_ENTREGA" selected="@(Model.FiltroEstado == "EN_RUTA_ENTREGA")">En Ruta</option>
                     <option value="ENTREGADO" selected="@(Model.FiltroEstado == "ENTREGADO")">? Entregado</option>
                 </select>
             </div>
@@ -160,11 +160,11 @@
                 </button>
             </div>
             <div class="col-md-6">
-                <label for="fechaInicio" class="form-label">?? Fecha Inicio</label>
+                <label for="fechaInicio" class="form-label">Fecha Inicio</label>
                 <input type="date" class="form-control" name="fechaInicio" id="fechaInicio" value="@Model.FiltroFechaInicio?.ToString("yyyy-MM-dd")">
             </div>
             <div class="col-md-6">
-                <label for="fechaFin" class="form-label">?? Fecha Fin</label>
+                <label for="fechaFin" class="form-label">Fecha Fin</label>
                 <input type="date" class="form-control" name="fechaFin" id="fechaFin" value="@Model.FiltroFechaFin?.ToString("yyyy-MM-dd")">
             </div>
         </form>
@@ -179,11 +179,11 @@
     </div>
 </div>
 
-<!-- Lista de EnvÌos Mejorada -->
+<!-- Lista de Env√≠os Mejorada -->
 <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex justify-content-between align-items-center">
         <h6 class="m-0 font-weight-bold text-primary">
-            <i class="fas fa-list me-2"></i>Lista de EnvÌos (@Model.Envios.Count envÌos)
+            <i class="fas fa-list me-2"></i>Lista de Env√≠os (@Model.Envios.Count env√≠os)
         </h6>
         <div>
             <button class="btn btn-sm btn-outline-success" onclick="actualizarTodosLosEnvios()">
@@ -198,7 +198,7 @@
                 <table class="table table-bordered admin-table" id="enviosTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
-                            <th>GuÌa</th>
+                            <th>Gu√≠a</th>
                             <th>Usuario</th>
                             <th>Producto</th>
                             <th>Valor</th>
@@ -345,7 +345,7 @@
                                             <form method="post" asp-page-handler="EliminarEnvio" class="d-inline" 
                                                   onsubmit="return confirmarEliminacion('@envio.NumeroGuia')">
                                                 <input type="hidden" name="numeroGuia" value="@envio.NumeroGuia" />
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar envÌo">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar env√≠o">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
@@ -362,23 +362,23 @@
         {
             <div class="text-center py-5">
                 <i class="fas fa-inbox fa-4x text-gray-400 mb-3"></i>
-                <h5 class="text-muted">No se encontraron envÌos</h5>
-                <p class="text-muted">No hay envÌos que coincidan con los filtros aplicados.</p>
+                <h5 class="text-muted">No se encontraron env√≠os</h5>
+                <p class="text-muted">No hay env√≠os que coincidan con los filtros aplicados.</p>
                 <a href="/Admin/Shipping" class="btn btn-outline-primary">
-                    <i class="fas fa-refresh me-2"></i>Ver todos los envÌos
+                    <i class="fas fa-refresh me-2"></i>Ver todos los env√≠os
                 </a>
             </div>
         }
     </div>
 </div>
 
-<!-- Modal para ver detalles completos del envÌo -->
+<!-- Modal para ver detalles completos del env√≠o -->
 <div class="modal fade" id="detalleEnvioModal" tabindex="-1" aria-labelledby="detalleEnvioModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header bg-info text-white">
                 <h5 class="modal-title" id="detalleEnvioModalLabel">
-                    <i class="fas fa-truck me-2"></i>Detalles Completos del EnvÌo
+                    <i class="fas fa-truck me-2"></i>Detalles Completos del Env√≠o
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -401,7 +401,7 @@
 
 @section Scripts {
     <script>
-        // ?? EXPORTAR ENVÕOS FILTRADOS
+        // ?? EXPORTAR ENV√çOS FILTRADOS
         function exportarEnviosFiltrados() {
             // Obtener los valores actuales de los filtros
             const filtroUsuario = document.getElementById('filtroUsuario').value;
@@ -437,17 +437,17 @@
             link.click();
             document.body.removeChild(link);
             
-            // Restaurar botÛn despuÈs de un momento
+            // Restaurar bot√≥n despu√©s de un momento
             setTimeout(() => {
                 event.target.innerHTML = originalText;
                 event.target.disabled = false;
             }, 2000);
         }
         
-        // ?? EXPORTAR AN¡LISIS DE ENVÕOS
+        // ?? EXPORTAR AN√ÅLISIS DE ENV√çOS
         function exportarAnalisisEnvios() {
             const originalText = event.target.innerHTML;
-            event.target.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Generando an·lisis...';
+            event.target.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Generando an√°lisis...';
             event.target.disabled = true;
             
             const link = document.createElement('a');
@@ -463,15 +463,15 @@
             }, 3000);
         }
         
-        // Ver detalle completo del envÌo (como lo ve el usuario)
+        // Ver detalle completo del env√≠o (como lo ve el usuario)
         async function verDetalleCompleto(numeroGuia) {
             try {
                 const modal = new bootstrap.Modal(document.getElementById('detalleEnvioModal'));
                 modal.show();
                 
-                // Actualizar tÌtulo del modal
+                // Actualizar t√≠tulo del modal
                 document.getElementById('detalleEnvioModalLabel').innerHTML = 
-                    `<i class="fas fa-truck me-2"></i>Detalles del EnvÌo: ${numeroGuia}`;
+                    `<i class="fas fa-truck me-2"></i>Detalles del Env√≠o: ${numeroGuia}`;
                 
                 // Mostrar loading
                 document.getElementById('detalleEnvioContent').innerHTML = `
@@ -479,11 +479,11 @@
                         <div class="spinner-border text-info" role="status">
                             <span class="visually-hidden">Cargando detalles...</span>
                         </div>
-                        <p class="mt-2">Obteniendo informaciÛn del envÌo...</p>
+                        <p class="mt-2">Obteniendo informaci√≥n del env√≠o...</p>
                     </div>
                 `;
                 
-                // Hacer peticiÛn para obtener detalles
+                // Hacer petici√≥n para obtener detalles
                 const response = await fetch(`/Admin/Shipping?handler=DetalleEnvio&numeroGuia=${numeroGuia}`);
                 const data = await response.json();
                 
@@ -502,7 +502,7 @@
                 document.getElementById('detalleEnvioContent').innerHTML = `
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-circle me-2"></i>
-                        Error al cargar los detalles del envÌo
+                        Error al cargar los detalles del env√≠o
                     </div>
                 `;
             }
@@ -512,37 +512,37 @@
         function mostrarDetalleCompleto(envio) {
             const content = `
                 <div class="row">
-                    <!-- InformaciÛn General -->
+                    <!-- Informaci√≥n General -->
                     <div class="col-md-6">
-                        <h6 class="text-primary mb-3"><i class="fas fa-info-circle me-2"></i>InformaciÛn General</h6>
+                        <h6 class="text-primary mb-3"><i class="fas fa-info-circle me-2"></i>Informaci√≥n General</h6>
                         <table class="table table-sm">
-                            <tr><td><strong>N˙mero de GuÌa:</strong></td><td><code>${envio.numeroGuia}</code></td></tr>
+                            <tr><td><strong>N√∫mero de Gu√≠a:</strong></td><td><code>${envio.numeroGuia}</code></td></tr>
                             <tr><td><strong>Transaction ID:</strong></td><td><code>${envio.transactionId || 'N/A'}</code></td></tr>
                             <tr><td><strong>Order ID:</strong></td><td><code>${envio.orderId || 'N/A'}</code></td></tr>
                             <tr><td><strong>Estado:</strong></td><td><span class="badge bg-info">${envio.estado}</span></td></tr>
-                            <tr><td><strong>Fecha CreaciÛn:</strong></td><td>${envio.fechaCreacion}</td></tr>
+                            <tr><td><strong>Fecha Creaci√≥n:</strong></td><td>${envio.fechaCreacion}</td></tr>
                             <tr><td><strong>Fecha Est. Entrega:</strong></td><td>${envio.fechaEstimadaEntrega}</td></tr>
                             <tr><td><strong>Transportadora:</strong></td><td>${envio.transportadora || 'CompuHiperMegaRed'}</td></tr>
                             <tr><td><strong>Peso:</strong></td><td>${envio.pesoKg || 'N/A'} kg</td></tr>
                         </table>
                     </div>
                     
-                    <!-- InformaciÛn del Usuario -->
+                    <!-- Informaci√≥n del Usuario -->
                     <div class="col-md-6">
-                        <h6 class="text-primary mb-3"><i class="fas fa-user me-2"></i>InformaciÛn del Cliente</h6>
+                        <h6 class="text-primary mb-3"><i class="fas fa-user me-2"></i>Informaci√≥n del Cliente</h6>
                         ${envio.usuario ? `
                             <table class="table table-sm">
                                 <tr><td><strong>Usuario:</strong></td><td>${envio.usuario.userName}</td></tr>
                                 <tr><td><strong>Email:</strong></td><td>${envio.usuario.email}</td></tr>
-                                <tr><td><strong>TelÈfono:</strong></td><td>${envio.usuario.telefono || 'No registrado'}</td></tr>
-                                <tr><td><strong>DirecciÛn:</strong></td><td>${envio.usuario.direccion || 'No registrada'}</td></tr>
+                                <tr><td><strong>Tel√©fono:</strong></td><td>${envio.usuario.telefono || 'No registrado'}</td></tr>
+                                <tr><td><strong>Direcci√≥n:</strong></td><td>${envio.usuario.direccion || 'No registrada'}</td></tr>
                                 <tr><td><strong>Ciudad:</strong></td><td>${envio.usuario.ciudad || 'No registrada'}</td></tr>
                                 <tr><td><strong>Departamento:</strong></td><td>${envio.usuario.departamento || 'No registrado'}</td></tr>
                             </table>
                         ` : `
                             <div class="alert alert-warning">
                                 <i class="fas fa-exclamation-triangle me-2"></i>
-                                InformaciÛn del usuario no disponible
+                                Informaci√≥n del usuario no disponible
                             </div>
                         `}
                     </div>
@@ -591,10 +591,10 @@
                     </div>
                 </div>
                 
-                <!-- Timeline del EnvÌo -->
+                <!-- Timeline del Env√≠o -->
                 <div class="row mt-3">
                     <div class="col-12">
-                        <h6 class="text-primary mb-3"><i class="fas fa-route me-2"></i>Seguimiento del EnvÌo</h6>
+                        <h6 class="text-primary mb-3"><i class="fas fa-route me-2"></i>Seguimiento del Env√≠o</h6>
                         <div class="timeline">
                             ${envio.timeline.map((step, index) => `
                                 <div class="timeline-item ${step.esCompletado ? 'completed' : step.esActual ? 'current' : 'pending'}">
@@ -634,14 +634,14 @@
             document.getElementById('detalleEnvioContent').innerHTML = content;
         }
         
-        // Confirmar eliminaciÛn
+        // Confirmar eliminaci√≥n
         function confirmarEliminacion(numeroGuia) {
-            return confirm(`øEst·s seguro de que deseas eliminar el envÌo ${numeroGuia}?\n\nEsta acciÛn no se puede deshacer.`);
+            return confirm(`¬øEst√°s seguro de que deseas eliminar el env√≠o ${numeroGuia}?\n\nEsta acci√≥n no se puede deshacer.`);
         }
         
         // Marcar como entregado
         async function marcarComoEntregado(numeroGuia) {
-            if (!confirm(`øConfirmar que el envÌo ${numeroGuia} ha sido entregado?`)) return;
+            if (!confirm(`¬øConfirmar que el env√≠o ${numeroGuia} ha sido entregado?`)) return;
             try {
                 const resp = await fetch(`/Admin/Shipping?handler=ActualizarEstado&numeroGuia=${encodeURIComponent(numeroGuia)}`, {
                     method: 'POST',
@@ -659,16 +659,16 @@
             }
         }
         
-        // Actualizar todos los envÌos
+        // Actualizar todos los env√≠os
         function actualizarTodosLosEnvios() {
-            if (confirm('øDeseas actualizar el estado de todos los envÌos pendientes?')) {
+            if (confirm('¬øDeseas actualizar el estado de todos los env√≠os pendientes?')) {
                 // Mostrar loading
                 const btn = event.target;
                 const originalText = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Actualizando...';
                 btn.disabled = true;
                 
-                // Simular actualizaciÛn
+                // Simular actualizaci√≥n
                 setTimeout(() => {
                     location.reload();
                 }, 2000);

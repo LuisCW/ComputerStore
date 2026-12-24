@@ -115,7 +115,7 @@ namespace ComputerStore.Pages.Admin
 
                 Products = await query.ToListAsync();
 
-                // ?? ESTADÕSTICAS MEJORADAS
+                // ?? ESTAD√çSTICAS MEJORADAS
                 TotalProducts = await _context.Productos.CountAsync(p => p.IsActive);
                 ActiveProducts = TotalProducts;
                 LowStockProducts = await _context.Productos.CountAsync(p => p.IsActive && p.Stock <= p.StockMinimo);
@@ -155,12 +155,12 @@ namespace ComputerStore.Pages.Admin
             }
         }
 
-        // ? GENERAR SKU AUTOM¡TICO
+        // ? GENERAR SKU AUTOM√ÅTICO
         private async Task<string> GenerarSKUAutomatico(string categoria, string marca)
         {
             try
             {
-                // Prefijo basado en categorÌa
+                // Prefijo basado en categor√≠a
                 var prefijo = categoria.ToUpper() switch
                 {
                     string s when s.Contains("LAPTOP") => "LAP",
@@ -178,10 +178,10 @@ namespace ComputerStore.Pages.Admin
                     _ => "GEN"
                 };
 
-                // CÛdigo de marca (3 letras)
+                // C√≥digo de marca (3 letras)
                 var codigoMarca = marca.Length >= 3 ? marca.Substring(0, 3).ToUpper() : marca.ToUpper().PadRight(3, 'X');
 
-                // N˙mero secuencial
+                // N√∫mero secuencial
                 var ultimoNumero = await _context.Productos
                     .Where(p => p.SKU.StartsWith($"{prefijo}-{codigoMarca}-"))
                     .CountAsync();
@@ -192,7 +192,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error generando SKU autom·tico");
+                _logger.LogError(ex, "Error generando SKU autom√°tico");
                 return $"GEN-{Guid.NewGuid().ToString("N")[..8].ToUpper()}";
             }
         }
@@ -209,7 +209,7 @@ namespace ComputerStore.Pages.Admin
                     product.Stock = newStock;
                     product.FechaActualizacion = DateTime.UtcNow;
                     await _context.SaveChangesAsync();
-                    // invalidar cachÈ vÌa servicio (si est· disponible en DI)
+                    // invalidar cach√© v√≠a servicio (si est√° disponible en DI)
                     try
                     {
                         var ps = HttpContext.RequestServices.GetService(typeof(IProductService)) as IProductService;
@@ -318,7 +318,7 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                _logger.LogInformation("Iniciando exportaciÛn de productos a Excel");
+                _logger.LogInformation("Iniciando exportaci√≥n de productos a Excel");
                 
                 var allProducts = await _context.Productos
                     .Where(p => p.IsActive)
@@ -369,12 +369,12 @@ namespace ComputerStore.Pages.Admin
             }
         }
 
-        // ?? EXPORTAR TABLA DIN¡MICA
+        // ?? EXPORTAR TABLA DIN√ÅMICA
         public async Task<IActionResult> OnGetExportPivotAsync()
         {
             try
             {
-                _logger.LogInformation("Iniciando exportaciÛn de resumen a Excel");
+                _logger.LogInformation("Iniciando exportaci√≥n de resumen a Excel");
                 
                 var allProducts = await _context.Productos
                     .Where(p => p.IsActive)
@@ -412,7 +412,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al exportar tabla din·mica");
+                _logger.LogError(ex, "Error al exportar tabla din√°mica");
                 TempData["ErrorMessage"] = $"Error al exportar resumen: {ex.Message}";
                 return RedirectToPage();
             }

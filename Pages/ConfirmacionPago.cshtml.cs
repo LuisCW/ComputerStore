@@ -48,7 +48,7 @@ namespace ComputerStore.Pages
 
         public async Task OnGetAsync([FromQuery] Dictionary<string, string> queryParameters)
         {
-            _logger.LogInformation("=== Parámetros recibidos en Confirmación ===");
+            _logger.LogInformation("=== ParÃ¡metros recibidos en ConfirmaciÃ³n ===");
             foreach (var param in queryParameters)
                 _logger.LogInformation("{Key}: {Value}", param.Key, param.Value);
 
@@ -72,7 +72,7 @@ namespace ComputerStore.Pages
                 usuario = await _userManager.GetUserAsync(User);
                 if (usuario == null)
                 {
-                    // Intentar recuperar desde la caché de la tarjeta
+                    // Intentar recuperar desde la cachÃ© de la tarjeta
                     var info = PayUService.RecuperarDatosTarjetaPorTx(TransactionId);
                     if (info != null && info.TryGetValue("userId", out var uid) && uid is string u && !string.IsNullOrEmpty(u))
                     {
@@ -82,7 +82,7 @@ namespace ComputerStore.Pages
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error obteniendo usuario en confirmación");
+                _logger.LogError(ex, "Error obteniendo usuario en confirmaciÃ³n");
             }
 
             // Caso PSE pendiente/redirect: recuperar datos guardados
@@ -163,7 +163,7 @@ namespace ComputerStore.Pages
                 var utcNow = DateTime.UtcNow; // Persistir SIEMPRE en UTC por Npgsql
                 var detalles = new List<PedidoDetalle>();
 
-                // Consolidar cantidades por producto (el carrito puede tener múltiples instancias del mismo Id)
+                // Consolidar cantidades por producto (el carrito puede tener mÃºltiples instancias del mismo Id)
                 var grupos = (carrito ?? new List<Products>())
                     .Where(p => p != null && p.Id >0)
                     .GroupBy(p => p.Id)
@@ -226,8 +226,8 @@ namespace ComputerStore.Pages
                     MetodoPago = metodoPago,
                     FechaCreacion = utcNow,
                     FechaPago = utcNow,
-                    DireccionEnvio = usuario?.Direccion ?? "Dirección por defecto",
-                    CiudadEnvio = usuario?.Ciudad ?? "Bogotá",
+                    DireccionEnvio = usuario?.Direccion ?? "DirecciÃ³n por defecto",
+                    CiudadEnvio = usuario?.Ciudad ?? "BogotÃ¡",
                     DepartamentoEnvio = usuario?.Departamento ?? "Cundinamarca",
                     CodigoPostalEnvio = usuario?.CodigoPostal ?? "000000",
                     TelefonoContacto = usuario?.PhoneNumber,
@@ -300,7 +300,7 @@ namespace ComputerStore.Pages
                     await _context.SaveChangesAsync();
                 }
 
-                // Crear notificación admin cuando se aprueba
+                // Crear notificaciÃ³n admin cuando se aprueba
                 if (estado == "APPROVED")
                 {
                     try
@@ -315,12 +315,12 @@ namespace ComputerStore.Pages
                         });
                         await _context.SaveChangesAsync();
                     }
-                    catch { /* evitar bloquear flujo por notificación */ }
+                    catch { /* evitar bloquear flujo por notificaciÃ³n */ }
                 }
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al guardar transacción en BD");
+                _logger.LogError(ex, "Error al guardar transacciÃ³n en BD");
             }
         }
 
@@ -456,7 +456,7 @@ namespace ComputerStore.Pages
                             {
                                 col.Item().Text("CompuHiperMegaRed").Bold().FontSize(18);
                                 col.Item().Text("NIT: 900.000.000-1");
-                                col.Item().Text("Cra. 15 #78-33, Chapinero - Bogotá, Colombia");
+                                col.Item().Text("Cra. 15 #78-33, Chapinero - BogotÃ¡, Colombia");
                                 col.Item().Text("Tel: +57 323 768 4390 - Email: lugapemu98@gmail.com");
                             });
                             row.ConstantItem(100).Height(60).Background(Colors.Blue.Medium);
@@ -472,9 +472,9 @@ namespace ComputerStore.Pages
                                     c.Item().Text($"Recibo / Factura: {pedido.ReferenceCode}").Bold().FontSize(14);
                                     c.Item().Text($"Fecha: {pedido.FechaCreacion:dd/MM/yyyy HH:mm} (UTC)");
                                     c.Item().Text($"Estado: {pedido.Estado}");
-                                    c.Item().Text($"Método de pago: {pedido.MetodoPago}");
+                                    c.Item().Text($"MÃ©todo de pago: {pedido.MetodoPago}");
                                     if (!string.IsNullOrWhiteSpace(pedido.TransactionId))
-                                        c.Item().Text($"Transacción: {pedido.TransactionId}");
+                                        c.Item().Text($"TransacciÃ³n: {pedido.TransactionId}");
                                 });
                                 r.RelativeItem().Column(c =>
                                 {
@@ -485,11 +485,11 @@ namespace ComputerStore.Pages
                                 });
                             });
 
-                            // Dirección de envío
-                            col.Item().Text("Dirección de envío").Bold();
+                            // DirecciÃ³n de envÃ­o
+                            col.Item().Text("DirecciÃ³n de envÃ­o").Bold();
                             col.Item().Text($"{pedido.DireccionEnvio}, {pedido.CiudadEnvio}, {pedido.DepartamentoEnvio}, CP {pedido.CodigoPostalEnvio}");
                             if (!string.IsNullOrWhiteSpace(pedido.TelefonoContacto))
-                                col.Item().Text($"Teléfono: {pedido.TelefonoContacto}");
+                                col.Item().Text($"TelÃ©fono: {pedido.TelefonoContacto}");
 
                             col.Item().LineHorizontal(0.5f);
 
@@ -543,7 +543,7 @@ namespace ComputerStore.Pages
                         page.Footer().AlignRight().Text(txt =>
                         {
                             txt.Span("CompuHiperMegaRed").FontSize(9);
-                            txt.Span(" • ").FontSize(9);
+                            txt.Span(" â€¢ ").FontSize(9);
                             txt.Span("www.compuhipermegared.com").FontSize(9);
                         });
                     });

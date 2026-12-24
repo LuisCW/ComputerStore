@@ -1,4 +1,4 @@
-# Script para Ver Productos en Supabase
+ï»¿# Script para Ver Productos en Supabase
 # Este script muestra todos los productos que hay actualmente en Supabase
 
 Write-Host "========================================" -ForegroundColor Green
@@ -8,10 +8,10 @@ Write-Host "========================================`n" -ForegroundColor Green
 $SupabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $SupabaseDB = "postgres"
 $SupabaseUser = "postgres"
-$SupabasePassword = "CwJ4jyBHT2FBX_x"
+$SupabasePassword = $env:SUPABASE_DB_PASSWORD
 $SupabasePort = "5432"
 
-# Función para encontrar psql
+# FunciÃ³n para encontrar psql
 function Find-Psql {
     # Intentar encontrar psql en PATH
   $psqlCmd = Get-Command psql -ErrorAction SilentlyContinue
@@ -39,7 +39,7 @@ function Find-Psql {
         }
     }
   
-    # Buscar en todo Program Files (más lento pero exhaustivo)
+    # Buscar en todo Program Files (mÃ¡s lento pero exhaustivo)
     Write-Host "?? Buscando PostgreSQL en el sistema..." -ForegroundColor Yellow
     $found = Get-ChildItem -Path "C:\Program Files" -Filter psql.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
     
@@ -58,8 +58,8 @@ $psqlPath = Find-Psql
 if (-not $psqlPath) {
     Write-Host "`n? psql NO encontrado en el sistema`n" -ForegroundColor Red
     Write-Host "Por favor verifica:" -ForegroundColor Yellow
-    Write-Host "1. PostgreSQL está instalado" -ForegroundColor Gray
-    Write-Host "2. La ruta de PostgreSQL está en las variables de entorno" -ForegroundColor Gray
+    Write-Host "1. PostgreSQL estÃ¡ instalado" -ForegroundColor Gray
+    Write-Host "2. La ruta de PostgreSQL estÃ¡ en las variables de entorno" -ForegroundColor Gray
     Write-Host "`nPara agregar a PATH manualmente:" -ForegroundColor Yellow
     Write-Host '   $env:Path += ";C:\Program Files\PostgreSQL\17\bin"' -ForegroundColor Cyan
     Write-Host "`nO cierra y abre PowerShell nuevamente.`n" -ForegroundColor Yellow
@@ -77,7 +77,7 @@ Write-Host "?? Contando productos..." -ForegroundColor Cyan
 $env:PGPASSWORD = $SupabasePassword
 $result = & $psql -h $SupabaseHost -U $SupabaseUser -d $SupabaseDB -p $SupabasePort -t -c 'SELECT COUNT(*) FROM "Productos";' 2>&1
 
-# Filtrar solo las líneas que son números
+# Filtrar solo las lÃ­neas que son nÃºmeros
 $totalProducts = "0"
 foreach ($line in $result) {
     if ($line -match '^\s*\d+\s*$') {
@@ -90,9 +90,9 @@ Write-Host "?? Total de productos en Supabase: $totalProducts`n" -ForegroundColo
 
 if ([int]$totalProducts -eq 0) {
     Write-Host "??  NO HAY PRODUCTOS EN SUPABASE`n" -ForegroundColor Red
-    Write-Host "Esto explica por qué no aparecen en el sitio de Azure.`n" -ForegroundColor Yellow
+    Write-Host "Esto explica por quÃ© no aparecen en el sitio de Azure.`n" -ForegroundColor Yellow
     
-    Write-Host "? Solución:" -ForegroundColor Green
+    Write-Host "? SoluciÃ³n:" -ForegroundColor Green
     Write-Host "   Ejecuta: .\migrate-db-complete.ps1`n" -ForegroundColor Cyan
     
     Remove-Item Env:\PGPASSWORD
@@ -126,8 +126,8 @@ $env:PGPASSWORD = $SupabasePassword
 & $psql -h $SupabaseHost -U $SupabaseUser -d $SupabaseDB -p $SupabasePort -c $outOfStockQuery 2>&1 | Where-Object { $_ -notmatch 'WARNING' } | Write-Host
 Write-Host ""
 
-# 5. Mostrar productos por categoría
-Write-Host "?? Productos por categoría:" -ForegroundColor Cyan
+# 5. Mostrar productos por categorÃ­a
+Write-Host "?? Productos por categorÃ­a:" -ForegroundColor Cyan
 
 $categoryQuery = 'SELECT c."Nombre" as categoria, COUNT(p."ProductoId") as cantidad_productos FROM "Categorias" c LEFT JOIN "Productos" p ON p."CategoriaId" = c."CategoriaId" GROUP BY c."Nombre" ORDER BY cantidad_productos DESC;'
 
@@ -136,17 +136,17 @@ $env:PGPASSWORD = $SupabasePassword
 Write-Host ""
 
 # 6. Comparar con BD Local
-Write-Host "?? Comparación con BD Local:" -ForegroundColor Cyan
+Write-Host "?? ComparaciÃ³n con BD Local:" -ForegroundColor Cyan
 
 $LocalHost = "localhost"
 $LocalDB = "ComputerStoreDB"
 $LocalUser = "postgres"
-$LocalPassword = "Abcdefghij123"
+$LocalPassword = $env:LOCAL_DB_PASSWORD
 
 $env:PGPASSWORD = $LocalPassword
 $localResult = & $psql -h $LocalHost -U $LocalUser -d $LocalDB -t -c 'SELECT COUNT(*) FROM "Productos"' 2>&1
 
-# Filtrar solo números
+# Filtrar solo nÃºmeros
 $localCount = "0"
 foreach ($line in $localResult) {
     if ($line -match '^\s*\d+\s*$') {
@@ -165,7 +165,7 @@ if ($LASTEXITCODE -eq 0 -and [int]$localCount -gt 0) {
      $difference = [int]$localCount - [int]$totalProducts
       Write-Host "   ? Diferencia: $difference productos faltan en Supabase`n" -ForegroundColor Red
         
-  Write-Host "?? Solución:" -ForegroundColor Yellow
+  Write-Host "?? SoluciÃ³n:" -ForegroundColor Yellow
         Write-Host "   Ejecuta: .\migrate-db-complete.ps1`n" -ForegroundColor Cyan
     }
 } else {
@@ -181,7 +181,7 @@ Write-Host "========================================`n" -ForegroundColor Green
 
 if ([int]$totalProducts -gt 0) {
     Write-Host "? Supabase tiene $totalProducts productos" -ForegroundColor Green
-  Write-Host "? La base de datos está configurada`n" -ForegroundColor Green
+  Write-Host "? La base de datos estÃ¡ configurada`n" -ForegroundColor Green
     
     # Verificar si hay productos activos con stock
   $env:PGPASSWORD = $SupabasePassword
@@ -198,9 +198,9 @@ if ([int]$totalProducts -gt 0) {
     
     if ([int]$activeWithStock -eq 0) {
  Write-Host "??  PROBLEMA: No hay productos activos con stock" -ForegroundColor Red
- Write-Host "   Esto explica por qué solo ves productos 'Agotado' en Azure`n" -ForegroundColor Yellow
+ Write-Host "   Esto explica por quÃ© solo ves productos 'Agotado' en Azure`n" -ForegroundColor Yellow
     
-        Write-Host "? Solución:" -ForegroundColor Green
+        Write-Host "? SoluciÃ³n:" -ForegroundColor Green
     Write-Host "   1. Ejecuta: .\migrate-db-complete.ps1" -ForegroundColor Cyan
         Write-Host "   2. Luego: .\deploy-app.ps1`n" -ForegroundColor Cyan
     } else {

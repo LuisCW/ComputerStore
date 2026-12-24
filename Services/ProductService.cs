@@ -24,7 +24,7 @@ namespace ComputerStore.Services
             _redisCache = redisCache;
         }
 
-        // OptimizaciÛn adicional: Usar Redis Cache para productos destacados
+        // Optimizaci√≥n adicional: Usar Redis Cache para productos destacados
         public async Task<List<Products>> GetProductosDestacadosAsync()
         {
             try
@@ -142,12 +142,12 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener productos m·s vendidos");
+                _logger.LogError(ex, "Error al obtener productos m√°s vendidos");
                 return GetDefaultProducts().Take(3).ToList();
             }
         }
 
-        // MÈtodo optimizado con paginaciÛn en base de datos
+        // M√©todo optimizado con paginaci√≥n en base de datos
         public async Task<(List<Products> Products, int TotalCount)> GetProductsPagedAsync(int pageNumber, int pageSize)
         {
             try
@@ -159,7 +159,7 @@ namespace ComputerStore.Services
                 // Obtener el total de registros (sin cargar los datos)
                 var totalCount = await query.CountAsync();
 
-                // Obtener solo la p·gina solicitada con Query Splitting
+                // Obtener solo la p√°gina solicitada con Query Splitting
                 var productos = await query
                     .Include(p => p.Imagenes.OrderBy(i => i.Orden))
                     .AsSplitQuery() // Dividir consultas complejas
@@ -204,7 +204,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener productos por categorÌa paginados");
+                _logger.LogError(ex, "Error al obtener productos por categor√≠a paginados");
                 return (new List<Products>(), 0);
             }
         }
@@ -248,7 +248,7 @@ namespace ComputerStore.Services
             {
                 return await _cache.GetOrCreateAsync("categorias_lista", async entry =>
                 {
-                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(30); // Aumentar expiraciÛn
+                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(30); // Aumentar expiraci√≥n
 
                     return await _context.Productos
                         .AsNoTracking()
@@ -261,7 +261,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener categorÌas");
+                _logger.LogError(ex, "Error al obtener categor√≠as");
                 return new List<string>();
             }
         }
@@ -314,12 +314,12 @@ namespace ComputerStore.Services
             }
         }
 
-        // Mantener mÈtodo legacy para compatibilidad (pero optimizado)
+        // Mantener m√©todo legacy para compatibilidad (pero optimizado)
         public async Task<List<Products>> GetAllProductsAsync()
         {
             try
             {
-                // Usar paginaciÛn grande pero limitada
+                // Usar paginaci√≥n grande pero limitada
                 var (products, _) = await GetProductsPagedAsync(1, 100);
                 return products;
             }
@@ -370,7 +370,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener productos por categorÌa {Category}", category);
+                _logger.LogError(ex, "Error al obtener productos por categor√≠a {Category}", category);
                 return new List<Products>();
             }
         }
@@ -396,7 +396,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al buscar productos con tÈrmino {SearchTerm}", searchTerm);
+                _logger.LogError(ex, "Error al buscar productos con t√©rmino {SearchTerm}", searchTerm);
                 return new List<Products>();
             }
         }
@@ -428,16 +428,15 @@ namespace ComputerStore.Services
 
         private async Task SetCampaignNamesAsync(List<Products> products)
         {
-            // ImplementaciÛn del mÈtodo para asociar nombres de campaÒa
+            // Implementaci√≥n del m√©todo para asociar nombres de campa√±a
             if (products.Count ==0) return;
 
             var now = DateTime.UtcNow;
             var campanasActivas = await _context.MarketingCosts
                 .AsNoTracking()
                 .Where(c => c.AplicaDescuento &&
-                       (c.DescuentoActivo ||
-                        ((!c.FechaInicioDescuento.HasValue || now >= c.FechaInicioDescuento.Value) &&
-                         (!c.FechaFinDescuento.HasValue || now <= c.FechaFinDescuento.Value))))
+                       (!c.FechaInicioDescuento.HasValue || now >= c.FechaInicioDescuento.Value) &&
+                       (!c.FechaFinDescuento.HasValue || now <= c.FechaFinDescuento.Value))
                 .OrderByDescending(c => c.FechaInicioDescuento)
                 .ThenByDescending(c => c.Fecha)
                 .ToListAsync();
@@ -493,10 +492,10 @@ namespace ComputerStore.Services
                 {
                     Id =2,
                     Name = "Mouse Logitech G502",
-                    Category = "PerifÈricos",
+                    Category = "Perif√©ricos",
                     Price =180000,
                     ImageUrl = "/wwwroot/images/mouse-logitech.jpg",
-                    Description = "Mouse gaming de precisiÛn",
+                    Description = "Mouse gaming de precisi√≥n",
                     Brand = "Logitech",
                     Component = "Gaming",
                     Color = "Negro",
@@ -511,11 +510,11 @@ namespace ComputerStore.Services
                 new Products
                 {
                     Id =3,
-                    Name = "Teclado Mec·nico Corsair",
-                    Category = "PerifÈricos",
+                    Name = "Teclado Mec√°nico Corsair",
+                    Category = "Perif√©ricos",
                     Price =420000,
                     ImageUrl = "/wwwroot/images/teclado-corsair.jpg",
-                    Description = "Teclado mec·nico para gaming",
+                    Description = "Teclado mec√°nico para gaming",
                     Brand = "Corsair",
                     Component = "Gaming",
                     Color = "Negro",
@@ -523,14 +522,14 @@ namespace ComputerStore.Services
                     Details = new Dictionary<string, string>
                     {
                         {"Switch", "Cherry MX Red"},
-                        {"RetroiluminaciÛn", "RGB"},
-                        {"Layout", "EspaÒol"}
+                        {"Retroiluminaci√≥n", "RGB"},
+                        {"Layout", "Espa√±ol"}
                     }
                 }
             };
         }
 
-        // Permitir a otros componentes actualizar stock de forma atÛmica
+        // Permitir a otros componentes actualizar stock de forma at√≥mica
         public async Task<bool> AdjustStockAsync(int productId, int delta)
         {
             try
@@ -552,9 +551,10 @@ namespace ComputerStore.Services
             }
         }
 
-        // Hacer visible para invocaciÛn por reflexiÛn desde Admin/Products
+        // Hacer visible para invocaci√≥n por reflexi√≥n desde Admin/Products
         internal void InvalidateProductCache()
         {
+                _cache.Remove(CatalogQueryService.CacheKey);
             _cache.Remove("productos_destacados");
             _cache.Remove("productos_nuevos");
             _cache.Remove("productos_mas_vendidos");
@@ -615,7 +615,7 @@ namespace ComputerStore.Services
             {
                 "LAPTOPS" => "LAP",
                 "COMPUTADORES" => "COM",
-                "PERIF…RICOS" => "PER",
+                "PERIF√âRICOS" => "PER",
                 "MONITORES" => "MON",
                 "COMPONENTES" => "CMP",
                 "ACCESORIOS" => "ACC",
@@ -651,7 +651,7 @@ namespace ComputerStore.Services
                     // NUEVO: persistir stock
                     existingProduct.Stock = product.Stock;
 
-                    // Generar SKU autom·tico si falta
+                    // Generar SKU autom√°tico si falta
                     if (string.IsNullOrWhiteSpace(existingProduct.SKU))
                     {
                         existingProduct.SKU = GenerateAutomaticSKU(product);
@@ -701,13 +701,13 @@ namespace ComputerStore.Services
                     StockMinimo =5
                 };
 
-                // Generar SKU si no se proporcionÛ
+                // Generar SKU si no se proporcion√≥
                 productEntity.SKU = GenerateAutomaticSKU(product);
 
                 _context.Productos.Add(productEntity);
                 await _context.SaveChangesAsync();
 
-                // Invalidar cachÈ
+                // Invalidar cach√©
                 InvalidateProductCache();
 
                 var mapped = productEntity.ToProducts();

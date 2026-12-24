@@ -33,7 +33,7 @@ namespace ComputerStore.Models
         [MaxLength(200)]
         public string? Notas { get; set; }
         
-        // Información adicional para debugging
+        // InformaciÃ³n adicional para debugging
         [MaxLength(50)]
         public string? UsuarioCreacion { get; set; }
         

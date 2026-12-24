@@ -38,19 +38,19 @@ IConfiguration configuration,
             if (string.IsNullOrEmpty(ConnectionString))
             {
      ConnectionSuccessful = false;
- ErrorMessage = "Connection string 'DefaultConnection' no encontrado en configuración.";
+ ErrorMessage = "Connection string 'DefaultConnection' no encontrado en configuraciÃ³n.";
  return Page();
       }
 
          try
       {
-      _logger.LogInformation("Probando conexión a base de datos...");
+      _logger.LogInformation("Probando conexiÃ³n a base de datos...");
      
   using var connection = new NpgsqlConnection(ConnectionString);
            await connection.OpenAsync();
 
   ConnectionSuccessful = true;
-       _logger.LogInformation("? Conexión exitosa");
+       _logger.LogInformation("? ConexiÃ³n exitosa");
 
     // Obtener lista de tablas
          await GetTablesAsync(connection);

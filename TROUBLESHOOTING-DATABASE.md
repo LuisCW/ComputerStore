@@ -1,42 +1,42 @@
-# ?? SoluciÛn: Base de Datos No Carga en Azure
+# ?? Soluci√≥n: Base de Datos No Carga en Azure
 
 ## ?? Problema Identificado
 
-La base de datos de Supabase no se est· cargando en Azure debido a uno o m·s de estos problemas:
+La base de datos de Supabase no se est√° cargando en Azure debido a uno o m√°s de estos problemas:
 
 ### Causas Comunes:
 
 1. **Connection String mal configurado** en Azure
 2. **Variables de entorno** no se leen correctamente
-3. **SSL/TLS** no est· configurado adecuadamente
+3. **SSL/TLS** no est√° configurado adecuadamente
 4. **Migraciones** no se han aplicado en Supabase
-5. **Firewall** de Azure bloqueando la conexiÛn
+5. **Firewall** de Azure bloqueando la conexi√≥n
 
 ---
 
-## ? SoluciÛn Paso a Paso
+## ? Soluci√≥n Paso a Paso
 
 ### **PASO 1: Diagnosticar el Problema**
 
-Ejecuta el script de diagnÛstico:
+Ejecuta el script de diagn√≥stico:
 
 ```powershell
 .\diagnose-supabase.ps1
 ```
 
-Este script te mostrar·:
-- ? Si la conexiÛn a Supabase funciona desde tu PC
-- ? Si el Connection String est· configurado en Azure
+Este script te mostrar√°:
+- ? Si la conexi√≥n a Supabase funciona desde tu PC
+- ? Si el Connection String est√° configurado en Azure
 - ? Si las tablas existen en Supabase
-- ? Estado de la aplicaciÛn en Azure
+- ? Estado de la aplicaci√≥n en Azure
 
 **Revisa los resultados** y anota los ? que veas.
 
 ---
 
-### **PASO 2: Corregir la ConfiguraciÛn de Azure**
+### **PASO 2: Corregir la Configuraci√≥n de Azure**
 
-Ejecuta el script de correcciÛn:
+Ejecuta el script de correcci√≥n:
 
 ```powershell
 .\fix-azure-connection.ps1
@@ -46,24 +46,24 @@ Este script:
 - ?? Configura el Connection String como **PostgreSQL** (no SQL Server)
 - ?? Verifica todas las variables de entorno
 - ?? Habilita logging detallado
-- ?? Reinicia la aplicaciÛn
+- ?? Reinicia la aplicaci√≥n
 
 **Al final del script, elige "S"** para ver los logs en tiempo real.
 
 ---
 
-### **PASO 3: Re-Desplegar la AplicaciÛn**
+### **PASO 3: Re-Desplegar la Aplicaci√≥n**
 
-La aplicaciÛn ahora incluye diagnÛsticos mejorados. Re-despliÈgala:
+La aplicaci√≥n ahora incluye diagn√≥sticos mejorados. Re-despli√©gala:
 
 ```powershell
 .\deploy-app.ps1
 ```
 
-Esto compilar· y desplegar· la nueva versiÛn con:
-- ?? DiagnÛsticos de configuraciÛn al inicio
-- ?? DetecciÛn autom·tica de Connection Strings en Azure
-- ?? Mensajes de error m·s claros
+Esto compilar√° y desplegar√° la nueva versi√≥n con:
+- ?? Diagn√≥sticos de configuraci√≥n al inicio
+- ?? Detecci√≥n autom√°tica de Connection Strings en Azure
+- ?? Mensajes de error m√°s claros
 
 ---
 
@@ -77,36 +77,36 @@ az webapp log download --name compuhipermegared --resource-group CompuHiperMegaR
 
 Busca en los logs:
 
-#### ? Mensajes de …xito:
+#### ? Mensajes de √âxito:
 ```
-? Connection String encontrado en configuraciÛn
-? ConexiÛn a base de datos exitosa
+? Connection String encontrado en configuraci√≥n
+? Conexi√≥n a base de datos exitosa
 ?? Base de datos inicializada correctamente
-?? AplicaciÛn iniciada correctamente
+?? Aplicaci√≥n iniciada correctamente
 ```
 
 #### ? Mensajes de Error:
 ```
 ? Connection String 'DefaultConnection' NO encontrado
 ? No se pudo conectar a la base de datos
-? Error durante la inicializaciÛn de la base de datos
+? Error durante la inicializaci√≥n de la base de datos
 ```
 
 ---
 
-## ?? Soluciones EspecÌficas por Error
+## ?? Soluciones Espec√≠ficas por Error
 
 ### **Error: "Connection String not found"**
 
-**Causa**: Azure no est· exponiendo el Connection String correctamente.
+**Causa**: Azure no est√° exponiendo el Connection String correctamente.
 
-**SoluciÛn**:
+**Soluci√≥n**:
 
 ```powershell
 # Ejecutar fix-azure-connection.ps1 nuevamente
 .\fix-azure-connection.ps1
 
-# Verificar que se configurÛ
+# Verificar que se configur√≥
 az webapp config connection-string list `
     --name compuhipermegared `
     --resource-group CompuHiperMegaRed `
@@ -121,7 +121,7 @@ Si dice **SQLAzure** o **Custom**, ejecuta:
 az webapp config connection-string set `
     --resource-group CompuHiperMegaRed `
     --name compuhipermegared `
-    --settings DefaultConnection="Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true" `
+    --settings DefaultConnection="Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=<SUPABASE_DB_PASSWORD>;Port=5432;SSL Mode=Require;Trust Server Certificate=true" `
     --connection-string-type PostgreSQL
 ```
 
@@ -131,17 +131,17 @@ az webapp config connection-string set `
 
 **Causa**: Supabase puede estar bloqueando conexiones desde Azure.
 
-**SoluciÛn**:
+**Soluci√≥n**:
 
 1. Ve a Supabase Dashboard: https://supabase.com/dashboard
 2. Ve a tu proyecto ? **Settings** ? **Database**
-3. En **Connection Pooling**, aseg˙rate de que estÈ habilitado
+3. En **Connection Pooling**, aseg√∫rate de que est√© habilitado
 4. Verifica que **SSL Mode** sea "require"
-5. En **Network Restrictions**, aseg˙rate de que Azure no estÈ bloqueado
+5. En **Network Restrictions**, aseg√∫rate de que Azure no est√© bloqueado
 
-Si Supabase est· restringiendo IPs:
+Si Supabase est√° restringiendo IPs:
 - Ve a **Settings** ? **Database** ? **Connection String**
-- Usa el **Connection Pooler** en lugar de la conexiÛn directa:
+- Usa el **Connection Pooler** en lugar de la conexi√≥n directa:
 
 ```
 Host=aws-0-us-east-1.pooler.supabase.com
@@ -154,7 +154,7 @@ Port=6543
 
 **Causa**: Falta configurar SSL Mode en el Connection String.
 
-**SoluciÛn**:
+**Soluci√≥n**:
 
 El Connection String debe incluir:
 ```
@@ -172,26 +172,26 @@ Ejecuta nuevamente:
 
 **Causa**: Las migraciones de Entity Framework no se han aplicado.
 
-**SoluciÛn**:
+**Soluci√≥n**:
 
 Verifica que las migraciones existan en Supabase:
 
 ```powershell
 # Conectarse a Supabase
-$env:PGPASSWORD = "CwJ4jyBHT2FBX_x"
+$env:PGPASSWORD = "<SUPABASE_DB_PASSWORD>"
 psql "postgresql://postgres@db.xakfuxhafqbelwankypo.supabase.co:5432/postgres?sslmode=require"
 
 # Dentro de psql, ejecuta:
 \dt
 
-# DeberÌas ver tablas como:
+# Deber√≠as ver tablas como:
 # AspNetUsers
 # Productos
 # Categorias
 # __EFMigrationsHistory
 ```
 
-Si **NO** ves las tablas, ejecuta la migraciÛn:
+Si **NO** ves las tablas, ejecuta la migraci√≥n:
 
 ```powershell
 .\migrate-db.ps1
@@ -204,13 +204,13 @@ Si **NO** ves las tablas, ejecuta la migraciÛn:
 Si nada funciona, ejecuta todo el proceso de nuevo:
 
 ```powershell
-# 1. Corregir configuraciÛn de Azure
+# 1. Corregir configuraci√≥n de Azure
 .\fix-azure-connection.ps1
 
 # 2. Migrar base de datos (si las tablas no existen)
 .\migrate-db.ps1
 
-# 3. Re-desplegar aplicaciÛn
+# 3. Re-desplegar aplicaci√≥n
 .\deploy-app.ps1
 
 # 4. Esperar 2 minutos y verificar
@@ -225,7 +225,7 @@ az webapp log tail --name compuhipermegared --resource-group CompuHiperMegaRed
 
 ---
 
-## ?? VerificaciÛn Final
+## ?? Verificaci√≥n Final
 
 ### 1. Verificar Connection String en Azure
 
@@ -246,7 +246,7 @@ DefaultConnection   PostgreSQL    Host=db.xakfuxhafqbelwankypo.supabase...
 ### 2. Verificar Tablas en Supabase
 
 ```powershell
-$env:PGPASSWORD = "CwJ4jyBHT2FBX_x"
+$env:PGPASSWORD = "<SUPABASE_DB_PASSWORD>"
 psql "postgresql://postgres@db.xakfuxhafqbelwankypo.supabase.co:5432/postgres?sslmode=require" -c "\dt"
 ```
 
@@ -282,8 +282,8 @@ Running   compuhipermegared.azurewebsites.net
 
 Abre: https://compuhipermegared.azurewebsites.net
 
-DeberÌas ver:
-- ? P·gina de inicio carga
+Deber√≠as ver:
+- ? P√°gina de inicio carga
 - ? Productos se muestran
 - ? Puedes hacer login
 
@@ -291,12 +291,12 @@ DeberÌas ver:
 
 ## ?? Soporte Adicional
 
-Si despuÈs de seguir todos los pasos a˙n no funciona:
+Si despu√©s de seguir todos los pasos a√∫n no funciona:
 
 ### Ver Logs Detallados
 
 ```powershell
-# Habilitar logging de aplicaciÛn
+# Habilitar logging de aplicaci√≥n
 az webapp log config `
     --name compuhipermegared `
   --resource-group CompuHiperMegaRed `
@@ -317,15 +317,15 @@ az webapp log tail `
 
 ### Busca estos patrones en los logs:
 
-- `?? DIAGN”STICO DE CONFIGURACI”N` ? InformaciÛn de configuraciÛn
+- `?? DIAGN√ìSTICO DE CONFIGURACI√ìN` ? Informaci√≥n de configuraci√≥n
 - `? Connection String encontrado` ? Connection string OK
-- `? Connection String NO encontrado` ? Problema de configuraciÛn
-- `? ConexiÛn a base de datos exitosa` ? BD funcionando
+- `? Connection String NO encontrado` ? Problema de configuraci√≥n
+- `? Conexi√≥n a base de datos exitosa` ? BD funcionando
 - `? No se pudo conectar` ? Problema de conectividad
 
 ---
 
-## ?? Checklist de DiagnÛstico
+## ?? Checklist de Diagn√≥stico
 
 - [ ] `diagnose-supabase.ps1` ejecutado
 - [ ] Connection String tipo **PostgreSQL** (no SQLAzure)
@@ -333,19 +333,19 @@ az webapp log tail `
 - [ ] Tablas existen en Supabase (`\dt` muestra AspNetUsers, etc.)
 - [ ] `fix-azure-connection.ps1` ejecutado
 - [ ] `deploy-app.ps1` ejecutado
-- [ ] Logs muestran "ConexiÛn a base de datos exitosa"
-- [ ] AplicaciÛn en estado "Running"
+- [ ] Logs muestran "Conexi√≥n a base de datos exitosa"
+- [ ] Aplicaci√≥n en estado "Running"
 - [ ] Sitio web carga en navegador
 - [ ] Productos se muestran
 
 ---
 
-## ?? …xito
+## ?? √âxito
 
-Si todos los checkboxes est·n ?, tu aplicaciÛn deberÌa estar funcionando correctamente con la base de datos de Supabase.
+Si todos los checkboxes est√°n ?, tu aplicaci√≥n deber√≠a estar funcionando correctamente con la base de datos de Supabase.
 
 **URL**: https://compuhipermegared.azurewebsites.net
 
 **Credenciales Admin**:
 - Email: admin@computerhipermegared.com
-- Password: E_commerce123$
+- Password: <definida en Admin__Password>

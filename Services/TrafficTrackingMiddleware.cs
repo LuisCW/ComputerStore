@@ -15,6 +15,7 @@ public class TrafficTrackingMiddleware
         new PathString("/images"),
         new PathString("/favicon"),
         new PathString("/swagger"),
+        new PathString("/api"),
         new PathString("/healthz")
     ];
 
@@ -35,12 +36,12 @@ public class TrafficTrackingMiddleware
             return;
         }
 
-        // Asegurar sesión (forzar cookie escribiendo un valor mínimo una sola vez)
+        // Asegurar sesiÃ³n (forzar cookie escribiendo un valor mÃ­nimo una sola vez)
         if (!context.Session.Keys.Contains("_tv"))
         {
             context.Session.SetString("_tv", "1");
         }
-        var sessionId = context.Session.Id; // ahora sí persistirá
+        var sessionId = context.Session.Id; // ahora sÃ­ persistirÃ¡
 
         var referer = context.Request.Headers["Referer"].FirstOrDefault();
         var ua = context.Request.Headers["User-Agent"].FirstOrDefault();
@@ -65,7 +66,7 @@ public class TrafficTrackingMiddleware
         }
         if (string.IsNullOrEmpty(source)) source = "direct";
 
-        // Crear entidad antes del _next para mínima latencia en escritura posterior
+        // Crear entidad antes del _next para mÃ­nima latencia en escritura posterior
         var tev = new TrafficEvent
         {
             Fecha = DateTime.UtcNow,
@@ -83,7 +84,7 @@ public class TrafficTrackingMiddleware
 
         await _next(context);
 
-        // Opcional: podríamos condicionar por status code
+        // Opcional: podrÃ­amos condicionar por status code
         var status = context.Response.StatusCode;
         if (status >= 400) return; // no registrar errores
 
@@ -103,11 +104,11 @@ public class TrafficTrackingMiddleware
         if (!HttpMethods.IsGet(method)) return false; // Solo GET para simplicidad
         if (string.IsNullOrWhiteSpace(path)) return false;
 
-        // Evitar tracking de la mayor parte del admin excepto páginas de Analytics públicas internas
+        // Evitar tracking de la mayor parte del admin excepto pÃ¡ginas de Analytics pÃºblicas internas
         if (path.StartsWith("/Admin/Api", StringComparison.OrdinalIgnoreCase)) return false; // APIs admin
         if (path.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase) && !path.StartsWith("/Admin/Analytics", StringComparison.OrdinalIgnoreCase)) return false;
 
-        // Ignorar recursos estáticos
+        // Ignorar recursos estÃ¡ticos
         if (_ignorePrefixes.Any(p => path.StartsWith(p, StringComparison.OrdinalIgnoreCase))) return false;
 
         return true;
@@ -130,27 +131,27 @@ public class TrafficTrackingMiddleware
         if (ua.Contains("bot") || ua.Contains("crawler") || ua.Contains("spider"))
             return "Bot";
 
-        // iOS específico
+        // iOS especÃ­fico
         if (ua.Contains("iphone") || ua.Contains("ipod") || ua.Contains("ipad"))
             return "iOS";
 
-        // Android específico
+        // Android especÃ­fico
         if (ua.Contains("android"))
             return "Android";
 
-        // Windows específico - TODAS las versiones se mapean a Windows
+        // Windows especÃ­fico - TODAS las versiones se mapean a Windows
         if (ua.Contains("windows"))
             return "Windows";
 
-        // macOS específico
+        // macOS especÃ­fico
         if (ua.Contains("mac os") || ua.Contains("macintosh"))
             return "Mac";
 
-        // Linux específico
+        // Linux especÃ­fico
         if (ua.Contains("linux") && !ua.Contains("android"))
             return "Linux";
 
-        // Si no detectamos nada específico pero parece escritorio, es Windows
+        // Si no detectamos nada especÃ­fico pero parece escritorio, es Windows
         if ((ua.Contains("mozilla") || ua.Contains("firefox") || ua.Contains("chrome"))
             && !ua.Contains("mobile"))
             return "Windows";
@@ -165,7 +166,7 @@ public class TrafficTrackingMiddleware
             var uri = new Uri(referer);
             var domain = uri.Host.ToLower();
 
-            // WhatsApp y mensajería - MEJORADO
+            // WhatsApp y mensajerÃ­a - MEJORADO
             if (domain.Contains("whatsapp") || 
                 referer.Contains("whatsapp") || 
                 domain.Contains("wa.me") ||
@@ -196,7 +197,7 @@ public class TrafficTrackingMiddleware
             if (domain.Contains("snapchat.com"))
                 return "snapchat";
 
-            // Motores de búsqueda - EXPANDIDO
+            // Motores de bÃºsqueda - EXPANDIDO
             if (domain.Contains("google.") || domain.Contains("googleusercontent."))
                 return "google";
             if (domain.Contains("bing.com") || domain.Contains("msn.com"))
@@ -229,7 +230,7 @@ public class TrafficTrackingMiddleware
                 domain.Contains("constantcontact") || domain.Contains("campaign"))
                 return "email";
 
-            // Colombia específico
+            // Colombia especÃ­fico
             if (domain.Contains("eltiempo.com") || domain.Contains("semana.com") || 
                 domain.Contains("caracol.") || domain.Contains("rcn."))
                 return "noticias_colombia";

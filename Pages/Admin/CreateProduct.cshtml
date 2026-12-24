@@ -37,16 +37,16 @@
 <div class="card shadow">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">
-            <i class="fas fa-info-circle me-2"></i>InformaciÛn del Producto
+            <i class="fas fa-info-circle me-2"></i>Informaci√≥n del Producto
         </h6>
     </div>
     <div class="card-body">
         <form method="post" enctype="multipart/form-data" id="createProductForm">
-            <!-- InformaciÛn B·sica -->
+            <!-- Informaci√≥n B√°sica -->
             <div class="row mb-4">
                 <div class="col-12">
                     <h5 class="text-primary border-bottom pb-2">
-                        <i class="fas fa-tag me-2"></i>InformaciÛn B·sica
+                        <i class="fas fa-tag me-2"></i>Informaci√≥n B√°sica
                     </h5>
                 </div>
                 <div class="col-md-6">
@@ -65,12 +65,12 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Category" class="form-label">CategorÌa *</label>
+                        <label asp-for="Product.Category" class="form-label">Categor√≠a *</label>
                         <select asp-for="Product.Category" class="form-select" required onchange="toggleSpecifications()">
-                            <option value="">Seleccione una categorÌa</option>
+                            <option value="">Seleccione una categor√≠a</option>
                             <option value="Laptops">Laptops</option>
                             <option value="Computadores">Computadores</option>
-                            <option value="PerifÈricos">PerifÈricos</option>
+                            <option value="Perif√©ricos">Perif√©ricos</option>
                             <option value="Monitores">Monitores</option>
                             <option value="Componentes">Componentes</option>
                             <option value="Accesorios">Accesorios</option>
@@ -80,7 +80,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Price" class="form-label">?? Precio de Venta *</label>
+                        <label asp-for="Product.Price" class="form-label">Precio de Venta *</label>
                         <div class="input-group">
                             <span class="input-group-text">$</span>
                             <input asp-for="Product.Price" type="number" step="0.01" class="form-control" required />
@@ -90,18 +90,18 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.PrecioCompra" class="form-label">?? Precio Mayorista</label>
+                        <label asp-for="Product.PrecioCompra" class="form-label">Precio Mayorista</label>
                         <div class="input-group">
                             <span class="input-group-text">$</span>
                             <input asp-for="Product.PrecioCompra" type="number" step="0.01" class="form-control" />
                         </div>
-                        <small class="text-muted">Costo de reposiciÛn/compra al proveedor</small>
+                        <small class="text-muted">Costo de reposici√≥n/compra al proveedor</small>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label class="form-label">SKU (Autom·tico)</label>
-                        <input type="text" class="form-control" value="Se generar· autom·ticamente" disabled />
+                        <label class="form-label">SKU (Autom√°tico)</label>
+                        <input type="text" class="form-control" value="Se generar√° autom√°ticamente" disabled />
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -118,33 +118,33 @@
                             <option value="Gaming">Gaming</option>
                             <option value="Oficina">Oficina</option>
                             <option value="Profesional">Profesional</option>
-                            <option value="B·sico">B·sico</option>
+                            <option value="B√°sico">B√°sico</option>
                             <option value="Premium">Premium</option>
                         </select>
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Description" class="form-label">?? DescripciÛn</label>
-                        <textarea asp-for="Product.Description" class="form-control" rows="3" placeholder="DescripciÛn detallada del producto..."></textarea>
+                        <label asp-for="Product.Description" class="form-label">Descripci√≥n</label>
+                        <textarea asp-for="Product.Description" class="form-control" rows="3" placeholder="Descripci√≥n detallada del producto..."></textarea>
                     </div>
                 </div>
                 
-                <!-- ?? M⁄LTIPLES IM¡GENES -->
+                <!-- ?? M√öLTIPLES IM√ÅGENES -->
                 <div class="col-12">
                     <div class="form-group mb-3">
                         <label asp-for="Product.ImageFiles" class="form-label">
-                            <i class="fas fa-images me-2"></i>Subir Im·genes del Producto
+                            <i class="fas fa-images me-2"></i>Subir Im√°genes del Producto
                         </label>
                         <input asp-for="Product.ImageFiles" type="file" multiple accept="image/*" 
                                class="form-control" id="imageFiles" onchange="previewImages(this)">
                         <div class="form-text">
-                            Selecciona m˙ltiples im·genes (JPG, PNG, WebP). 
-                            <strong>M·ximo 10MB por imagen.</strong>
+                            Selecciona m√∫ltiples im√°genes (JPG, PNG, WebP). 
+                            <strong>M√°ximo 10MB por imagen.</strong>
                         </div>
                     </div>
                     
-                    <!-- Vista previa de im·genes -->
+                    <!-- Vista previa de im√°genes -->
                     <div id="imagePreviewContainer" class="row g-2 mb-3" style="display: none;"></div>
                     
                     <!-- Placeholder -->
@@ -152,7 +152,7 @@
                          style="height: 150px; border: 2px dashed #dee2e6; border-radius: 8px;">
                         <div class="text-center text-muted">
                             <i class="fas fa-cloud-upload-alt fa-3x mb-2"></i>
-                            <br>Arrastra im·genes aquÌ o selecciona archivos
+                            <br>Arrastra im√°genes aqu√≠ o selecciona archivos
                         </div>
                     </div>
                 </div>
@@ -174,7 +174,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.StockMinimo" class="form-label">Stock MÌnimo *</label>
+                        <label asp-for="Product.StockMinimo" class="form-label">Stock M√≠nimo *</label>
                         <input asp-for="Product.StockMinimo" type="number" min="0" class="form-control" value="5" required />
                         <small class="text-muted">Alerta cuando llegue a este nivel</small>
                     </div>
@@ -185,14 +185,14 @@
                         <select asp-for="Product.Availability" class="form-select">
                             <option value="Disponible">Disponible</option>
                             <option value="Agotado">Agotado</option>
-                            <option value="PrÛximamente">PrÛximamente</option>
+                            <option value="Pr√≥ximamente">Pr√≥ximamente</option>
                             <option value="Descontinuado">Descontinuado</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <!-- ?? SECCI”N DE DESCUENTOS -->
+            <!-- ?? SECCI√ìN DE DESCUENTOS -->
             <div class="row mb-4">
                 <div class="col-12">
                     <h5 class="text-danger border-bottom pb-2">
@@ -204,10 +204,10 @@
                         <input asp-for="Product.TieneDescuento" class="form-check-input" type="checkbox" 
                                id="tieneDescuentoSwitch" onchange="toggleDescuentoFields()">
                         <label class="form-check-label" for="tieneDescuentoSwitch">
-                            <strong>øAplicar descuento a este producto?</strong>
+                            <strong>¬øAplicar descuento a este producto?</strong>
                         </label>
                     </div>
-                    <small class="text-muted">Activa esta opciÛn para ofrecer un descuento temporal en este producto</small>
+                    <small class="text-muted">Activa esta opci√≥n para ofrecer un descuento temporal en este producto</small>
                 </div>
                 
                 <!-- Campos de descuento (ocultos por defecto) -->
@@ -234,7 +234,7 @@
                                 </label>
                                 <input asp-for="Product.FechaInicioDescuento" type="datetime-local" 
                                        class="form-control" id="fechaInicioDescuento">
-                                <small class="text-muted">Opcional: dÈjalo vacÌo para que inicie ahora</small>
+                                <small class="text-muted">Opcional: d√©jalo vac√≠o para que inicie ahora</small>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -244,7 +244,7 @@
                                 </label>
                                 <input asp-for="Product.FechaFinDescuento" type="datetime-local" 
                                        class="form-control" id="fechaFinDescuento">
-                                <small class="text-muted">Opcional: dÈjalo vacÌo para descuento permanente</small>
+                                <small class="text-muted">Opcional: d√©jalo vac√≠o para descuento permanente</small>
                             </div>
                         </div>
                     </div>
@@ -299,7 +299,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.TarjetaGrafica" class="form-label">Tarjeta Gr·fica</label>
+                        <label asp-for="Product.TarjetaGrafica" class="form-label">Tarjeta Gr√°fica</label>
                         <input asp-for="Product.TarjetaGrafica" class="form-control" />
                     </div>
                 </div>
@@ -317,11 +317,11 @@
                 </div>
             </div>
 
-            <!-- Especificaciones PerifÈricos -->
+            <!-- Especificaciones Perif√©ricos -->
             <div id="specs-perifericos" class="row mb-4" style="display: none;">
                 <div class="col-12">
                     <h5 class="text-info border-bottom pb-2">
-                        <i class="fas fa-mouse me-2"></i>Especificaciones de PerifÈricos
+                        <i class="fas fa-mouse me-2"></i>Especificaciones de Perif√©ricos
                     </h5>
                 </div>
                 <div class="col-md-4">
@@ -350,7 +350,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Retroiluminacion" class="form-label">RetroiluminaciÛn</label>
+                        <label asp-for="Product.Retroiluminacion" class="form-label">Retroiluminaci√≥n</label>
                         <input asp-for="Product.Retroiluminacion" class="form-control" />
                     </div>
                 </div>
@@ -371,7 +371,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Resolucion" class="form-label">ResoluciÛn</label>
+                        <label asp-for="Product.Resolucion" class="form-label">Resoluci√≥n</label>
                         <input asp-for="Product.Resolucion" class="form-control" />
                     </div>
                 </div>
@@ -410,7 +410,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="form-group mb-3">
-                        <label asp-for="Product.Garantia" class="form-label">GarantÌa</label>
+                        <label asp-for="Product.Garantia" class="form-label">Garant√≠a</label>
                         <input asp-for="Product.Garantia" class="form-control" />
                     </div>
                 </div>
@@ -432,7 +432,7 @@
     </div>
 </div>
 
-<!-- AÒadir validaciones del lado del cliente -->
+<!-- A√±adir validaciones del lado del cliente -->
 <div asp-validation-summary="All" class="text-danger"></div>
 
 @section Scripts {
@@ -447,7 +447,7 @@
             document.getElementById('specs-monitores').style.display = 'none';
             if (category === 'laptops' || category === 'computadores') {
                 document.getElementById('specs-laptops').style.display = 'block';
-            } else if (category === 'perifÈricos' || category === 'perifericos') {
+            } else if (category === 'perif√©ricos' || category === 'perifericos') {
                 document.getElementById('specs-perifericos').style.display = 'block';
             } else if (category === 'monitores') {
                 document.getElementById('specs-monitores').style.display = 'block';
@@ -501,7 +501,7 @@
             }
         }
         
-        // ?? VISTA PREVIA DE IM¡GENES
+        // ?? VISTA PREVIA DE IM√ÅGENES
         function previewImages(input) {
             const container = document.getElementById('imagePreviewContainer');
             const placeholder = document.getElementById('imagePlaceholder');
@@ -601,7 +601,7 @@
             const requiredFields = [
                 { id: 'Product_Name', name: 'Nombre del producto' },
                 { id: 'Product_Brand', name: 'Marca' },
-                { id: 'Product_Category', name: 'CategorÌa' },
+                { id: 'Product_Category', name: 'Categor√≠a' },
                 { id: 'Product_Price', name: 'Precio' }
             ];
 
@@ -623,7 +623,7 @@
                 isValid = false;
             }
             
-            // ?? VALIDAR DESCUENTO SI EST¡ ACTIVO
+            // ?? VALIDAR DESCUENTO SI EST√Å ACTIVO
             const tieneDescuento = document.getElementById('tieneDescuentoSwitch');
             if (tieneDescuento && tieneDescuento.checked) {
                 const porcentaje = document.getElementById('porcentajeDescuento');
@@ -635,7 +635,7 @@
                     isValid = false;
                 }
                 
-                // Validar fechas si est·n presentes
+                // Validar fechas si est√°n presentes
                 const fechaInicio = document.getElementById('fechaInicioDescuento').value;
                 const fechaFin = document.getElementById('fechaFinDescuento').value;
                 
@@ -666,7 +666,7 @@
                 porcentajeInput.addEventListener('input', calcularDescuentoPreview);
             }
 
-            // Manejar envÌo del formulario
+            // Manejar env√≠o del formulario
             const form = document.querySelector('form');
             const createBtn = document.getElementById('createProductBtn');
             const btnText = document.getElementById('btnText');

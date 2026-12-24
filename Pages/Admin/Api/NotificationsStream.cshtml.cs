@@ -1,5 +1,6 @@
 using ComputerStore.Data;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,7 +12,7 @@ namespace ComputerStore.Pages.Admin.Api
         private readonly ApplicationDbContext _context;
         public NotificationsStreamModel(ApplicationDbContext context) { _context = context; }
 
-        public async Task OnGetAsync(CancellationToken cancellationToken)
+        public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
         {
             Response.Headers.Add("Content-Type", "text/event-stream");
             Response.Headers.Add("Cache-Control", "no-cache");
@@ -53,6 +54,9 @@ namespace ComputerStore.Pages.Admin.Api
 
                 try { await Task.Delay(1000, cancellationToken); } catch { break; }
             }
+
+            // La respuesta ya se envió: no hay página que dibujar.
+            return new EmptyResult();
         }
     }
 }

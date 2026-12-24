@@ -66,7 +66,7 @@ namespace ComputerStore.Pages.Admin
 
                 if (pedido == null)
                 {
-                    TempData["ErrorMessage"] = $"No se encontrÛ el pedido #{SelectedOrderId}";
+                    TempData["ErrorMessage"] = $"No se encontr√≥ el pedido #{SelectedOrderId}";
                     _logger.LogWarning("Pedido no encontrado: {OrderId}", SelectedOrderId);
                     return RedirectToPage();
                 }
@@ -77,27 +77,27 @@ namespace ComputerStore.Pages.Admin
                     "APPROVED" or "Pagado" => "Pagado",
                     "REJECTED" or "DECLINED" or "Cancelado" => "Cancelado",
                     "PENDING" or "Pendiente" => "Pendiente",
-                    "EN_PREPARACION" or "Preparando" or "En PreparaciÛn" => "En PreparaciÛn",
+                    "EN_PREPARACION" or "Preparando" or "En Preparaci√≥n" => "En Preparaci√≥n",
                     "ENVIADO" or "Enviado" => "Enviado",
                     "ENTREGADO" or "Entregado" => "Entregado",
                     _ => NewStatus
                 };
 
-                // DevoluciÛn de stock
+                // Devoluci√≥n de stock
                 if (estadoAnterior == "Pagado" && pedido.Estado == "Cancelado" && pedido.Detalles != null)
                 {
                     foreach (var d in pedido.Detalles)
                         if (d.Producto != null) d.Producto.Stock += d.Cantidad;
                 }
 
-                // EnvÌo
+                // Env√≠o
                 var envio = pedido.Envio ?? await _context.Envios.FirstOrDefaultAsync(e => e.PedidoId == pedido.Id);
                 if (envio != null)
                 {
                     switch (pedido.Estado)
                     {
                         case "Pagado":
-                        case "En PreparaciÛn":
+                        case "En Preparaci√≥n":
                             envio.Estado = "PREPARANDO";
                             envio.FechaRecoleccion = null;
                             envio.FechaEntrega = null;
@@ -172,7 +172,7 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                _logger.LogInformation("Iniciando exportaciÛn de pedidos a Excel");
+                _logger.LogInformation("Iniciando exportaci√≥n de pedidos a Excel");
 
                 // Aplicar los mismos filtros que en OnGetAsync
                 var query = _context.Transacciones
@@ -258,12 +258,12 @@ namespace ComputerStore.Pages.Admin
             }
         }
 
-        // ?? EXPORTAR AN¡LISIS DE PEDIDOS (TABLA DIN¡MICA)
+        // ?? EXPORTAR AN√ÅLISIS DE PEDIDOS (TABLA DIN√ÅMICA)
         public async Task<IActionResult> OnGetExportAnalysisAsync()
         {
             try
             {
-                _logger.LogInformation("Iniciando exportaciÛn de an·lisis de pedidos");
+                _logger.LogInformation("Iniciando exportaci√≥n de an√°lisis de pedidos");
 
                 var allTransactions = await _context.Transacciones
                     .Include(t => t.Pedido)
@@ -302,8 +302,8 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al exportar an·lisis de pedidos");
-                TempData["ErrorMessage"] = $"Error al exportar an·lisis: {ex.Message}";
+                _logger.LogError(ex, "Error al exportar an√°lisis de pedidos");
+                TempData["ErrorMessage"] = $"Error al exportar an√°lisis: {ex.Message}";
                 return RedirectToPage();
             }
         }
@@ -332,7 +332,7 @@ namespace ComputerStore.Pages.Admin
                     query = query.Where(o => o.Estado == FilterStatus);
                 }
 
-                // Filtros de fecha con conversiÛn UTC
+                // Filtros de fecha con conversi√≥n UTC
                 if (FilterDateFrom.HasValue)
                 {
                     var fechaInicioUtc = DateTime.SpecifyKind(FilterDateFrom.Value.Date, DateTimeKind.Utc);

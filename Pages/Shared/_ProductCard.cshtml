@@ -1,0 +1,35 @@
+@using ComputerStore.Services
+@using ComputerStore.Services.Assistant
+@model ComputerStore.Models.Products
+@{
+    var disponible = CatalogQueryService.IsAvailable(Model);
+    var rebaja = Model.OriginalPrice > Model.Price ? (int)Math.Round((1 - Model.Price / Model.OriginalPrice.Value) * 100) : 0;
+}
+<article class="pc">
+    <partial name="_ProductPhoto" model="Model" />
+    @if (rebaja > 0)
+    {
+        <span class="off">-@rebaja%</span>
+    }
+    <div class="pc-body">
+        <h3><a href="/Product/@Model.Id">@Model.Name</a></h3>
+        <p class="spec">@AssistantEngine.Reason(Model)</p>
+        <div class="pc-foot">
+            <span class="price">
+                @if (rebaja > 0)
+                {
+                    <del>@AssistantEngine.Money(Model.OriginalPrice!.Value)</del>
+                }
+                @AssistantEngine.Money(Model.Price)
+            </span>
+            @if (disponible)
+            {
+                <button type="button" class="btn btn-primary btn-sm" data-add="@Model.Id" aria-label="Agregar @Model.Name al carrito">Agregar</button>
+            }
+            else
+            {
+                <span class="soldout">Agotado</span>
+            }
+        </div>
+    </div>
+</article>

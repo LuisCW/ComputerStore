@@ -65,7 +65,7 @@ private readonly UserManager<ApplicationUser> _userManager;
 
       var code = new Random().Next(100000, 999999).ToString();
 Console.WriteLine($"?? ========================================");
-            Console.WriteLine($"?? C覦IGO GENERADO: {code}");
+            Console.WriteLine($"?? C脫DIGO GENERADO: {code}");
 Console.WriteLine($"?? ========================================");
 
   // USAR HORA LOCAL DE COLOMBIA en lugar de UTC
@@ -102,28 +102,28 @@ Console.WriteLine($"?? ========================================");
    }
         });
 
-      Console.WriteLine($"?? Redirigiendo inmediatamente al formulario de verificaci髇...");
+      Console.WriteLine($"?? Redirigiendo inmediatamente al formulario de verificaci贸n...");
  return RedirectToPage();
  }
         public async Task<IActionResult> OnPostVerifyCodeAsync(string verificationCode)
         {
 Console.WriteLine($"");
-        Console.WriteLine($"?? ========== VERIFICANDO C覦IGO ==========");
-      Console.WriteLine($"?? C骴igo recibido: '{verificationCode}'");
+        Console.WriteLine($"?? ========== VERIFICANDO C脫DIGO ==========");
+      Console.WriteLine($"?? C贸digo recibido: '{verificationCode}'");
   
   var savedEmail = HttpContext.Session.GetString("PasswordResetEmail");
         var savedCode = HttpContext.Session.GetString("PasswordResetCode");
  var savedExpiry = HttpContext.Session.GetString("PasswordResetExpiry");
 
  Console.WriteLine($"?? Email en session: '{savedEmail ?? "NULL"}'");
- Console.WriteLine($"?? C骴igo en session: '{savedCode ?? "NULL"}'");
+ Console.WriteLine($"?? C贸digo en session: '{savedCode ?? "NULL"}'");
 
      if (string.IsNullOrEmpty(savedEmail) || string.IsNullOrEmpty(savedCode))
             {
-       Console.WriteLine($"? ERROR CR蚑ICO: No hay datos en session");
+       Console.WriteLine($"? ERROR CR脥TICO: No hay datos en session");
       Console.WriteLine($"? Limpiando session y volviendo al inicio");
        HttpContext.Session.Clear();
-      TempData["ErrorMessage"] = "Sesi髇 expirada. Por favor, solicita un nuevo c骴igo.";
+      TempData["ErrorMessage"] = "Sesi贸n expirada. Por favor, solicita un nuevo c贸digo.";
         return RedirectToPage();
       }
 
@@ -136,28 +136,28 @@ Console.WriteLine($"");
         var expiry = DateTime.Parse(savedExpiry);
     var now = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, colombiaTimeZone);
       
-       Console.WriteLine($"? Verificaci髇 de expiraci髇:");
+       Console.WriteLine($"? Verificaci贸n de expiraci贸n:");
  Console.WriteLine($"   Hora actual Colombia: {now:yyyy-MM-dd HH:mm:ss}");
-  Console.WriteLine($"   C骴igo expira: {expiry:yyyy-MM-dd HH:mm:ss}");
+  Console.WriteLine($"   C贸digo expira: {expiry:yyyy-MM-dd HH:mm:ss}");
         Console.WriteLine($"   Diferencia: {(expiry - now).TotalMinutes:F1} minutos");
     
   if (now > expiry)
      {
-  Console.WriteLine($"? C骴igo expirado");
+  Console.WriteLine($"? C贸digo expirado");
  HttpContext.Session.Clear();
-      TempData["ErrorMessage"] = "El c骴igo ha expirado. Solicita uno nuevo.";
+      TempData["ErrorMessage"] = "El c贸digo ha expirado. Solicita uno nuevo.";
 return RedirectToPage();
    }
 else
         {
-  Console.WriteLine($"? C骴igo a鷑 v醠ido");
+  Console.WriteLine($"? C贸digo a煤n v谩lido");
   }
    }
 
             if (string.IsNullOrWhiteSpace(verificationCode))
    {
-    Console.WriteLine($"? C骴igo vac韔");
- ModelState.AddModelError(string.Empty, "Debes ingresar el c骴igo.");
+    Console.WriteLine($"? C贸digo vac铆o");
+ ModelState.AddModelError(string.Empty, "Debes ingresar el c贸digo.");
  Input.Email = savedEmail;
        CodeSent = true;
   return Page();
@@ -166,13 +166,13 @@ else
        if (verificationCode.Length != 6)
  {
     Console.WriteLine($"? Longitud incorrecta: {verificationCode.Length}");
- ModelState.AddModelError(string.Empty, "El c骴igo debe tener 6 d韌itos.");
+ ModelState.AddModelError(string.Empty, "El c贸digo debe tener 6 d铆gitos.");
     Input.Email = savedEmail;
        CodeSent = true;
   return Page();
     }
 
-   // Comparar c骴igos (TRIM para evitar espacios)
+   // Comparar c贸digos (TRIM para evitar espacios)
      var cleanCode = verificationCode.Trim();
        var cleanSavedCode = savedCode.Trim();
    
@@ -182,15 +182,15 @@ else
    
     if (cleanCode != cleanSavedCode)
      {
-        Console.WriteLine($"? ? ? C覦IGO INCORRECTO ? ? ?");
-      // NO MOSTRAR EL C覦IGO ESPERADO - ES UN ERROR DE SEGURIDAD
-        ModelState.AddModelError(string.Empty, "C骴igo incorrecto. Int閚talo de nuevo.");
+        Console.WriteLine($"? ? ? C脫DIGO INCORRECTO ? ? ?");
+      // NO MOSTRAR EL C脫DIGO ESPERADO - ES UN ERROR DE SEGURIDAD
+        ModelState.AddModelError(string.Empty, "C贸digo incorrecto. Int茅ntalo de nuevo.");
    Input.Email = savedEmail;
      CodeSent = true;
          return Page();
      }
 
-   Console.WriteLine($"? ? ? C覦IGO CORRECTO ? ? ?");
+   Console.WriteLine($"? ? ? C脫DIGO CORRECTO ? ? ?");
 
        var user = await _userManager.FindByEmailAsync(savedEmail);
      if (user == null)

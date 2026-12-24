@@ -1,14 +1,14 @@
 @page
 @model ComputerStore.Pages.Admin.OrdersModel
 @{
-    ViewData["Title"] = "GestiÛn de Pedidos";
+    ViewData["Title"] = "Gesti√≥n de Pedidos";
     Layout = "_AdminLayout";
 }
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">
         <i class="fas fa-shopping-cart me-2"></i>
-        GestiÛn de Pedidos
+        Gesti√≥n de Pedidos
     </h1>
     <div>
         <div class="dropdown d-inline-block me-2">
@@ -20,7 +20,7 @@
                     <i class="fas fa-list me-2"></i>Lista de Pedidos
                 </a></li>
                 <li><a class="dropdown-item" href="#" onclick="exportarAnalisisPedidos()">
-                    <i class="fas fa-chart-pie me-2"></i>An·lisis y EstadÌsticas
+                    <i class="fas fa-chart-pie me-2"></i>An√°lisis y Estad√≠sticas
                 </a></li>
             </ul>
         </div>
@@ -49,7 +49,7 @@
     </div>
 }
 
-<!-- EstadÌsticas de Pedidos -->
+<!-- Estad√≠sticas de Pedidos -->
 <div class="row mb-4">
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-primary shadow h-100 py-2">
@@ -120,33 +120,33 @@
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">
-            <i class="fas fa-filter me-2"></i>Filtros y B˙squeda
+            <i class="fas fa-filter me-2"></i>Filtros y B√∫squeda
         </h6>
     </div>
     <div class="card-body">
         <form method="get" class="row g-3" id="filtrosForm">
             <div class="col-md-4">
-                <label for="search" class="form-label">?? Buscar pedido</label>
+                <label for="search" class="form-label">Buscar pedido</label>
                 <input type="text" class="form-control" name="search" id="search" value="@Model.SearchTerm" 
-                       placeholder="ID transacciÛn, ID pedido, usuario, email...">
+                       placeholder="ID transacci√≥n, ID pedido, usuario, email...">
             </div>
             <div class="col-md-2">
-                <label for="status" class="form-label">?? Estado</label>
+                <label for="status" class="form-label">Estado</label>
                 <select class="form-select" name="status" id="status">
                     <option value="">Todos los estados</option>
                     <option value="PENDING" selected="@(Model.FilterStatus == "PENDING")">? Pendiente</option>
                     <option value="APPROVED" selected="@(Model.FilterStatus == "APPROVED")">? Aprobado</option>
                     <option value="REJECTED" selected="@(Model.FilterStatus == "REJECTED")">? Rechazado</option>
-                    <option value="DECLINED" selected="@(Model.FilterStatus == "DECLINED")">?? Declinado</option>
+                    <option value="DECLINED" selected="@(Model.FilterStatus == "DECLINED")">Declinado</option>
                 </select>
             </div>
             <div class="col-md-3">
-                <label for="dateFrom" class="form-label">?? Fecha Desde</label>
+                <label for="dateFrom" class="form-label">Fecha Desde</label>
                 <input type="date" class="form-control" name="dateFrom" id="dateFrom" 
                        value="@Model.FilterDateFrom?.ToString("yyyy-MM-dd")">
             </div>
             <div class="col-md-3">
-                <label for="dateTo" class="form-label">?? Fecha Hasta</label>
+                <label for="dateTo" class="form-label">Fecha Hasta</label>
                 <input type="date" class="form-control" name="dateTo" id="dateTo" 
                        value="@Model.FilterDateTo?.ToString("yyyy-MM-dd")">
             </div>
@@ -179,10 +179,10 @@
                 <table class="table table-bordered admin-table" id="pedidosTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
-                            <th>ID TransacciÛn</th>
+                            <th>ID Transacci√≥n</th>
                             <th>ID Pedido</th>
                             <th>Fecha</th>
-                            <th>MÈtodo Pago</th>
+                            <th>M√©todo Pago</th>
                             <th>Monto</th>
                             <th>Estado</th>
                             <th>Cliente</th>
@@ -256,7 +256,7 @@
                                     {
                                         <small class="text-muted">
                                             <i class="fas fa-user-times me-1"></i>
-                                            InformaciÛn no disponible
+                                            Informaci√≥n no disponible
                                         </small>
                                     }
                                 </td>
@@ -264,7 +264,7 @@
                                     <div class="btn-group-vertical" role="group">
                                         <div class="btn-group mb-1" role="group">
                                             <a href="/Admin/Shipping?search=@pedido.TransactionId" 
-                                               class="btn btn-sm btn-outline-info" title="Ver envÌo">
+                                               class="btn btn-sm btn-outline-info" title="Ver env√≠o">
                                                 <i class="fas fa-truck"></i>
                                             </a>
                                             <button type="button" class="btn btn-sm btn-outline-primary" 
@@ -333,13 +333,13 @@
     </div>
 </div>
 
-<!-- Modal para detalles de transacciÛn -->
+<!-- Modal para detalles de transacci√≥n -->
 <div class="modal fade" id="detalleTransaccionModal" tabindex="-1" aria-labelledby="detalleTransaccionModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title" id="detalleTransaccionModalLabel">
-                    <i class="fas fa-receipt me-2"></i>Detalles de la TransacciÛn
+                    <i class="fas fa-receipt me-2"></i>Detalles de la Transacci√≥n
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
             </div>
@@ -396,17 +396,17 @@
             link.click();
             document.body.removeChild(link);
             
-            // Restaurar botÛn despuÈs de un momento
+            // Restaurar bot√≥n despu√©s de un momento
             setTimeout(() => {
                 event.target.innerHTML = originalText;
                 event.target.disabled = false;
             }, 2000);
         }
         
-        // ?? EXPORTAR AN¡LISIS DE PEDIDOS
+        // ?? EXPORTAR AN√ÅLISIS DE PEDIDOS
         function exportarAnalisisPedidos() {
             const originalText = event.target.innerHTML;
-            event.target.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Generando an·lisis...';
+            event.target.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Generando an√°lisis...';
             event.target.disabled = true;
             
             const link = document.createElement('a');
@@ -422,13 +422,13 @@
             }, 3000);
         }
 
-        // Ver detalles de transacciÛn
+        // Ver detalles de transacci√≥n
         function verDetallesTransaccion(transactionId) {
             const modal = new bootstrap.Modal(document.getElementById('detalleTransaccionModal'));
             modal.show();
             
             document.getElementById('detalleTransaccionModalLabel').innerHTML = 
-                `<i class="fas fa-receipt me-2"></i>TransacciÛn: ${transactionId}`;
+                `<i class="fas fa-receipt me-2"></i>Transacci√≥n: ${transactionId}`;
             
             // Buscar los detalles en la tabla actual
             const pedido = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Pedidos));
@@ -438,26 +438,26 @@
                 const content = `
                     <div class="row">
                         <div class="col-md-6">
-                            <h6 class="text-primary mb-3">InformaciÛn de la TransacciÛn</h6>
+                            <h6 class="text-primary mb-3">Informaci√≥n de la Transacci√≥n</h6>
                             <table class="table table-sm">
                                 <tr><td><strong>Transaction ID:</strong></td><td><code>${transaccion.transactionId}</code></td></tr>
                                 <tr><td><strong>Order ID:</strong></td><td><strong>${transaccion.orderId}</strong></td></tr>
                                 <tr><td><strong>Reference Code:</strong></td><td><code>${transaccion.referenceCode || 'N/A'}</code></td></tr>
                                 <tr><td><strong>Estado:</strong></td><td><span class="badge bg-primary">${transaccion.estado}</span></td></tr>
-                                <tr><td><strong>MÈtodo de Pago:</strong></td><td>${transaccion.metodoPago}</td></tr>
+                                <tr><td><strong>M√©todo de Pago:</strong></td><td>${transaccion.metodoPago}</td></tr>
                                 <tr><td><strong>Monto:</strong></td><td><strong class="text-success">${transaccion.monto.toLocaleString('es-CO', {style: 'currency', currency: 'COP'})}</strong></td></tr>
                                 <tr><td><strong>Moneda:</strong></td><td>${transaccion.moneda}</td></tr>
                             </table>
                         </div>
                         <div class="col-md-6">
-                            <h6 class="text-primary mb-3">InformaciÛn del Cliente</h6>
+                            <h6 class="text-primary mb-3">Informaci√≥n del Cliente</h6>
                             <table class="table table-sm">
                                 <tr><td><strong>Usuario:</strong></td><td>${transaccion.userName || 'N/A'}</td></tr>
                                 <tr><td><strong>Email:</strong></td><td>${transaccion.userEmail || 'N/A'}</td></tr>
                                 <tr><td><strong>Fecha:</strong></td><td>${new Date(transaccion.fechaTransaccion).toLocaleString('es-CO')}</td></tr>
                             </table>
                             
-                            <h6 class="text-primary mb-3 mt-4">InformaciÛn TÈcnica</h6>
+                            <h6 class="text-primary mb-3 mt-4">Informaci√≥n T√©cnica</h6>
                             <table class="table table-sm">
                                 <tr><td><strong>Trazability Code:</strong></td><td><code>${transaccion.trazabilityCode || 'N/A'}</code></td></tr>
                                 <tr><td><strong>Authorization Code:</strong></td><td><code>${transaccion.authorizationCode || 'N/A'}</code></td></tr>
@@ -470,7 +470,7 @@
                 document.getElementById('detalleTransaccionContent').innerHTML = content;
             } else {
                 document.getElementById('detalleTransaccionContent').innerHTML = 
-                    '<div class="alert alert-warning">No se encontraron detalles para esta transacciÛn.</div>';
+                    '<div class="alert alert-warning">No se encontraron detalles para esta transacci√≥n.</div>';
             }
         }
 
@@ -548,7 +548,7 @@ orderInput.type = 'hidden';
  window.print();
     }
 
-      // Inicializar DataTable si est· disponible
+      // Inicializar DataTable si est√° disponible
         document.addEventListener('DOMContentLoaded', function() {
    try {
      if (document.getElementById('pedidosTable')) {

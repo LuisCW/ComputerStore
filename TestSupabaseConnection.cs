@@ -5,16 +5,17 @@ using System.Threading.Tasks;
 namespace ComputerStore
 {
     /// <summary>
-    /// Herramienta de diagn髎tico para probar conexi髇 a Supabase
+    /// Herramienta de diagn贸stico para probar conexi贸n a Supabase
     /// Ejecutar: dotnet run --project TestSupabaseConnection.cs
     /// </summary>
     public class TestSupabaseConnection
     {
         public static async Task Main(string[] args)
         {
-   Console.WriteLine("?? DIAGN覵TICO DE CONEXI覰 A SUPABASE\n");
+   Console.WriteLine("?? DIAGN脫STICO DE CONEXI脫N A SUPABASE\n");
      
-            var connectionString = "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true";
+            var connectionString = Environment.GetEnvironmentVariable("SUPABASE_CONNECTION_STRING")
+                ?? throw new InvalidOperationException("Define SUPABASE_CONNECTION_STRING");
       
       try
        {
@@ -22,7 +23,7 @@ namespace ComputerStore
     using var connection = new NpgsqlConnection(connectionString);
    await connection.OpenAsync();
         
-    Console.WriteLine("? Conexi髇 exitosa!\n");
+    Console.WriteLine("? Conexi贸n exitosa!\n");
       
        // Listar tablas
     Console.WriteLine("?? Tablas en la base de datos:");
@@ -84,11 +85,11 @@ namespace ComputerStore
           Console.WriteLine($"  ??  No se pudieron leer las migraciones: {ex.Message}");
       }
 
-  Console.WriteLine("\n? Diagn髎tico completado exitosamente!");
+  Console.WriteLine("\n? Diagn贸stico completado exitosamente!");
             }
      catch (Exception ex)
     {
-                Console.WriteLine($"\n? ERROR DE CONEXI覰:");
+                Console.WriteLine($"\n? ERROR DE CONEXI脫N:");
      Console.WriteLine($"Tipo: {ex.GetType().Name}");
           Console.WriteLine($"Mensaje: {ex.Message}");
       Console.WriteLine($"\nDetalles completos:");

@@ -2,164 +2,64 @@ using ComputerStore.Models;
 using ComputerStore.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ComputerStore.Pages
 {
     public class ProductsModel : BasePageModel
     {
-        private readonly LittleCarService _carritoService;
-        private readonly IProductService _productService;
-        private readonly ILogger<ProductsModel> _logger;
+        private const int TamanoPagina = 24;
+        private readonly CatalogQueryService _catalogo;
 
-        public List<Products> PagedProductos { get; set; } = new List<Products>();
-        public List<string> Categorias { get; set; } = new List<string>();
-        public List<string> Marcas { get; set; } = new List<string>();
-        public List<string> Colores { get; set; } = new List<string>();
-        public string CurrentFilter { get; set; } = string.Empty;
-        public string SearchTerm { get; set; } = string.Empty;
+        [BindProperty(SupportsGet = true)] public string? Q { get; set; }
+        [BindProperty(SupportsGet = true)] public string? Category { get; set; }
+        [BindProperty(SupportsGet = true)] public string? Component { get; set; }
+        [BindProperty(SupportsGet = true)] public string? Brand { get; set; }
+        [BindProperty(SupportsGet = true)] public decimal? Min { get; set; }
+        [BindProperty(SupportsGet = true)] public decimal? Max { get; set; }
+        [BindProperty(SupportsGet = true)] public bool Available { get; set; }
+        [BindProperty(SupportsGet = true)] public string? Sort { get; set; }
+        // "page" es un nombre reservado por el enrutador de Razor Pages.
+        [BindProperty(SupportsGet = true, Name = "p")] public int Pagina { get; set; } = 1;
 
-        // Pagination
-        [BindProperty(SupportsGet = true)]
-        public int PageNumber { get; set; } = 1;
-        [BindProperty(SupportsGet = true)]
-        public int PageSize { get; set; } = 15;
-        public int TotalItems { get; set; }
-        public int TotalPages { get; set; }
+        public List<Products> Productos { get; private set; } = new();
+        public List<string> Categorias { get; private set; } = new();
+        public List<string> Tipos { get; private set; } = new();
+        public List<string> Marcas { get; private set; } = new();
+        public int Total { get; private set; }
+        public int TotalPaginas { get; private set; }
 
-        public ProductsModel(LittleCarService carritoService, SignInManager<ApplicationUser> signInManager, ILogger<ProductsModel> logger, IProductService productService) 
-            : base(signInManager)
+        public ProductsModel(CatalogQueryService catalogo, SignInManager<ApplicationUser> signInManager) : base(signInManager)
         {
-            _carritoService = carritoService;
-            _logger = logger;
-            _productService = productService;
+            _catalogo = catalogo;
         }
 
-        // Bind page from query string using parameter name 'page'
-        public async Task OnGetAsync(int? page, string? category, string? search)
+        public async Task OnGetAsync(string? search)
         {
-            // prefer explicit parameter
-            if (page.HasValue && page.Value > 0)
-            {
-                PageNumber = page.Value;
-            }
-            else if (Request?.Query != null && Request.Query.ContainsKey("page"))
-            {
-                var raw = Request.Query["page"].ToString();
-                if (int.TryParse(raw, out var p)) PageNumber = p;
-            }
+            Q ??= search; // Enlaces antiguos.
 
-            if (PageNumber < 1) PageNumber = 1;
-            if (PageSize < 1) PageSize = 15;
+            var enCategoria = await _catalogo.SearchAsync(new CatalogFilter(Category: Category));
+            Categorias = (await _catalogo.GetAllAsync()).Select(p => p.Category).Distinct().Order().ToList();
+            Tipos = enCategoria.Select(p => p.Component).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct().Order().ToList();
+            // Al cambiar de categor√≠a, un tipo que no existe en la nueva dejar√≠a la lista vac√≠a.
+            if (!Tipos.Contains(Component ?? "", StringComparer.OrdinalIgnoreCase)) Component = null;
+            Marcas = enCategoria.SelectMany(CatalogQueryService.Brands).Distinct(StringComparer.OrdinalIgnoreCase).Order().ToList();
 
-            CurrentFilter = category ?? string.Empty;
-            SearchTerm = search ?? string.Empty;
-
-            await CargarProductosAsync();
-            await CargarFiltrosAsync();
+            var resultado = await _catalogo.SearchAsync(new CatalogFilter(Q, Category, Brand, Component, Min, Max, Available, Sort));
+            Total = resultado.Count;
+            TotalPaginas = Math.Max(1, (int)Math.Ceiling(Total / (double)TamanoPagina));
+            Pagina = Math.Clamp(Pagina, 1, TotalPaginas);
+            Productos = resultado.Skip((Pagina - 1) * TamanoPagina).Take(TamanoPagina).ToList();
         }
 
-        public override async Task<IActionResult> OnPostAsync(string? action = null, string? returnUrl = null)
+        public string UrlPagina(int pagina)
         {
-            // Manejar logout primero
-            if (action == "logout")
+            var q = new Dictionary<string, string?>
             {
-                return await HandleLogout(returnUrl);
-            }
-            
-            return RedirectToPage();
-        }
-
-        public async Task<IActionResult> OnPostAgregarAlCarrito(int id)
-        {
-            try
-            {
-                var producto = await _productService.GetProductByIdAsync(id);
-                if (producto == null)
-                {
-                    return new JsonResult(new { success = false, message = "Producto no encontrado" });
-                }
-
-                // ValidaciÛn de stock agotado
-                if (producto.Stock <= 0 || string.Equals(producto.Availability?.Trim(), "Agotado", StringComparison.OrdinalIgnoreCase))
-                {
-                    return new JsonResult(new { success = false, message = "Este producto est· agotado y no se puede agregar al carrito." });
-                }
-
-                int nuevaCantidad = _carritoService.AgregarAlCarrito(producto);
-
-                var response = new {
-                    success = true,
-                    cartCount = nuevaCantidad,
-                    message = $"{producto.Name} agregado al carrito",
-                    productName = producto.Name
-                };
-
-                return new JsonResult(response);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error al agregar producto {Id} al carrito", id);
-                return new JsonResult(new { success = false, message = $"Error: {ex.Message}" });
-            }
-        }
-
-        private async Task CargarProductosAsync()
-        {
-            try
-            {
-                // Usar paginaciÛn en base de datos en lugar de cargar todo en memoria
-                (List<Products> productos, int totalCount) result;
-
-                if (!string.IsNullOrWhiteSpace(SearchTerm))
-                {
-                    // B˙squeda con paginaciÛn
-                    result = await _productService.SearchProductsPagedAsync(SearchTerm, PageNumber, PageSize);
-                }
-                else if (!string.IsNullOrWhiteSpace(CurrentFilter))
-                {
-                    // Filtro por categorÌa con paginaciÛn
-                    result = await _productService.GetProductsByCategoryPagedAsync(CurrentFilter, PageNumber, PageSize);
-                }
-                else
-                {
-                    // Todos los productos con paginaciÛn
-                    result = await _productService.GetProductsPagedAsync(PageNumber, PageSize);
-                }
-
-                PagedProductos = result.productos;
-                TotalItems = result.totalCount;
-
-                // Calcular p·ginas totales
-                TotalPages = (int)Math.Ceiling((double)TotalItems / PageSize);
-                if (TotalPages == 0) TotalPages = 1;
-                if (PageNumber > TotalPages) PageNumber = TotalPages;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error al cargar productos paginados");
-                PagedProductos = new List<Products>();
-                TotalItems = 0;
-                TotalPages = 1;
-            }
-        }
-
-        private async Task CargarFiltrosAsync()
-        {
-            try
-            {
-                // Cargar filtros sin traer todos los productos
-                Categorias = await _productService.GetCategoriesAsync();
-                Marcas = await _productService.GetBrandsAsync();
-                Colores = await _productService.GetColorsAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error al cargar filtros");
-                Categorias = new List<string>();
-                Marcas = new List<string>();
-                Colores = new List<string>();
-            }
+                ["q"] = Q, ["category"] = Category, ["component"] = Component, ["brand"] = Brand,
+                ["min"] = Min?.ToString("0"), ["max"] = Max?.ToString("0"),
+                ["available"] = Available ? "true" : null, ["sort"] = Sort, ["p"] = pagina > 1 ? pagina.ToString() : null
+            };
+            return "/Products" + QueryString.Create(q.Where(x => !string.IsNullOrEmpty(x.Value)));
         }
     }
 }

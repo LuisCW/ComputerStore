@@ -31,12 +31,12 @@ namespace ComputerStore.Pages.Admin.Marketing
         public int TotalRegistros { get; set; }
         public bool TablaExiste { get; set; }
 
-        // Nuevas propiedades para gestión de cuentas
+        // Nuevas propiedades para gestiÃ³n de cuentas
         public List<MarketingAccount> CuentasMarketing { get; set; } = new();
         public Dictionary<string, bool> EstadoCuentas { get; set; } = new();
         public Dictionary<string, DateTime> UltimaActualizacion { get; set; } = new();
 
-        // Formulario para agregar/editar campaña
+        // Formulario para agregar/editar campaÃ±a
         [BindProperty]
         public MarketingCost NuevaCampana { get; set; } = new();
 
@@ -50,7 +50,7 @@ namespace ComputerStore.Pages.Admin.Marketing
         {
             try
             {
-                // Verificar si existe la tabla MarketingCosts usando un método más seguro
+                // Verificar si existe la tabla MarketingCosts usando un mÃ©todo mÃ¡s seguro
                 TablaExiste = false;
                 
                 try 
@@ -67,14 +67,14 @@ namespace ComputerStore.Pages.Admin.Marketing
 
                 if (TablaExiste)
                 {
-                    // Cargar datos de marketing de los últimos 30 días
+                    // Cargar datos de marketing de los Ãºltimos 30 dÃ­as
                     MarketingCosts = await _context.MarketingCosts
                         .Where(m => m.Fecha >= DateTime.UtcNow.AddDays(-30))
                         .OrderByDescending(m => m.Fecha)
                         .ThenBy(m => m.Canal)
                         .ToListAsync();
 
-                    // Calcular estadísticas
+                    // Calcular estadÃ­sticas
                     CostoPorCanal = MarketingCosts
                         .GroupBy(m => m.Canal)
                         .ToDictionary(g => g.Key, g => g.Sum(m => m.CostoTotal));
@@ -115,7 +115,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                 var marketingCosts = new List<MarketingCost>();
                 var fechaBase = DateTime.UtcNow.Date;
 
-                // Generar datos para los últimos 30 días
+                // Generar datos para los Ãºltimos 30 dÃ­as
                 for (int dia = -29; dia <= 0; dia++)
                 {
                     var fecha = fechaBase.AddDays(dia);
@@ -153,7 +153,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                     {
                         Fecha = fecha,
                         Canal = "SEO",
-                        Campana = "Optimización Orgánica",
+                        Campana = "OptimizaciÃ³n OrgÃ¡nica",
                         CostoTotal = 50000, // 50k diarios = 1.5M mensual
                         TipoCampana = "Organic",
                         Notas = "Herramientas SEO y mantenimiento"
@@ -169,7 +169,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                             Campana = "Newsletter y Promociones",
                             CostoTotal = random.Next(25000, 40000),
                             TipoCampana = "Email",
-                            Notas = "Plataforma email + diseño"
+                            Notas = "Plataforma email + diseÃ±o"
                         });
                     }
 
@@ -192,7 +192,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                 await _context.MarketingCosts.AddRangeAsync(marketingCosts);
                 await _context.SaveChangesAsync();
 
-                TempData["Success"] = $"¡Datos insertados exitosamente! {marketingCosts.Count} registros creados.";
+                TempData["Success"] = $"Â¡Datos insertados exitosamente! {marketingCosts.Count} registros creados.";
             }
             catch (Exception ex)
             {
@@ -206,12 +206,12 @@ namespace ComputerStore.Pages.Admin.Marketing
         {
             try
             {
-                // Asegurar que existen las columnas necesarias en DB (auto-migración ligera)
+                // Asegurar que existen las columnas necesarias en DB (auto-migraciÃ³n ligera)
                 await EnsureDiscountColumnsAsync();
 
                 if (!ModelState.IsValid)
                 {
-                    TempData["Error"] = "Datos de campaña inválidos. Revise los campos.";
+                    TempData["Error"] = "Datos de campaÃ±a invÃ¡lidos. Revise los campos.";
                     return RedirectToPage();
                 }
 
@@ -230,7 +230,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                     && (!campanaInicioUtc.HasValue || DateTime.UtcNow >= campanaInicioUtc.Value)
                     && (!campanaFinUtc.HasValue || DateTime.UtcNow <= campanaFinUtc.Value);
 
-                // Si es una edición
+                // Si es una ediciÃ³n
                 if (EditandoCampanaId.HasValue)
                 {
                     var campanaExistente = await _context.MarketingCosts.FindAsync(EditandoCampanaId.Value);
@@ -245,7 +245,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                         campanaExistente.TipoCampana = NuevaCampana.TipoCampana;
                         campanaExistente.Notas = NuevaCampana.Notas;
 
-                        // Campos de descuento por categoría
+                        // Campos de descuento por categorÃ­a
                         campanaExistente.AplicaDescuento = NuevaCampana.AplicaDescuento;
                         campanaExistente.PorcentajeDescuento = NuevaCampana.PorcentajeDescuento;
                         campanaExistente.CategoriaDescuento = NuevaCampana.CategoriaDescuento;
@@ -255,16 +255,16 @@ namespace ComputerStore.Pages.Admin.Marketing
 
                         await _context.SaveChangesAsync();
 
-                        // Aplicar descuento en productos según categoría
+                        // Aplicar descuento en productos segÃºn categorÃ­a
                         await AplicarDescuentoPorCampanaAsync(campanaExistente);
 
                         await ActualizarKPIsMarketing();
-                        TempData["Success"] = "Campaña actualizada exitosamente. KPIs y descuentos aplicados.";
+                        TempData["Success"] = "CampaÃ±a actualizada exitosamente. KPIs y descuentos aplicados.";
                     }
                 }
                 else
                 {
-                    // Agregar nueva campaña
+                    // Agregar nueva campaÃ±a
                     NuevaCampana.Fecha = DateTime.UtcNow;
                     NuevaCampana.FechaInicioDescuento = campanaInicioUtc;
                     NuevaCampana.FechaFinDescuento = campanaFinUtc;
@@ -272,22 +272,22 @@ namespace ComputerStore.Pages.Admin.Marketing
                     await _context.MarketingCosts.AddAsync(NuevaCampana);
                     await _context.SaveChangesAsync();
 
-                    // Aplicar descuento en productos según categoría
+                    // Aplicar descuento en productos segÃºn categorÃ­a
                     await AplicarDescuentoPorCampanaAsync(NuevaCampana);
 
                     await ActualizarKPIsMarketing();
                     await CrearEventoTraficoSiCorresponde(NuevaCampana);
-                    TempData["Success"] = "Campaña agregada exitosamente. KPIs y descuentos aplicados.";
+                    TempData["Success"] = "CampaÃ±a agregada exitosamente. KPIs y descuentos aplicados.";
                 }
             }
             catch (DbUpdateException ex)
             {
                 var inner = ex.InnerException?.Message ?? ex.Message;
-                TempData["Error"] = $"Error procesando campaña: {inner}";
+                TempData["Error"] = $"Error procesando campaÃ±a: {inner}";
             }
             catch (Exception ex)
             {
-                TempData["Error"] = $"Error procesando campaña: {ex.Message}";
+                TempData["Error"] = $"Error procesando campaÃ±a: {ex.Message}";
             }
 
             return RedirectToPage();
@@ -308,7 +308,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             }
             var result = sb.ToString().Normalize(NormalizationForm.FormC);
 
-            // agrupar sinónimos
+            // agrupar sinÃ³nimos
             return result switch
             {
                 "computadoras de escritorio" or "computadores" or "computadoras" or "pc" or "escritorio" => "computadores",
@@ -362,7 +362,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             }
             catch (Exception ex)
             {
-                TempData["Warning"] = $"Campaña guardada, pero hubo un problema aplicando el descuento: {ex.Message}";
+                TempData["Warning"] = $"CampaÃ±a guardada, pero hubo un problema aplicando el descuento: {ex.Message}";
             }
         }
 
@@ -375,16 +375,16 @@ namespace ComputerStore.Pages.Admin.Marketing
                 {
                     _context.MarketingCosts.Remove(campana);
                     await _context.SaveChangesAsync();
-                    TempData["Success"] = "Campaña eliminada exitosamente.";
+                    TempData["Success"] = "CampaÃ±a eliminada exitosamente.";
                 }
                 else
                 {
-                    TempData["Warning"] = "Campaña no encontrada.";
+                    TempData["Warning"] = "CampaÃ±a no encontrada.";
                 }
             }
             catch (Exception ex)
             {
-                TempData["Error"] = $"Error eliminando campaña: {ex.Message}";
+                TempData["Error"] = $"Error eliminando campaÃ±a: {ex.Message}";
             }
 
             return RedirectToPage();
@@ -422,7 +422,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                         }
                     });
                 }
-                return new JsonResult(new { success = false, message = "Campaña no encontrada" });
+                return new JsonResult(new { success = false, message = "CampaÃ±a no encontrada" });
             }
             catch (Exception ex)
             {
@@ -452,14 +452,14 @@ namespace ComputerStore.Pages.Admin.Marketing
         {
             try
             {
-                // Usar Entity Framework para crear la tabla asegurándonos de que exista
+                // Usar Entity Framework para crear la tabla asegurÃ¡ndonos de que exista
                 await _context.Database.EnsureCreatedAsync();
                 
                 // Verificar si la tabla tiene la estructura correcta
                 try 
                 {
                     var count = await _context.MarketingCosts.CountAsync();
-                    TempData["Success"] = "¡Tabla MarketingCosts verificada exitosamente!";
+                    TempData["Success"] = "Â¡Tabla MarketingCosts verificada exitosamente!";
                 }
                 catch
                 {
@@ -486,7 +486,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                     ";
 
                     await _context.Database.ExecuteSqlRawAsync(sql);
-                    TempData["Success"] = "¡Tabla MarketingCosts creada exitosamente!";
+                    TempData["Success"] = "Â¡Tabla MarketingCosts creada exitosamente!";
                 }
             }
             catch (Exception ex)
@@ -499,7 +499,7 @@ namespace ComputerStore.Pages.Admin.Marketing
 
         private void CargarCuentasMarketing()
         {
-            // Cargar configuración de cuentas de marketing predefinidas
+            // Cargar configuraciÃ³n de cuentas de marketing predefinidas
             CuentasMarketing = new List<MarketingAccount>
             {
                 new MarketingAccount { Canal = "Google Ads", Plataforma = "google_ads", Icono = "fab fa-google", Color = "warning", RequiereApi = true },
@@ -561,9 +561,9 @@ namespace ComputerStore.Pages.Admin.Marketing
 
                 if (conectado)
                 {
-                    TempData["Success"] = $"¡{canal} conectado exitosamente! Los datos se sincronizarán automáticamente.";
+                    TempData["Success"] = $"Â¡{canal} conectado exitosamente! Los datos se sincronizarÃ¡n automÃ¡ticamente.";
                     
-                    // Recalcular KPIs después de la conexión
+                    // Recalcular KPIs despuÃ©s de la conexiÃ³n
                     await ActualizarKPIsMarketing();
                 }
                 else
@@ -571,21 +571,21 @@ namespace ComputerStore.Pages.Admin.Marketing
                     TempData["Error"] = $"Error conectando {canal}. Verifica tus credenciales.";
                 }
 
-                return new JsonResult(new { success = conectado, message = conectado ? "Conexión exitosa" : "Error en conexión" });
+                return new JsonResult(new { success = conectado, message = conectado ? "ConexiÃ³n exitosa" : "Error en conexiÃ³n" });
             }
             catch (Exception ex)
             {
-                TempData["Error"] = $"Error procesando conexión: {ex.Message}";
+                TempData["Error"] = $"Error procesando conexiÃ³n: {ex.Message}";
                 return new JsonResult(new { success = false, message = ex.Message });
             }
         }
 
-        // NUEVO: Sincronización manual de datos
+        // NUEVO: SincronizaciÃ³n manual de datos
         public async Task<IActionResult> OnPostSincronizarDatosAsync(string canal)
         {
             try
             {
-                // TODO: Llamar al servicio de sincronización según el canal
+                // TODO: Llamar al servicio de sincronizaciÃ³n segÃºn el canal
                 switch (canal.ToLower())
                 {
                     case "google ads":
@@ -599,7 +599,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                         break;
                 }
 
-                // Recalcular estadísticas
+                // Recalcular estadÃ­sticas
                 await ActualizarKPIsMarketing();
                 
                 TempData["Success"] = $"Datos de {canal} sincronizados exitosamente.";
@@ -612,7 +612,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             return RedirectToPage();
         }
 
-        // NUEVO MÉTODO: Actualizar KPIs automáticamente
+        // NUEVO MÃ‰TODO: Actualizar KPIs automÃ¡ticamente
         private async Task ActualizarKPIsMarketing()
         {
             try
@@ -672,7 +672,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creando métricas SEO: {ex.Message}");
+                Console.WriteLine($"Error creando mÃ©tricas SEO: {ex.Message}");
             }
         }
 
@@ -705,7 +705,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creando métricas Referrals: {ex.Message}");
+                Console.WriteLine($"Error creando mÃ©tricas Referrals: {ex.Message}");
             }
         }
 
@@ -733,7 +733,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creando evento de tráfico: {ex.Message}");
+                Console.WriteLine($"Error creando evento de trÃ¡fico: {ex.Message}");
             }
         }
 
@@ -752,7 +752,7 @@ namespace ComputerStore.Pages.Admin.Marketing
                     @"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='MarketingCosts' AND column_name='FechaFinDescuento') THEN ALTER TABLE ""MarketingCosts"" ADD COLUMN ""FechaFinDescuento"" timestamp with time zone NULL; END IF; END $$;",
                     @"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='MarketingCosts' AND column_name='DescuentoActivo') THEN ALTER TABLE ""MarketingCosts"" ADD COLUMN ""DescuentoActivo"" boolean NOT NULL DEFAULT false; END IF; END $$;",
 
-                    // Productos (por si aún no existen)
+                    // Productos (por si aÃºn no existen)
                     @"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Productos' AND column_name='TieneDescuento') THEN ALTER TABLE ""Productos"" ADD COLUMN ""TieneDescuento"" boolean NOT NULL DEFAULT false; END IF; END $$;",
                     @"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Productos' AND column_name='PorcentajeDescuento') THEN ALTER TABLE ""Productos"" ADD COLUMN ""PorcentajeDescuento"" numeric(5,2) NULL; END IF; END $$;",
                     @"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='Productos' AND column_name='FechaInicioDescuento') THEN ALTER TABLE ""Productos"" ADD COLUMN ""FechaInicioDescuento"" timestamp with time zone NULL; END IF; END $$;",
@@ -766,7 +766,7 @@ namespace ComputerStore.Pages.Admin.Marketing
             }
             catch
             {
-                // No bloquear flujo si falla; se verá en el guardado posterior
+                // No bloquear flujo si falla; se verÃ¡ en el guardado posterior
             }
         }
     }

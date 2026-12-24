@@ -1,17 +1,17 @@
-# Script para Diagnosticar la Conexión a Supabase
-# Este script verifica que la configuración de Supabase esté correcta
+ï»¿# Script para Diagnosticar la ConexiÃ³n a Supabase
+# Este script verifica que la configuraciÃ³n de Supabase estÃ© correcta
 
-Write-Host "?? DIAGNÓSTICO DE CONEXIÓN A SUPABASE" -ForegroundColor Green
+Write-Host "?? DIAGNÃ“STICO DE CONEXIÃ“N A SUPABASE" -ForegroundColor Green
 Write-Host "======================================`n" -ForegroundColor Green
 
-# Información de Supabase
+# InformaciÃ³n de Supabase
 $SupabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $SupabasePort = 5432
 $SupabaseDb = "postgres"
 $SupabaseUser = "postgres"
-$SupabasePassword = "CwJ4jyBHT2FBX_x"
+$SupabasePassword = $env:SUPABASE_DB_PASSWORD
 
-Write-Host "?? Información de Supabase:" -ForegroundColor Cyan
+Write-Host "?? InformaciÃ³n de Supabase:" -ForegroundColor Cyan
 Write-Host "   Host: $SupabaseHost"
 Write-Host "   Puerto: $SupabasePort"
 Write-Host "   Base de Datos: $SupabaseDb"
@@ -31,8 +31,8 @@ try {
 Write-Host "   Error: $($_.Exception.Message)`n" -ForegroundColor Red
 }
 
-# 2. Verificar resolución DNS
-Write-Host "2??  Verificando resolución DNS..." -ForegroundColor Yellow
+# 2. Verificar resoluciÃ³n DNS
+Write-Host "2??  Verificando resoluciÃ³n DNS..." -ForegroundColor Yellow
 
 try {
     $dnsResult = Resolve-DnsName -Name $SupabaseHost -ErrorAction Stop
@@ -46,7 +46,7 @@ Write-Host ""
     Write-Host "   Error: $($_.Exception.Message)`n" -ForegroundColor Red
 }
 
-# 3. Verificar que psql esté instalado
+# 3. Verificar que psql estÃ© instalado
 Write-Host "3??  Verificando herramientas PostgreSQL..." -ForegroundColor Yellow
 
 $psqlPath = Get-Command psql -ErrorAction SilentlyContinue
@@ -54,8 +54,8 @@ $psqlPath = Get-Command psql -ErrorAction SilentlyContinue
 if ($psqlPath) {
     Write-Host "   ? psql encontrado: $($psqlPath.Source)`n" -ForegroundColor Green
     
-    # 4. Intentar conexión con psql
-    Write-Host "4??  Intentando conexión con psql..." -ForegroundColor Yellow
+    # 4. Intentar conexiÃ³n con psql
+    Write-Host "4??  Intentando conexiÃ³n con psql..." -ForegroundColor Yellow
   
     $env:PGPASSWORD = $SupabasePassword
     $connectionString = "postgresql://${SupabaseUser}@${SupabaseHost}:${SupabasePort}/${SupabaseDb}?sslmode=require"
@@ -67,8 +67,8 @@ if ($psqlPath) {
   $result = psql $connectionString -c $query 2>&1
     
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "   ? Conexión exitosa!" -ForegroundColor Green
-        Write-Host "   ?? Versión PostgreSQL:" -ForegroundColor Cyan
+        Write-Host "   ? ConexiÃ³n exitosa!" -ForegroundColor Green
+        Write-Host "   ?? VersiÃ³n PostgreSQL:" -ForegroundColor Cyan
         Write-Host "   $($result[2])`n" -ForegroundColor Gray
         
       # 5. Verificar tablas
@@ -124,8 +124,8 @@ if ($psqlPath) {
     Write-Host "   - O con Chocolatey: choco install postgresql`n" -ForegroundColor Gray
 }
 
-# 7. Verificar configuración en Azure
-Write-Host "7??  Verificando configuración en Azure..." -ForegroundColor Yellow
+# 7. Verificar configuraciÃ³n en Azure
+Write-Host "7??  Verificando configuraciÃ³n en Azure..." -ForegroundColor Yellow
 
 $ResourceGroup = "CompuHiperMegaRed"
 $WebAppName = "compuhipermegared"
@@ -159,8 +159,8 @@ if ($azureConnString) {
     Write-Host "   ?? Ejecuta fix-azure-connection.ps1 para configurar`n" -ForegroundColor Cyan
 }
 
-# 8. Verificar estado de la aplicación
-Write-Host "8??  Verificando estado de la aplicación en Azure..." -ForegroundColor Yellow
+# 8. Verificar estado de la aplicaciÃ³n
+Write-Host "8??  Verificando estado de la aplicaciÃ³n en Azure..." -ForegroundColor Yellow
 
 $appState = az webapp show `
     --resource-group $ResourceGroup `
@@ -169,21 +169,21 @@ $appState = az webapp show `
     -o tsv 2>&1
 
 if ($appState -eq "Running") {
-    Write-Host "   ? Aplicación en estado: $appState`n" -ForegroundColor Green
+    Write-Host "   ? AplicaciÃ³n en estado: $appState`n" -ForegroundColor Green
 } else {
-    Write-Host "   ??  Aplicación en estado: $appState`n" -ForegroundColor Yellow
+    Write-Host "   ??  AplicaciÃ³n en estado: $appState`n" -ForegroundColor Yellow
 }
 
 # Resumen
 Write-Host "======================================" -ForegroundColor Green
-Write-Host "?? RESUMEN DEL DIAGNÓSTICO" -ForegroundColor Green
+Write-Host "?? RESUMEN DEL DIAGNÃ“STICO" -ForegroundColor Green
 Write-Host "======================================`n" -ForegroundColor Green
 
-Write-Host "Si todo está ?, la base de datos debería funcionar." -ForegroundColor Cyan
+Write-Host "Si todo estÃ¡ ?, la base de datos deberÃ­a funcionar." -ForegroundColor Cyan
 Write-Host "Si hay ?, ejecuta estos scripts en orden:`n" -ForegroundColor Cyan
 
-Write-Host "1??  .\fix-azure-connection.ps1    # Corregir configuración" -ForegroundColor Yellow
-Write-Host "2??  .\deploy-app.ps1        # Re-desplegar aplicación`n" -ForegroundColor Yellow
+Write-Host "1??  .\fix-azure-connection.ps1    # Corregir configuraciÃ³n" -ForegroundColor Yellow
+Write-Host "2??  .\deploy-app.ps1        # Re-desplegar aplicaciÃ³n`n" -ForegroundColor Yellow
 
-Write-Host "Para ver logs de la aplicación:" -ForegroundColor Cyan
+Write-Host "Para ver logs de la aplicaciÃ³n:" -ForegroundColor Cyan
 Write-Host "   az webapp log tail --name $WebAppName --resource-group $ResourceGroup`n" -ForegroundColor Gray

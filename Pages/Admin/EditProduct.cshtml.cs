@@ -35,7 +35,7 @@ namespace ComputerStore.Pages.Admin
         {
             ReturnUrl = returnUrl;
 
-            // Obtener producto con im·genes
+            // Obtener producto con im√°genes
             var productEntity = await _context.Productos
                 .Include(p => p.Imagenes.OrderBy(i => i.Orden))
                 .FirstOrDefaultAsync(p => p.Id == id);
@@ -71,7 +71,7 @@ namespace ComputerStore.Pages.Admin
                 FechaInicioDescuento = productEntity.FechaInicioDescuento,
                 FechaFinDescuento = productEntity.FechaFinDescuento,
                 
-                // Especificaciones tÈcnicas especÌficas
+                // Especificaciones t√©cnicas espec√≠ficas
                 Procesador = productEntity.Procesador ?? "",
                 RAM = productEntity.RAM ?? "",
                 Almacenamiento = productEntity.Almacenamiento ?? "",
@@ -81,7 +81,7 @@ namespace ComputerStore.Pages.Admin
                 Conectividad = productEntity.Conectividad ?? "",
                 Garantia = productEntity.Garantia ?? "",
                 
-                // CaracterÌsticas adicionales
+                // Caracter√≠sticas adicionales
                 DPI = productEntity.DPI ?? "",
                 Botones = productEntity.Botones ?? "",
                 Peso = productEntity.Peso ?? "",
@@ -94,7 +94,7 @@ namespace ComputerStore.Pages.Admin
                 HDR = productEntity.HDR ?? ""
             };
 
-            // Cargar im·genes del producto
+            // Cargar im√°genes del producto
             ProductImages = productEntity.Imagenes?.ToList() ?? new List<ProductoImagen>();
 
             return Page();
@@ -110,7 +110,7 @@ namespace ComputerStore.Pages.Admin
                 {
                     _logger.LogInformation("[EditProduct] Request.Form.Files={Count}", Request.Form?.Files?.Count ?? 0);
                 }
-                 // Validaciones b·sicas SOLO campos obligatorios
+                 // Validaciones b√°sicas SOLO campos obligatorios
                  if (string.IsNullOrWhiteSpace(Product.Name))
                  {
                      TempData["ErrorMessage"] = "El nombre del producto es requerido";
@@ -127,7 +127,7 @@ namespace ComputerStore.Pages.Admin
 
                 if (string.IsNullOrWhiteSpace(Product.Category))
                 {
-                    TempData["ErrorMessage"] = "La categorÌa es requerida";
+                    TempData["ErrorMessage"] = "La categor√≠a es requerida";
                     await LoadProductImages();
                     return Page();
                 }
@@ -139,7 +139,7 @@ namespace ComputerStore.Pages.Admin
                     return Page();
                 }
 
-                // Obtener el producto existente CON TRACKING EXPLÕCITO
+                // Obtener el producto existente CON TRACKING EXPL√çCITO
                 var existingProduct = await _context.Productos
                     .FirstOrDefaultAsync(p => p.Id == Product.Id);
                 
@@ -151,7 +151,7 @@ namespace ComputerStore.Pages.Admin
 
                 _logger.LogInformation("Stock ANTES de actualizar: {StockAnterior}", existingProduct.Stock);
 
-                // Actualizar campos b·sicos
+                // Actualizar campos b√°sicos
                 existingProduct.Name = Product.Name;
                 existingProduct.Category = Product.Category;
                 existingProduct.Price = Product.Price;
@@ -167,9 +167,9 @@ namespace ComputerStore.Pages.Admin
                 existingProduct.SKU = Product.SKU ?? "";
                 existingProduct.FechaActualizacion = DateTime.UtcNow;
 
-                _logger.LogInformation("Stock DESPU…S de actualizar en memoria: {StockNuevo}", existingProduct.Stock);
+                _logger.LogInformation("Stock DESPU√âS de actualizar en memoria: {StockNuevo}", existingProduct.Stock);
 
-                // Marcar explÌcitamente como modificado
+                // Marcar expl√≠citamente como modificado
                 _context.Entry(existingProduct).State = EntityState.Modified;
 
                 // Descuentos (UTC)
@@ -182,7 +182,7 @@ namespace ComputerStore.Pages.Admin
                     ? DateTime.SpecifyKind(Product.FechaFinDescuento.Value, DateTimeKind.Utc)
                     : null;
 
-                // Especificaciones tÈcnicas
+                // Especificaciones t√©cnicas
                 existingProduct.Procesador = Product.Procesador ?? "";
                 existingProduct.RAM = Product.RAM ?? "";
                 existingProduct.Almacenamiento = Product.Almacenamiento ?? "";
@@ -202,7 +202,7 @@ namespace ComputerStore.Pages.Admin
                 existingProduct.Conectividad = Product.Conectividad ?? "";
                 existingProduct.Garantia = Product.Garantia ?? "";
 
-                // Subir nuevas im·genes: tomar primero los archivos crudos del formulario
+                // Subir nuevas im√°genes: tomar primero los archivos crudos del formulario
                 IFormFileCollection? filesToUpload = null;
                 if (Request.HasFormContentType && Request.Form.Files?.Count > 0)
                 {
@@ -223,8 +223,8 @@ namespace ComputerStore.Pages.Admin
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogWarning(ex, "Error subiendo im·genes para producto {ProductId}", existingProduct.Id);
-                        TempData["WarningMessage"] = "Producto actualizado, pero hubo un error al subir algunas im·genes";
+                        _logger.LogWarning(ex, "Error subiendo im√°genes para producto {ProductId}", existingProduct.Id);
+                        TempData["WarningMessage"] = "Producto actualizado, pero hubo un error al subir algunas im√°genes";
                     }
                 }
 
@@ -232,7 +232,7 @@ namespace ComputerStore.Pages.Admin
 
                 _logger.LogInformation("Cambios guardados en base de datos. Verificando...");
                 
-                // Verificar que se guardÛ correctamente
+                // Verificar que se guard√≥ correctamente
                 var verificacion = await _context.Productos
                     .AsNoTracking()
                     .FirstOrDefaultAsync(p => p.Id == Product.Id);
@@ -308,7 +308,7 @@ namespace ComputerStore.Pages.Admin
         public decimal? OriginalPrice { get; set; }
         public string ImageUrl { get; set; } = string.Empty;
         
-        // ?? NUEVAS PROPIEDADES PARA M⁄LTIPLES IM¡GENES
+        // ?? NUEVAS PROPIEDADES PARA M√öLTIPLES IM√ÅGENES
         public IFormFileCollection? ImageFiles { get; set; }
         
         public string Description { get; set; } = string.Empty;

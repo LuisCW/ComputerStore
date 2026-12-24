@@ -1,18 +1,18 @@
-# Script para Publicar la Aplicación en Azure
-# Ejecutar después de deploy-azure.ps1
+ï»¿# Script para Publicar la AplicaciÃ³n en Azure
+# Ejecutar despuÃ©s de deploy-azure.ps1
 
-Write-Host "?? Publicando aplicación en Azure..." -ForegroundColor Green
+Write-Host "?? Publicando aplicaciÃ³n en Azure..." -ForegroundColor Green
 
 $ResourceGroup = "CompuHiperMegaRed"
 $WebAppName = "compuhipermegared"
 
 # 1. Compilar en modo Release
-Write-Host "`n?? Compilando aplicación..." -ForegroundColor Cyan
+Write-Host "`n?? Compilando aplicaciÃ³n..." -ForegroundColor Cyan
 dotnet clean
 dotnet publish -c Release -o ./publish
 
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "? Error en la compilación" -ForegroundColor Red
+    Write-Host "? Error en la compilaciÃ³n" -ForegroundColor Red
     exit 1
 }
 
@@ -30,7 +30,7 @@ az webapp deployment source config-zip `
     --src app.zip
 
 # 4. Reiniciar Web App
-Write-Host "`n?? Reiniciando aplicación..." -ForegroundColor Cyan
+Write-Host "`n?? Reiniciando aplicaciÃ³n..." -ForegroundColor Cyan
 az webapp restart --name $WebAppName --resource-group $ResourceGroup
 
 # 5. Verificar deployment
@@ -43,4 +43,4 @@ Write-Host "   az webapp log tail --name $WebAppName --resource-group $ResourceG
 Remove-Item -Path ./publish -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -Path ./app.zip -Force -ErrorAction SilentlyContinue
 
-Write-Host "`n?? ¡Aplicación desplegada exitosamente!" -ForegroundColor Green
+Write-Host "`n?? Â¡AplicaciÃ³n desplegada exitosamente!" -ForegroundColor Green

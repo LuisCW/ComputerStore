@@ -17,10 +17,10 @@ namespace ComputerStore.Pages
         public decimal Total { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Debe seleccionar un mÈtodo de pago")]
+        [Required(ErrorMessage = "Debe seleccionar un m√©todo de pago")]
         public string MetodoPago { get; set; }
 
-        // Propiedades para Tarjeta de CrÈdito (sin [Required])
+        // Propiedades para Tarjeta de Cr√©dito (sin [Required])
         [BindProperty]
         public string NumeroTarjeta { get; set; }
         
@@ -66,7 +66,7 @@ namespace ComputerStore.Pages
             ProductosCarrito = _carritoService.ObtenerCarrito();
             Total = _carritoService.ObtenerTotal();
 
-            // Si el carrito est· vacÌo, redirigir al carrito
+            // Si el carrito est√° vac√≠o, redirigir al carrito
             if (ProductosCarrito == null || !ProductosCarrito.Any())
             {
                 return RedirectToPage("/LittleCar");
@@ -85,18 +85,18 @@ namespace ComputerStore.Pages
 
                 if (ProductosCarrito == null || !ProductosCarrito.Any())
                 {
-                    ModelState.AddModelError(string.Empty, "El carrito est· vacÌo.");
+                    ModelState.AddModelError(string.Empty, "El carrito est√° vac√≠o.");
                     return Page();
                 }
 
-                // Validar mÈtodo de pago
+                // Validar m√©todo de pago
                 if (string.IsNullOrEmpty(MetodoPago))
                 {
-                    ModelState.AddModelError(string.Empty, "Debe seleccionar un mÈtodo de pago.");
+                    ModelState.AddModelError(string.Empty, "Debe seleccionar un m√©todo de pago.");
                     return Page();
                 }
 
-                // Validar campos especÌficos seg˙n el mÈtodo de pago
+                // Validar campos espec√≠ficos seg√∫n el m√©todo de pago
                 if (!ValidarCamposMetodoPago())
                 {
                     return Page();
@@ -112,7 +112,7 @@ namespace ComputerStore.Pages
                     BuyerEmail = "cliente@ejemplo.com"
                 };
 
-                // LOG: Par·metros enviados a PayU
+                // LOG: Par√°metros enviados a PayU
                 _logger.LogInformation("Enviando pago a PayU: Metodo={MetodoPago}, Pedido={@pedido}, Total={Total}", MetodoPago, pedido, Total);
 
                 // Procesar pago
@@ -123,7 +123,7 @@ namespace ComputerStore.Pages
                 
                 if (string.IsNullOrEmpty(respuestaPayU))
                 {
-                    ModelState.AddModelError(string.Empty, "Error al procesar el pago. La respuesta de PayU fue vacÌa.");
+                    ModelState.AddModelError(string.Empty, "Error al procesar el pago. La respuesta de PayU fue vac√≠a.");
                     return Page();
                 }
 
@@ -141,7 +141,7 @@ namespace ComputerStore.Pages
                 _logger.LogError(ex, "Error al procesar el pago en checkout");
                 ModelState.AddModelError(string.Empty, $"Error inesperado al procesar el pago: {ex.Message}");
                 
-                // Recargar datos para mostrar la p·gina
+                // Recargar datos para mostrar la p√°gina
                 ProductosCarrito = _carritoService.ObtenerCarrito();
                 Total = _carritoService.ObtenerTotal();
                 return Page();
@@ -155,7 +155,7 @@ namespace ComputerStore.Pages
             switch (MetodoPago?.ToUpper())
             {
                 case "TARJETA":
-                    // Limpiar el n˙mero de tarjeta de espacios y guiones
+                    // Limpiar el n√∫mero de tarjeta de espacios y guiones
                     if (!string.IsNullOrEmpty(NumeroTarjeta))
                     {
                         NumeroTarjeta = NumeroTarjeta.Replace(" ", "").Replace("-", "");
@@ -163,12 +163,12 @@ namespace ComputerStore.Pages
 
                     if (string.IsNullOrEmpty(NumeroTarjeta))
                     {
-                        ModelState.AddModelError(nameof(NumeroTarjeta), "El n˙mero de tarjeta es requerido para el pago con tarjeta.");
+                        ModelState.AddModelError(nameof(NumeroTarjeta), "El n√∫mero de tarjeta es requerido para el pago con tarjeta.");
                         esValido = false;
                     }
                     else if (NumeroTarjeta.Length < 13)
                     {
-                        ModelState.AddModelError(nameof(NumeroTarjeta), "El n˙mero de tarjeta debe tener al menos 13 dÌgitos.");
+                        ModelState.AddModelError(nameof(NumeroTarjeta), "El n√∫mero de tarjeta debe tener al menos 13 d√≠gitos.");
                         esValido = false;
                     }
                     
@@ -179,29 +179,29 @@ namespace ComputerStore.Pages
                     }
                     else if (CVV.Length < 3)
                     {
-                        ModelState.AddModelError(nameof(CVV), "El CVV debe tener al menos 3 dÌgitos.");
+                        ModelState.AddModelError(nameof(CVV), "El CVV debe tener al menos 3 d√≠gitos.");
                         esValido = false;
                     }
                     
                     if (string.IsNullOrEmpty(ExpiracionMes))
                     {
-                        ModelState.AddModelError(nameof(ExpiracionMes), "El mes de expiraciÛn es requerido para el pago con tarjeta.");
+                        ModelState.AddModelError(nameof(ExpiracionMes), "El mes de expiraci√≥n es requerido para el pago con tarjeta.");
                         esValido = false;
                     }
                     else if (!int.TryParse(ExpiracionMes, out int mes) || mes < 1 || mes > 12)
                     {
-                        ModelState.AddModelError(nameof(ExpiracionMes), "El mes debe ser un n˙mero entre 1 y 12.");
+                        ModelState.AddModelError(nameof(ExpiracionMes), "El mes debe ser un n√∫mero entre 1 y 12.");
                         esValido = false;
                     }
                     
                     if (string.IsNullOrEmpty(ExpiracionAnio))
                     {
-                        ModelState.AddModelError(nameof(ExpiracionAnio), "El aÒo de expiraciÛn es requerido para el pago con tarjeta.");
+                        ModelState.AddModelError(nameof(ExpiracionAnio), "El a√±o de expiraci√≥n es requerido para el pago con tarjeta.");
                         esValido = false;
                     }
                     else if (!int.TryParse(ExpiracionAnio, out int anio) || anio < DateTime.Now.Year)
                     {
-                        ModelState.AddModelError(nameof(ExpiracionAnio), "El aÒo de expiraciÛn no puede ser anterior al aÒo actual.");
+                        ModelState.AddModelError(nameof(ExpiracionAnio), "El a√±o de expiraci√≥n no puede ser anterior al a√±o actual.");
                         esValido = false;
                     }
                     
@@ -221,23 +221,23 @@ namespace ComputerStore.Pages
                 case "PSE":
                     if (Total < 1000)
                     {
-                        ModelState.AddModelError(string.Empty, "El monto mÌnimo para PSE es $1,000 COP.");
+                        ModelState.AddModelError(string.Empty, "El monto m√≠nimo para PSE es $1,000 COP.");
                         esValido = false;
                     }
                     else if (Total > 30000000)
                     {
-                        ModelState.AddModelError(string.Empty, "El monto m·ximo para PSE es $30,000,000 COP.");
+                        ModelState.AddModelError(string.Empty, "El monto m√°ximo para PSE es $30,000,000 COP.");
                         esValido = false;
                     }
                     
                     if (string.IsNullOrEmpty(DocumentoPSE))
                     {
-                        ModelState.AddModelError(nameof(DocumentoPSE), "El n˙mero de documento es requerido para el pago con PSE.");
+                        ModelState.AddModelError(nameof(DocumentoPSE), "El n√∫mero de documento es requerido para el pago con PSE.");
                         esValido = false;
                     }
                     else if (DocumentoPSE.Length < 6)
                     {
-                        ModelState.AddModelError(nameof(DocumentoPSE), "El n˙mero de documento debe tener al menos 6 dÌgitos.");
+                        ModelState.AddModelError(nameof(DocumentoPSE), "El n√∫mero de documento debe tener al menos 6 d√≠gitos.");
                         esValido = false;
                     }
                     
@@ -252,23 +252,23 @@ namespace ComputerStore.Pages
                 case "EFECTY":
                     if (Total < 20000)
                     {
-                        ModelState.AddModelError(string.Empty, "El monto mÌnimo para Efecty es $20,000 COP.");
+                        ModelState.AddModelError(string.Empty, "El monto m√≠nimo para Efecty es $20,000 COP.");
                         esValido = false;
                     }
                     else if (Total > 1000000)
                     {
-                        ModelState.AddModelError(string.Empty, "El monto m·ximo para Efecty es $1,000,000 COP. Tu compra es de $" + Total.ToString("N0") + " COP.");
+                        ModelState.AddModelError(string.Empty, "El monto m√°ximo para Efecty es $1,000,000 COP. Tu compra es de $" + Total.ToString("N0") + " COP.");
                         esValido = false;
                     }
                     
                     if (string.IsNullOrEmpty(DocumentoEfecty))
                     {
-                        ModelState.AddModelError(nameof(DocumentoEfecty), "El n˙mero de documento es requerido para el pago con Efecty.");
+                        ModelState.AddModelError(nameof(DocumentoEfecty), "El n√∫mero de documento es requerido para el pago con Efecty.");
                         esValido = false;
                     }
                     else if (DocumentoEfecty.Length < 6)
                     {
-                        ModelState.AddModelError(nameof(DocumentoEfecty), "El n˙mero de documento debe tener al menos 6 dÌgitos.");
+                        ModelState.AddModelError(nameof(DocumentoEfecty), "El n√∫mero de documento debe tener al menos 6 d√≠gitos.");
                         esValido = false;
                     }
                     
@@ -277,30 +277,30 @@ namespace ComputerStore.Pages
                 case "NEQUI":
                     if (Total < 5000)
                     {
-                        ModelState.AddModelError(string.Empty, "El monto mÌnimo para Nequi es $5,000 COP.");
+                        ModelState.AddModelError(string.Empty, "El monto m√≠nimo para Nequi es $5,000 COP.");
                         esValido = false;
                     }
                     else if (Total > 2000000)
                     {
-                        ModelState.AddModelError(string.Empty, "El monto m·ximo para Nequi es $2,000,000 COP. Tu compra es de $" + Total.ToString("N0") + " COP.");
+                        ModelState.AddModelError(string.Empty, "El monto m√°ximo para Nequi es $2,000,000 COP. Tu compra es de $" + Total.ToString("N0") + " COP.");
                         esValido = false;
                     }
                     
                     if (string.IsNullOrEmpty(CelularNequi))
                     {
-                        ModelState.AddModelError(nameof(CelularNequi), "El n˙mero de celular es requerido para el pago con Nequi.");
+                        ModelState.AddModelError(nameof(CelularNequi), "El n√∫mero de celular es requerido para el pago con Nequi.");
                         esValido = false;
                     }
                     else if (CelularNequi.Length != 10 || !CelularNequi.All(char.IsDigit))
                     {
-                        ModelState.AddModelError(nameof(CelularNequi), "El n˙mero de celular debe tener exactamente 10 dÌgitos.");
+                        ModelState.AddModelError(nameof(CelularNequi), "El n√∫mero de celular debe tener exactamente 10 d√≠gitos.");
                         esValido = false;
                     }
                     
                     break;
 
                 default:
-                    ModelState.AddModelError(string.Empty, "MÈtodo de pago no v·lido.");
+                    ModelState.AddModelError(string.Empty, "M√©todo de pago no v√°lido.");
                     esValido = false;
                     break;
             }
@@ -363,7 +363,7 @@ namespace ComputerStore.Pages
                     null, // documentoEfecty
                     CelularNequi),
                     
-                _ => throw new InvalidOperationException($"MÈtodo de pago no soportado: {MetodoPago}")
+                _ => throw new InvalidOperationException($"M√©todo de pago no soportado: {MetodoPago}")
             };
         }
 
@@ -395,14 +395,14 @@ namespace ComputerStore.Pages
                     return Page();
                 }
 
-                // Par·metros para la p·gina de confirmaciÛn
+                // Par√°metros para la p√°gina de confirmaci√≥n
                 var redirectParams = new
                 {
                     transactionState = payUResponse.TransactionResponse.State,
                     referenceCode = payUResponse.TransactionResponse.TrazabilityCode ?? "N/A",
                     message = payUResponse.TransactionResponse.PaymentNetworkResponseErrorMessage 
                              ?? payUResponse.TransactionResponse.ResponseMessage 
-                             ?? "TransacciÛn procesada",
+                             ?? "Transacci√≥n procesada",
                     orderId = payUResponse.TransactionResponse.OrderId.ToString(),
                     transactionId = payUResponse.TransactionResponse.TransactionId ?? "N/A",
                     paymentMethod = MetodoPago,
@@ -420,11 +420,11 @@ namespace ComputerStore.Pages
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogError(ex, "Error al procesar carrito despuÈs del pago exitoso");
+                        _logger.LogError(ex, "Error al procesar carrito despu√©s del pago exitoso");
                     }
                 }
 
-                // Manejar casos especiales por mÈtodo de pago
+                // Manejar casos especiales por m√©todo de pago
                 if (payUResponse.TransactionResponse.State?.Equals("PENDING", StringComparison.OrdinalIgnoreCase) == true)
                 {
                     switch (MetodoPago?.ToUpper())
@@ -439,19 +439,19 @@ namespace ComputerStore.Pages
 
                         case "EFECTY":
                         case "NEQUI":
-                            // Para estos mÈtodos, mostrar la p·gina de confirmaciÛn con instrucciones
+                            // Para estos m√©todos, mostrar la p√°gina de confirmaci√≥n con instrucciones
                             break;
                     }
                 }
 
-                // Para PSE DECLINED por BANK_UNREACHABLE, mostrar mensaje especÌfico
+                // Para PSE DECLINED por BANK_UNREACHABLE, mostrar mensaje espec√≠fico
                 if (payUResponse.TransactionResponse.State?.Equals("DECLINED", StringComparison.OrdinalIgnoreCase) == true && 
                     MetodoPago?.ToUpper() == "PSE")
                 {
                     var responseCode = payUResponse.TransactionResponse.ResponseCode;
                     if (responseCode?.Contains("BANK_UNREACHABLE") == true)
                     {
-                        ModelState.AddModelError(string.Empty, "El servicio PSE no est· disponible temporalmente. Los bancos sandbox de PayU tienen disponibilidad intermitente. Por favor intenta m·s tarde o usa otro mÈtodo de pago.");
+                        ModelState.AddModelError(string.Empty, "El servicio PSE no est√° disponible temporalmente. Los bancos sandbox de PayU tienen disponibilidad intermitente. Por favor intenta m√°s tarde o usa otro m√©todo de pago.");
                         return Page();
                     }
                     else

@@ -1,7 +1,7 @@
 @page
 @model ComputerStore.Pages.Account.LoginModel
 @{
-    ViewData["Title"] = "Iniciar Sesión";
+    ViewData["Title"] = "Iniciar SesiÃ³n";
 }
 
 <div class="container mt-5">
@@ -11,7 +11,7 @@
                 <div class="card-header bg-primary text-white text-center py-4 rounded-top-4">
                     <h2 class="mb-0">
                         <i class="fas fa-sign-in-alt me-2"></i>
-                        Iniciar Sesión
+                        Iniciar SesiÃ³n
                     </h2>
                     <p class="mb-0 mt-2 opacity-75">Ingresa a tu cuenta de CompuHiperMegaRed</p>
                 </div>
@@ -30,7 +30,7 @@
                         
                         <div class="mb-4">
                             <label asp-for="Input.Email" class="form-label fw-bold">
-                                <i class="fas fa-envelope text-primary me-1"></i>Correo Electrónico
+                                <i class="fas fa-envelope text-primary me-1"></i>Correo ElectrÃ³nico
                             </label>
                             <input asp-for="Input.Email" class="form-control form-control-lg" 
                                    placeholder="tu@email.com" autocomplete="email" />
@@ -39,11 +39,11 @@
                         
                         <div class="mb-4">
                             <label asp-for="Input.Password" class="form-label fw-bold">
-                                <i class="fas fa-lock text-primary me-1"></i>Contraseña
+                                <i class="fas fa-lock text-primary me-1"></i>ContraseÃ±a
                             </label>
                             <div class="input-group">
                                 <input asp-for="Input.Password" class="form-control form-control-lg" 
-                                       type="password" placeholder="Tu contraseña" autocomplete="current-password" />
+                                       type="password" placeholder="Tu contraseÃ±a" autocomplete="current-password" />
                                 <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                                     <i class="fas fa-eye" id="eyeIcon"></i>
                                 </button>
@@ -54,14 +54,14 @@
                         <div class="mb-4 form-check">
                             <input asp-for="Input.RememberMe" class="form-check-input" />
                             <label asp-for="Input.RememberMe" class="form-check-label">
-                                Mantener sesión iniciada
+                                Mantener sesiÃ³n iniciada
                             </label>
                         </div>
                         
                         <div class="d-grid mb-4">
                             <button type="submit" class="btn btn-primary btn-lg" id="loginButton">
                                 <i class="fas fa-sign-in-alt me-2"></i>
-                                Iniciar Sesión
+                                Iniciar SesiÃ³n
                             </button>
                         </div>
                         
@@ -69,12 +69,12 @@
                             <div class="row">
                                 <div class="col-12 mb-3">
                                     <a class="text-decoration-none" asp-page="./ForgotPassword">
-                                        <i class="fas fa-key me-1"></i>¿Olvidaste tu contraseña?
+                                        <i class="fas fa-key me-1"></i>Â¿Olvidaste tu contraseÃ±a?
                                     </a>
                                 </div>
                                 <div class="col-12">
                                     <hr class="my-3">
-                                    <p class="text-muted mb-2">¿No tienes una cuenta?</p>
+                                    <p class="text-muted mb-2">Â¿No tienes una cuenta?</p>
                                     <a class="btn btn-outline-success" asp-page="./Register">
                                         <i class="fas fa-user-plus me-2"></i>Crear Cuenta Nueva
                                     </a>
@@ -85,14 +85,14 @@
                 </div>
             </div>
 
-            <!-- Información adicional -->
+            <!-- InformaciÃ³n adicional -->
             <div class="row mt-4">
                 <div class="col-md-6">
                     <div class="card bg-light border-0">
                         <div class="card-body text-center p-3">
                             <i class="fas fa-shield-alt text-success fa-2x mb-2"></i>
                             <h6 class="text-success">Datos Seguros</h6>
-                            <small class="text-muted">Tu información está protegida</small>
+                            <small class="text-muted">Tu informaciÃ³n estÃ¡ protegida</small>
                         </div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                     <div class="card bg-light border-0">
                         <div class="card-body text-center p-3">
                             <i class="fas fa-truck text-info fa-2x mb-2"></i>
-                            <h6 class="text-info">Envíos Rápidos</h6>
+                            <h6 class="text-info">EnvÃ­os RÃ¡pidos</h6>
                             <small class="text-muted">Seguimiento en tiempo real</small>
                         </div>
                     </div>
@@ -137,7 +137,7 @@
             if (loginForm && loginButton) {
                 loginForm.addEventListener('submit', function() {
                     loginButton.disabled = true;
-                    loginButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Iniciando sesión...';
+                    loginButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Iniciando sesiÃ³n...';
                 });
             }
 

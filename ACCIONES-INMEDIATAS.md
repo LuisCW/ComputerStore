@@ -6,15 +6,15 @@ La base de datos de Supabase no se carga en Azure. He identificado y corregido l
 
 ### ? Problemas Encontrados:
 1. **Connection String** puede no estar configurado como tipo PostgreSQL
-2. El cÛdigo no detectaba autom·ticamente las variables de entorno de Azure
-3. Falta de diagnÛsticos para identificar problemas de conexiÛn
+2. El c√≥digo no detectaba autom√°ticamente las variables de entorno de Azure
+3. Falta de diagn√≥sticos para identificar problemas de conexi√≥n
 4. Logging insuficiente
 
 ### ? Soluciones Implementadas:
-1. **Program.cs** mejorado con detecciÛn autom·tica de Connection Strings
-2. Nuevos scripts de diagnÛstico y correcciÛn
-3. Logging detallado de configuraciÛn al inicio
-4. Mejor manejo de errores de conexiÛn
+1. **Program.cs** mejorado con detecci√≥n autom√°tica de Connection Strings
+2. Nuevos scripts de diagn√≥stico y correcci√≥n
+3. Logging detallado de configuraci√≥n al inicio
+4. Mejor manejo de errores de conexi√≥n
 
 ---
 
@@ -26,29 +26,29 @@ Abre PowerShell como Administrador y ejecuta estos comandos **EN ORDEN**:
 ```powershell
 .\diagnose-supabase.ps1
 ```
-**QuÈ hace**: Verifica conexiÛn a Supabase, configuraciÛn en Azure, y estado de la app.
+**Qu√© hace**: Verifica conexi√≥n a Supabase, configuraci√≥n en Azure, y estado de la app.
 
 ---
 
-### 2. Corregir ConfiguraciÛn de Azure (3 min)
+### 2. Corregir Configuraci√≥n de Azure (3 min)
 ```powershell
 .\fix-azure-connection.ps1
 ```
-**QuÈ hace**: 
+**Qu√© hace**: 
 - Configura el Connection String como PostgreSQL
 - Habilita logging detallado
-- Reinicia la aplicaciÛn
+- Reinicia la aplicaci√≥n
 
 **Al final, elige "S" para ver logs en tiempo real.**
 
 ---
 
-### 3. Re-Desplegar con CÛdigo Mejorado (5-7 min)
+### 3. Re-Desplegar con C√≥digo Mejorado (5-7 min)
 ```powershell
 .\deploy-app.ps1
 ```
-**QuÈ hace**: 
-- Compila el cÛdigo con los diagnÛsticos nuevos
+**Qu√© hace**: 
+- Compila el c√≥digo con los diagn√≥sticos nuevos
 - Despliega a Azure
 - Reinicia la app
 
@@ -61,8 +61,8 @@ Espera 2 minutos y abre en tu navegador:
 https://compuhipermegared.azurewebsites.net
 ```
 
-**DeberÌas ver**:
-- ? P·gina de inicio carga
+**Deber√≠as ver**:
+- ? P√°gina de inicio carga
 - ? Productos se muestran
 - ? Puedes hacer login
 
@@ -70,33 +70,33 @@ https://compuhipermegared.azurewebsites.net
 
 ## ?? Ver los Logs
 
-Si la p·gina no carga o ves errores, descarga los logs:
+Si la p√°gina no carga o ves errores, descarga los logs:
 
 ```powershell
 az webapp log download --name compuhipermegared --resource-group CompuHiperMegaRed --log-file logs.zip
 ```
 
 Luego extrae `logs.zip` y busca estos archivos:
-- `LogFiles\Application\*.txt` ? Logs de tu aplicaciÛn
+- `LogFiles\Application\*.txt` ? Logs de tu aplicaci√≥n
 - Busca mensajes que empiecen con:
   - `?` ? Todo OK
   - `?` ? Hay un problema
-  - `?? DIAGN”STICO` ? InformaciÛn de configuraciÛn
+  - `?? DIAGN√ìSTICO` ? Informaci√≥n de configuraci√≥n
 
 ---
 
-## ?? QuÈ Buscar en los Logs
+## ?? Qu√© Buscar en los Logs
 
-### ? Logs de …xito:
+### ? Logs de √âxito:
 ```
-?? DIAGN”STICO DE CONFIGURACI”N
+?? DIAGN√ìSTICO DE CONFIGURACI√ìN
 ?? Ambiente: Production
-? Connection String encontrado en configuraciÛn
+? Connection String encontrado en configuraci√≥n
 ?? Connection String: Host=db.xakfuxhafqbelwankypo.supabase.co...
-?? Verificando conexiÛn a base de datos...
-? ConexiÛn a base de datos exitosa
+?? Verificando conexi√≥n a base de datos...
+? Conexi√≥n a base de datos exitosa
 ?? Base de datos inicializada correctamente
-?? AplicaciÛn iniciada correctamente
+?? Aplicaci√≥n iniciada correctamente
 ```
 
 ### ? Logs de Error:
@@ -108,9 +108,9 @@ Npgsql.NpgsqlException: ...
 
 ---
 
-## ?? Si A˙n No Funciona
+## ?? Si A√∫n No Funciona
 
-### OpciÛn A: Verificar Connection String
+### Opci√≥n A: Verificar Connection String
 
 ```powershell
 az webapp config connection-string list `
@@ -137,14 +137,14 @@ az webapp config connection-string list `
 
 ---
 
-### OpciÛn B: Verificar que las Tablas Existen en Supabase
+### Opci√≥n B: Verificar que las Tablas Existen en Supabase
 
 ```powershell
-$env:PGPASSWORD = "CwJ4jyBHT2FBX_x"
+$env:PGPASSWORD = "<SUPABASE_DB_PASSWORD>"
 psql "postgresql://postgres@db.xakfuxhafqbelwankypo.supabase.co:5432/postgres?sslmode=require" -c "\dt"
 ```
 
-**DeberÌas ver**:
+**Deber√≠as ver**:
 ```
        List of relations
  Schema |       Name          | Type
@@ -154,7 +154,7 @@ psql "postgresql://postgres@db.xakfuxhafqbelwankypo.supabase.co:5432/postgres?ss
  public | Categorias            | table
 ```
 
-**Si NO ves tablas**, ejecuta la migraciÛn:
+**Si NO ves tablas**, ejecuta la migraci√≥n:
 ```powershell
 .\migrate-db.ps1
 ```
@@ -165,25 +165,25 @@ psql "postgresql://postgres@db.xakfuxhafqbelwankypo.supabase.co:5432/postgres?ss
 
 He creado estos archivos para ayudarte:
 
-1. **diagnose-supabase.ps1** ? Diagnosticar problemas de conexiÛn
-2. **fix-azure-connection.ps1** ? Corregir configuraciÛn de Azure
-3. **TROUBLESHOOTING-DATABASE.md** ? GuÌa completa de soluciÛn de problemas
-4. **DiagnosticStartup.cs** ? Clase de diagnÛstico (ya integrada en Program.cs)
+1. **diagnose-supabase.ps1** ? Diagnosticar problemas de conexi√≥n
+2. **fix-azure-connection.ps1** ? Corregir configuraci√≥n de Azure
+3. **TROUBLESHOOTING-DATABASE.md** ? Gu√≠a completa de soluci√≥n de problemas
+4. **DiagnosticStartup.cs** ? Clase de diagn√≥stico (ya integrada en Program.cs)
 
 ---
 
-## ? Cambios en el CÛdigo
+## ? Cambios en el C√≥digo
 
 ### Program.cs
-- ? DetecciÛn autom·tica de Connection Strings en variables de entorno de Azure
-- ? DiagnÛstico completo al inicio de la aplicaciÛn
-- ? Mensajes de error m·s claros
-- ? VerificaciÛn de conexiÛn antes de inicializar la BD
+- ? Detecci√≥n autom√°tica de Connection Strings en variables de entorno de Azure
+- ? Diagn√≥stico completo al inicio de la aplicaci√≥n
+- ? Mensajes de error m√°s claros
+- ? Verificaci√≥n de conexi√≥n antes de inicializar la BD
 
-**Esto significa que ahora la aplicaciÛn**:
-1. Busca el Connection String en m˙ltiples ubicaciones
-2. Muestra exactamente quÈ configuraciÛn est· usando
-3. Verifica la conexiÛn antes de inicializar
+**Esto significa que ahora la aplicaci√≥n**:
+1. Busca el Connection String en m√∫ltiples ubicaciones
+2. Muestra exactamente qu√© configuraci√≥n est√° usando
+3. Verifica la conexi√≥n antes de inicializar
 4. Registra errores detallados en los logs
 
 ---
@@ -194,7 +194,7 @@ He creado estos archivos para ayudarte:
 # 1. Diagnosticar
 .\diagnose-supabase.ps1
 
-# 2. Corregir configuraciÛn
+# 2. Corregir configuraci√≥n
 .\fix-azure-connection.ps1
 
 # 3. Re-desplegar
@@ -209,16 +209,16 @@ start https://compuhipermegared.azurewebsites.net
 
 ---
 
-## ? Checklist de VerificaciÛn
+## ? Checklist de Verificaci√≥n
 
 Marca cada paso a medida que lo completas:
 
-- [ ] EjecutÈ `diagnose-supabase.ps1`
-- [ ] EjecutÈ `fix-azure-connection.ps1`
-- [ ] EjecutÈ `deploy-app.ps1`
-- [ ] EsperÈ 2-3 minutos
-- [ ] AbrÌ https://compuhipermegared.azurewebsites.net
-- [ ] La p·gina carga correctamente
+- [ ] Ejecut√© `diagnose-supabase.ps1`
+- [ ] Ejecut√© `fix-azure-connection.ps1`
+- [ ] Ejecut√© `deploy-app.ps1`
+- [ ] Esper√© 2-3 minutos
+- [ ] Abr√≠ https://compuhipermegared.azurewebsites.net
+- [ ] La p√°gina carga correctamente
 - [ ] Los productos se muestran
 - [ ] Puedo hacer login
 
@@ -226,10 +226,10 @@ Marca cada paso a medida que lo completas:
 
 ## ?? Tiempo Estimado Total
 
-- **DiagnÛstico**: 2 minutos
-- **CorrecciÛn**: 3 minutos
+- **Diagn√≥stico**: 2 minutos
+- **Correcci√≥n**: 3 minutos
 - **Re-despliegue**: 7 minutos
-- **VerificaciÛn**: 2 minutos
+- **Verificaci√≥n**: 2 minutos
 
 **TOTAL: ~15 minutos**
 
@@ -237,7 +237,7 @@ Marca cada paso a medida que lo completas:
 
 ## ?? Si Necesitas Ayuda
 
-1. Lee **TROUBLESHOOTING-DATABASE.md** para problemas especÌficos
+1. Lee **TROUBLESHOOTING-DATABASE.md** para problemas espec√≠ficos
 2. Revisa los logs con: `az webapp log download`
 3. Verifica el estado: `az webapp show --name compuhipermegared --resource-group CompuHiperMegaRed`
 
@@ -245,11 +245,11 @@ Marca cada paso a medida que lo completas:
 
 ## ?? Resultado Esperado
 
-Al finalizar, deberÌas poder:
+Al finalizar, deber√≠as poder:
 - ? Abrir https://compuhipermegared.azurewebsites.net
-- ? Ver la p·gina de inicio
-- ? Ver productos del cat·logo
-- ? Iniciar sesiÛn con credenciales de admin
-- ? Acceder al panel de administraciÛn
+- ? Ver la p√°gina de inicio
+- ? Ver productos del cat√°logo
+- ? Iniciar sesi√≥n con credenciales de admin
+- ? Acceder al panel de administraci√≥n
 
-**°Comienza ahora con el Paso 1!**
+**¬°Comienza ahora con el Paso 1!**

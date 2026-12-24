@@ -26,7 +26,7 @@ namespace ComputerStore.Models
 
         public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
 
-        // RelaciÛn
+        // Relaci√≥n
         [ForeignKey("ProductoId")]
         public virtual ProductEntity Producto { get; set; } = null!;
     }
@@ -75,11 +75,11 @@ namespace ComputerStore.Models
         [Column(TypeName = "nvarchar(max)")]
         public string? ExtraParametersJson { get; set; }
 
-        // RelaciÛn
+        // Relaci√≥n
         [ForeignKey("PedidoId")]
         public virtual PedidoEntity? Pedido { get; set; }
 
-        // Propiedad no mapeada para los par·metros extra
+        // Propiedad no mapeada para los par√°metros extra
         [NotMapped]
         public Dictionary<string, object> ExtraParameters
         {
@@ -104,7 +104,7 @@ namespace ComputerStore.Models
             }
         }
 
-        // MÈtodo para convertir a TransaccionInfo (modelo existente)
+        // M√©todo para convertir a TransaccionInfo (modelo existente)
         public TransaccionInfo ToTransaccionInfo()
         {
             return new TransaccionInfo

@@ -39,7 +39,7 @@ namespace ComputerStore.Models
         [StringLength(500)]
         public string? Observaciones { get; set; }
 
-        // Datos de envío
+        // Datos de envÃ­o
         [Required]
         [StringLength(200)]
         public string DireccionEnvio { get; set; } = string.Empty;

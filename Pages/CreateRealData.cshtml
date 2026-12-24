@@ -1,16 +1,17 @@
 @page
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
 @{
     Layout = null;
 }
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Crear Datos Reales Rápido</title>
+    <title>Crear Datos Reales RÃ¡pido</title>
     <meta charset="utf-8">
 </head>
 <body>
 <div class="container">
-    <h2>?? Crear Datos REALES Rápidamente</h2>
+    <h2>Crear Datos REALES RÃ¡pidamente</h2>
     <button id="crearDatos" onclick="crearDatosReales()">Crear Usuarios y Pedidos REALES</button>
     <div id="resultado"></div>
 

@@ -44,30 +44,30 @@ namespace ComputerStore.Pages.Account
             public string? SegundoApellido { get; set; }
 
             [Required(ErrorMessage = "El email es requerido")]
-            [EmailAddress(ErrorMessage = "Formato de email inválido")]
+            [EmailAddress(ErrorMessage = "Formato de email invÃ¡lido")]
             [Display(Name = "Email")]
             public string Email { get; set; } = string.Empty;
 
-            [Phone(ErrorMessage = "Formato de teléfono inválido")]
-            [Display(Name = "Teléfono")]
+            [Phone(ErrorMessage = "Formato de telÃ©fono invÃ¡lido")]
+            [Display(Name = "TelÃ©fono")]
             public string? PhoneNumber { get; set; }
 
             [Required(ErrorMessage = "El tipo de documento es requerido")]
             [Display(Name = "Tipo de Documento")]
             public string TipoDocumento { get; set; } = string.Empty;
 
-            [Required(ErrorMessage = "El número de documento es requerido")]
-            [StringLength(20, ErrorMessage = "El número de documento no puede exceder 20 caracteres")]
-            [Display(Name = "Número de Documento")]
+            [Required(ErrorMessage = "El nÃºmero de documento es requerido")]
+            [StringLength(20, ErrorMessage = "El nÃºmero de documento no puede exceder 20 caracteres")]
+            [Display(Name = "NÃºmero de Documento")]
             public string NumeroDocumento { get; set; } = string.Empty;
 
-            [Required(ErrorMessage = "La dirección es requerida")]
-            [StringLength(200, ErrorMessage = "La dirección no puede exceder 200 caracteres")]
-            [Display(Name = "Dirección Principal")]
+            [Required(ErrorMessage = "La direcciÃ³n es requerida")]
+            [StringLength(200, ErrorMessage = "La direcciÃ³n no puede exceder 200 caracteres")]
+            [Display(Name = "DirecciÃ³n Principal")]
             public string Direccion { get; set; } = string.Empty;
 
-            [StringLength(200, ErrorMessage = "La dirección secundaria no puede exceder 200 caracteres")]
-            [Display(Name = "Dirección Secundaria")]
+            [StringLength(200, ErrorMessage = "La direcciÃ³n secundaria no puede exceder 200 caracteres")]
+            [Display(Name = "DirecciÃ³n Secundaria")]
             public string? DireccionSecundaria { get; set; }
 
             [Required(ErrorMessage = "La ciudad es requerida")]
@@ -80,9 +80,9 @@ namespace ComputerStore.Pages.Account
             [Display(Name = "Departamento")]
             public string Departamento { get; set; } = string.Empty;
 
-            [Required(ErrorMessage = "El código postal es requerido")]
-            [StringLength(10, ErrorMessage = "El código postal no puede exceder 10 caracteres")]
-            [Display(Name = "Código Postal")]
+            [Required(ErrorMessage = "El cÃ³digo postal es requerido")]
+            [StringLength(10, ErrorMessage = "El cÃ³digo postal no puede exceder 10 caracteres")]
+            [Display(Name = "CÃ³digo Postal")]
             public string CodigoPostal { get; set; } = string.Empty;
 
             [StringLength(500, ErrorMessage = "Las notas de entrega no pueden exceder 500 caracteres")]
@@ -116,26 +116,26 @@ namespace ComputerStore.Pages.Account
                 return Page();
             }
 
-            // Verificar si el email cambió y si ya existe
+            // Verificar si el email cambiÃ³ y si ya existe
             if (Input.Email != user.Email)
             {
                 var existingUser = await _userManager.FindByEmailAsync(Input.Email);
                 if (existingUser != null && existingUser.Id != user.Id)
                 {
-                    ModelState.AddModelError(string.Empty, "El email ya está en uso por otro usuario.");
+                    ModelState.AddModelError(string.Empty, "El email ya estÃ¡ en uso por otro usuario.");
                     await LoadUserDataAsync(user);
                     return Page();
                 }
             }
 
-            // Verificar si el número de documento cambió y si ya existe
+            // Verificar si el nÃºmero de documento cambiÃ³ y si ya existe
             if (Input.NumeroDocumento != user.NumeroDocumento)
             {
                 var existingUserByDoc = await _userManager.Users
                     .FirstOrDefaultAsync(u => u.NumeroDocumento == Input.NumeroDocumento && u.Id != user.Id);
                 if (existingUserByDoc != null)
                 {
-                    ModelState.AddModelError(string.Empty, "El número de documento ya está en uso por otro usuario.");
+                    ModelState.AddModelError(string.Empty, "El nÃºmero de documento ya estÃ¡ en uso por otro usuario.");
                     await LoadUserDataAsync(user);
                     return Page();
                 }
@@ -161,7 +161,7 @@ namespace ComputerStore.Pages.Account
             var result = await _userManager.UpdateAsync(user);
             if (result.Succeeded)
             {
-                _logger.LogInformation("Usuario {UserId} actualizó su perfil exitosamente.", user.Id);
+                _logger.LogInformation("Usuario {UserId} actualizÃ³ su perfil exitosamente.", user.Id);
                 TempData["SuccessMessage"] = "Perfil actualizado exitosamente.";
                 return RedirectToPage();
             }

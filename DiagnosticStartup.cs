@@ -6,14 +6,14 @@ using System;
 namespace ComputerStore
 {
     /// <summary>
-  /// Clase de diagnóstico para verificar configuración en Azure
+  /// Clase de diagnÃ³stico para verificar configuraciÃ³n en Azure
     /// </summary>
     public static class DiagnosticStartup
     {
         public static void LogConfiguration(IConfiguration configuration, IWebHostEnvironment environment)
         {
       Console.WriteLine("========================================");
-            Console.WriteLine("?? DIAGNÓSTICO DE CONFIGURACIÓN");
+            Console.WriteLine("?? DIAGNÃ“STICO DE CONFIGURACIÃ“N");
             Console.WriteLine("========================================");
             
             // 1. Ambiente
@@ -33,7 +33,7 @@ namespace ComputerStore
             }
    else
         {
-          Console.WriteLine("\n? Connection String NO encontrado en configuración");
+          Console.WriteLine("\n? Connection String NO encontrado en configuraciÃ³n");
     
   // Verificar si existe en variables de entorno
        var envConnString = Environment.GetEnvironmentVariable("SQLAZURECONNSTR_DefaultConnection");

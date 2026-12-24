@@ -24,7 +24,7 @@ namespace ComputerStore.Pages
 
         public void OnGet()
         {
-            // Página cargada
+            // PÃ¡gina cargada
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -33,7 +33,7 @@ namespace ComputerStore.Pages
             {
                 if (!ModelState.IsValid)
                 {
-                    _logger.LogWarning("Formulario de soporte inválido: {Errors}", 
+                    _logger.LogWarning("Formulario de soporte invÃ¡lido: {Errors}", 
                         string.Join(", ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)));
                     
                     return new JsonResult(new { 
@@ -42,7 +42,7 @@ namespace ComputerStore.Pages
                     });
                 }
 
-                // Generar número de ticket
+                // Generar nÃºmero de ticket
                 var numeroTicket = $"SUPP-{DateTime.Now:yyyyMMdd}-{Random.Shared.Next(1000, 9999)}";
 
                 // Crear contenido del email para el administrador
@@ -55,13 +55,13 @@ namespace ComputerStore.Pages
                     emailContent
                 );
 
-                // Crear contenido del email de confirmación para el cliente
+                // Crear contenido del email de confirmaciÃ³n para el cliente
                 var confirmationEmailContent = GenerarEmailConfirmacion(ServiceRequest, numeroTicket);
 
-                // Enviar email de confirmación al cliente
+                // Enviar email de confirmaciÃ³n al cliente
                 await _emailService.SendEmailAsync(
                     ServiceRequest.Email,
-                    $"Confirmación de Solicitud de Soporte - Ticket #{numeroTicket}",
+                    $"ConfirmaciÃ³n de Solicitud de Soporte - Ticket #{numeroTicket}",
                     confirmationEmailContent
                 );
 
@@ -70,7 +70,7 @@ namespace ComputerStore.Pages
 
                 return new JsonResult(new { 
                     success = true, 
-                    message = $"Solicitud enviada exitosamente. Tu número de ticket es: {numeroTicket}. Recibirás una confirmación por email." 
+                    message = $"Solicitud enviada exitosamente. Tu nÃºmero de ticket es: {numeroTicket}. RecibirÃ¡s una confirmaciÃ³n por email." 
                 });
             }
             catch (Exception ex)
@@ -79,7 +79,7 @@ namespace ComputerStore.Pages
                 
                 return new JsonResult(new { 
                     success = false, 
-                    message = "Hubo un error al enviar tu solicitud. Por favor, inténtalo nuevamente o contáctanos directamente." 
+                    message = "Hubo un error al enviar tu solicitud. Por favor, intÃ©ntalo nuevamente o contÃ¡ctanos directamente." 
                 });
             }
         }
@@ -100,43 +100,43 @@ namespace ComputerStore.Pages
                 </head>
                 <body>
                     <div class='header'>
-                        <h1>?? Nueva Solicitud de Soporte Técnico</h1>
+                        <h1>?? Nueva Solicitud de Soporte TÃ©cnico</h1>
                         <h2>Ticket #{numeroTicket}</h2>
                     </div>
                     
                     <div class='content'>
                         <div class='info-box'>
-                            <h3>?? Información del Cliente</h3>
+                            <h3>?? InformaciÃ³n del Cliente</h3>
                             <p><strong>Nombre:</strong> {request.Name}</p>
                             <p><strong>Email:</strong> {request.Email}</p>
-                            <p><strong>Teléfono:</strong> {request.Phone}</p>
+                            <p><strong>TelÃ©fono:</strong> {request.Phone}</p>
                             <p><strong>Fecha de Solicitud:</strong> {DateTime.Now:dd/MM/yyyy HH:mm}</p>
                         </div>
                         
                         <div class='info-box'>
-                            <h3>?? Información del Equipo</h3>
+                            <h3>?? InformaciÃ³n del Equipo</h3>
                             <p><strong>Tipo de Equipo:</strong> {request.DeviceType}</p>
                             <p><strong>Marca:</strong> {request.Brand ?? "No especificada"}</p>
                         </div>
                         
                         <div class='info-box urgent'>
-                            <h3>?? Descripción del Problema</h3>
+                            <h3>?? DescripciÃ³n del Problema</h3>
                             <p>{request.Problem}</p>
                         </div>
                         
                         <div class='info-box'>
-                            <h3>?? Próximos Pasos</h3>
+                            <h3>?? PrÃ³ximos Pasos</h3>
                             <ol>
-                                <li>Contactar al cliente en las próximas 2 horas</li>
-                                <li>Programar cita para diagnóstico</li>
-                                <li>Enviar cotización si es necesario</li>
+                                <li>Contactar al cliente en las prÃ³ximas 2 horas</li>
+                                <li>Programar cita para diagnÃ³stico</li>
+                                <li>Enviar cotizaciÃ³n si es necesario</li>
                             </ol>
                         </div>
                     </div>
                     
                     <div class='footer'>
-                        <p>CompuHiperMegaRed - Sistema de Gestión de Soporte</p>
-                        <p>Email generado automáticamente - {DateTime.Now:dd/MM/yyyy HH:mm:ss}</p>
+                        <p>CompuHiperMegaRed - Sistema de GestiÃ³n de Soporte</p>
+                        <p>Email generado automÃ¡ticamente - {DateTime.Now:dd/MM/yyyy HH:mm:ss}</p>
                     </div>
                 </body>
                 </html>";
@@ -165,37 +165,37 @@ namespace ComputerStore.Pages
                     <div class='content'>
                         <p>Hola <strong>{request.Name}</strong>,</p>
                         
-                        <p>Hemos recibido tu solicitud de soporte técnico y nuestro equipo la está revisando.</p>
+                        <p>Hemos recibido tu solicitud de soporte tÃ©cnico y nuestro equipo la estÃ¡ revisando.</p>
                         
                         <div class='info-box'>
                             <h3>?? Resumen de tu Solicitud</h3>
-                            <p><strong>Número de Ticket:</strong> {numeroTicket}</p>
+                            <p><strong>NÃºmero de Ticket:</strong> {numeroTicket}</p>
                             <p><strong>Equipo:</strong> {request.DeviceType} {request.Brand}</p>
                             <p><strong>Problema Reportado:</strong> {request.Problem}</p>
                             <p><strong>Fecha:</strong> {DateTime.Now:dd/MM/yyyy HH:mm}</p>
                         </div>
                         
                         <div class='contact-box'>
-                            <h3>? ¿Qué sigue?</h3>
+                            <h3>? Â¿QuÃ© sigue?</h3>
                             <ul>
-                                <li><strong>Tiempo de Respuesta:</strong> Te contactaremos en las próximas 2 horas hábiles</li>
-                                <li><strong>Diagnóstico:</strong> Programaremos una cita para revisar tu equipo</li>
-                                <li><strong>Cotización:</strong> Si es necesario, te enviaremos un presupuesto sin compromiso</li>
+                                <li><strong>Tiempo de Respuesta:</strong> Te contactaremos en las prÃ³ximas 2 horas hÃ¡biles</li>
+                                <li><strong>DiagnÃ³stico:</strong> Programaremos una cita para revisar tu equipo</li>
+                                <li><strong>CotizaciÃ³n:</strong> Si es necesario, te enviaremos un presupuesto sin compromiso</li>
                             </ul>
                         </div>
                         
                         <div class='contact-box'>
-                            <h3>?? Información de Contacto</h3>
+                            <h3>?? InformaciÃ³n de Contacto</h3>
                             <p><strong>Email:</strong> lugapemu98@gmail.com</p>
-                            <p><strong>Teléfono:</strong> +57 300 123 4567</p>
+                            <p><strong>TelÃ©fono:</strong> +57 300 123 4567</p>
                             <p><strong>Horario:</strong> Lunes a Viernes 8:00 AM - 6:00 PM</p>
                         </div>
                         
-                        <p><em>Guarda este email como referencia. Tu número de ticket es: <strong>{numeroTicket}</strong></em></p>
+                        <p><em>Guarda este email como referencia. Tu nÃºmero de ticket es: <strong>{numeroTicket}</strong></em></p>
                     </div>
                     
                     <div class='footer'>
-                        <p>CompuHiperMegaRed - Tu especialista en tecnología</p>
+                        <p>CompuHiperMegaRed - Tu especialista en tecnologÃ­a</p>
                         <p>Gracias por confiar en nosotros</p>
                     </div>
                 </body>
@@ -210,11 +210,11 @@ namespace ComputerStore.Pages
         public string Name { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "El email es requerido")]
-        [EmailAddress(ErrorMessage = "Email inválido")]
+        [EmailAddress(ErrorMessage = "Email invÃ¡lido")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El teléfono es requerido")]
-        [Phone(ErrorMessage = "Teléfono inválido")]
+        [Required(ErrorMessage = "El telÃ©fono es requerido")]
+        [Phone(ErrorMessage = "TelÃ©fono invÃ¡lido")]
         public string Phone { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Debe especificar el tipo de equipo")]
@@ -224,7 +224,7 @@ namespace ComputerStore.Pages
         public string Brand { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Debe describir el problema")]
-        [StringLength(1000, ErrorMessage = "La descripción no puede exceder 1000 caracteres")]
+        [StringLength(1000, ErrorMessage = "La descripciÃ³n no puede exceder 1000 caracteres")]
         public string Problem { get; set; } = string.Empty;
     }
 }

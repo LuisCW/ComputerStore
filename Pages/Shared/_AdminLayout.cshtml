@@ -48,7 +48,7 @@
             <hr class="sidebar-divider">
 
             <!-- Heading -->
-            <div class="sidebar-heading">GestiÛn</div>
+            <div class="sidebar-heading">Gesti√≥n</div>
 
             <!-- Nav Item - Products -->
             <li class="nav-item @(ViewContext.RouteData.Values["page"]?.ToString().Contains("/Admin/Products") == true ? "active" : "")">
@@ -70,7 +70,7 @@
             <li class="nav-item @(ViewContext.RouteData.Values["page"]?.ToString().Contains("/Admin/Shipping") == true ? "active" : "")">
                 <a class="nav-link" href="/Admin/Shipping">
                     <i class="fas fa-fw fa-truck"></i>
-                    <span>EnvÌos</span>
+                    <span>Env√≠os</span>
                 </a>
             </li>
 
@@ -135,7 +135,7 @@
             <li class="nav-item @(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Analytics/Traffic" ? "active" : "")">
                 <a class="nav-link" href="/Admin/Analytics/Traffic">
                     <i class="fas fa-fw fa-chart-line"></i>
-                    <span>Tr·fico</span>
+                    <span>Tr√°fico</span>
                 </a>
             </li>
 
@@ -153,7 +153,7 @@
             <li class="nav-item @(ViewContext.RouteData.Values["page"]?.ToString().Contains("/Admin/Settings") == true ? "active" : "")">
                 <a class="nav-link" href="/Admin/Settings">
                     <i class="fas fa-fw fa-cogs"></i>
-                    <span>ConfiguraciÛn</span>
+                    <span>Configuraci√≥n</span>
                 </a>
             </li>
 
@@ -178,18 +178,18 @@
                 <!-- Topbar -->
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
                     <!-- Hamburger visible on mobile -->
-                    <button id="sidebarToggleTop" type="button" class="btn btn-link d-md-none rounded-circle me-2" title="Men˙" onclick="document.body.classList.toggle('sidebar-toggled');return false;">
+                    <button id="sidebarToggleTop" type="button" class="btn btn-link d-md-none rounded-circle me-2" title="Men√∫" onclick="document.body.classList.toggle('sidebar-toggled');return false;">
                         <i class="fa fa-bars"></i>
                     </button>
                     <!-- Hamburger also visible on md+ -->
-                    <button id="sidebarToggleMain" type="button" class="btn btn-outline-secondary d-none d-md-inline-block me-2" title="Contraer/expandir men˙" onclick="document.body.classList.toggle('sidebar-toggled');return false;">
+                    <button id="sidebarToggleMain" type="button" class="btn btn-outline-secondary d-none d-md-inline-block me-2" title="Contraer/expandir men√∫" onclick="document.body.classList.toggle('sidebar-toggled');return false;">
                         <i class="fa fa-bars"></i>
                     </button>
 
                     <!-- Topbar Search with quick typeahead -->
                     <div class="position-relative d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search" style="min-width:320px;">
                         <div class="input-group">
-                            <input id="adminQuickSearch" type="text" class="form-control bg-light border-0 small" placeholder="Buscar pedidos, producto, usuario, envÌo..." aria-label="Search">
+                            <input id="adminQuickSearch" type="text" class="form-control bg-light border-0 small" placeholder="Buscar pedidos, producto, usuario, env√≠o..." aria-label="Search">
                             <div class="input-group-append">
                                 <button id="adminQuickSearchBtn" class="btn btn-primary" type="button"><i class="fas fa-search fa-sm"></i></button>
                             </div>
@@ -206,7 +206,7 @@
                             </a>
                             <div class="dropdown-list dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="alertsDropdown">
                                 <h6 class="dropdown-header d-flex justify-content-between align-items-center">Centro de Alertas
-                                    <button class="btn btn-sm btn-link" id="btnMarkAllRead">Marcar todas como leÌdas</button>
+                                    <button class="btn btn-sm btn-link" id="btnMarkAllRead">Marcar todas como le√≠das</button>
                                 </h6>
                                 <div class="notifications-container p-0" style="max-height: 320px; overflow:auto;"></div>
                                 <a class="dropdown-item text-center small text-gray-500" href="/Admin/Transactions">Ver transacciones</a>
@@ -223,11 +223,11 @@
                             </a>
                             <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="/Account/Profile"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>Perfil</a>
-                                <a class="dropdown-item" href="/Admin/Settings"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>ConfiguraciÛn</a>
+                                <a class="dropdown-item" href="/Admin/Settings"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>Configuraci√≥n</a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="/" target="_blank"><i class="fas fa-external-link-alt fa-sm fa-fw mr-2 text-gray-400"></i>Ver Sitio Web</a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="/Account/Logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Cerrar SesiÛn</a>
+                                <a class="dropdown-item" href="/Account/Logout"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Cerrar Sesi√≥n</a>
                             </div>
                         </li>
                     </ul>

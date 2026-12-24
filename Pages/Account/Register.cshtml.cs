@@ -45,15 +45,15 @@ namespace ComputerStore.Pages.Account
                 var existingUserByEmail = await _userManager.FindByEmailAsync(Input.Email);
                 if (existingUserByEmail != null)
                 {
-                    ModelState.AddModelError("Input.Email", "Ya existe una cuenta con este correo electrónico.");
+                    ModelState.AddModelError("Input.Email", "Ya existe una cuenta con este correo electrÃ³nico.");
                     return Page();
                 }
 
-                // Verificar si el número de documento ya existe
+                // Verificar si el nÃºmero de documento ya existe
                 var existingUserByDocument = _userManager.Users.FirstOrDefault(u => u.NumeroDocumento == Input.NumeroDocumento);
                 if (existingUserByDocument != null)
                 {
-                    ModelState.AddModelError("Input.NumeroDocumento", "Ya existe una cuenta con este número de documento.");
+                    ModelState.AddModelError("Input.NumeroDocumento", "Ya existe una cuenta con este nÃºmero de documento.");
                     return Page();
                 }
 
@@ -82,18 +82,18 @@ namespace ComputerStore.Pages.Account
 
                 if (result.Succeeded)
                 {
-                    _logger.LogInformation("Usuario creó una nueva cuenta con contraseña.");
+                    _logger.LogInformation("Usuario creÃ³ una nueva cuenta con contraseÃ±a.");
 
                     // Asignar rol de User por defecto
                     await _userManager.AddToRoleAsync(user, "User");
 
-                    // Opcional: Confirmar email automáticamente para testing
+                    // Opcional: Confirmar email automÃ¡ticamente para testing
                     user.EmailConfirmed = true;
                     await _userManager.UpdateAsync(user);
 
                     await _signInManager.SignInAsync(user, isPersistent: false);
                     
-                    TempData["SuccessMessage"] = "¡Registro exitoso! Bienvenido a CompuHiperMegaRed.";
+                    TempData["SuccessMessage"] = "Â¡Registro exitoso! Bienvenido a CompuHiperMegaRed.";
                     return LocalRedirect(returnUrl);
                 }
 
@@ -103,7 +103,7 @@ namespace ComputerStore.Pages.Account
                 }
             }
 
-            // Si llegamos hasta aquí, algo falló, volver a mostrar el formulario
+            // Si llegamos hasta aquÃ­, algo fallÃ³, volver a mostrar el formulario
             return Page();
         }
     }

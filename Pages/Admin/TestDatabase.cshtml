@@ -1,18 +1,18 @@
 @page
 @model ComputerStore.Pages.Admin.TestDatabaseModel
 @{
-    ViewData["Title"] = "Test Conexi髇 Base de Datos";
+    ViewData["Title"] = "Test Conexi贸n Base de Datos";
 }
 
 <div class="container mt-5">
-    <h1 class="mb-4">?? Diagn髎tico de Conexi髇 a Base de Datos</h1>
+    <h1 class="mb-4">Diagn贸stico de Conexi贸n a Base de Datos</h1>
 
     @if (Model.ConnectionSuccessful.HasValue)
   {
         if (Model.ConnectionSuccessful.Value)
         {
   <div class="alert alert-success">
-     <h4>? Conexi髇 Exitosa</h4>
+     <h4>? Conexi贸n Exitosa</h4>
             <p><strong>Connection String:</strong> @Model.ConnectionString</p>
       </div>
 
@@ -20,7 +20,7 @@
             {
         <div class="card mb-4">
 <div class="card-header">
-  <h5>?? Tablas en la Base de Datos (@Model.Tables.Count)</h5>
+  <h5>Tablas en la Base de Datos (@Model.Tables.Count)</h5>
         </div>
           <div class="card-body">
      <ul class="list-group">
@@ -37,7 +37,7 @@
 {
            <div class="card mb-4">
   <div class="card-header">
-               <h5>?? Registros por Tabla</h5>
+               <h5>Registros por Tabla</h5>
          </div>
     <div class="card-body">
             <table class="table table-striped">
@@ -74,7 +74,7 @@
        {
           <div class="card mb-4">
              <div class="card-header">
-       <h5>?? Migraciones Aplicadas (@Model.Migrations.Count)</h5>
+       <h5>Migraciones Aplicadas (@Model.Migrations.Count)</h5>
     </div>
             <div class="card-body">
  <ul class="list-group">
@@ -93,7 +93,7 @@
       else
     {
        <div class="alert alert-danger">
-        <h4>? Error de Conexi髇</h4>
+        <h4>? Error de Conexi贸n</h4>
       <p><strong>Connection String:</strong> @Model.ConnectionString</p>
           <hr>
         <h5>Detalles del Error:</h5>
@@ -104,13 +104,13 @@
     else
     {
     <div class="alert alert-info">
-       <p>Haz clic en el bot髇 para probar la conexi髇 a la base de datos.</p>
+       <p>Haz clic en el bot贸n para probar la conexi贸n a la base de datos.</p>
       </div>
     }
 
     <form method="post" class="mt-4">
  <button type="submit" class="btn btn-primary">
-            ?? Probar Conexi髇
+            ?? Probar Conexi贸n
         </button>
  <a href="/Admin/Dashboard" class="btn btn-secondary">
          ? Volver al Dashboard

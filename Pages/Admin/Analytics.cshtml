@@ -40,7 +40,7 @@
         gap: 5px
     }
 
-    /* Estilo para dropdown de categorÌas */
+    /* Estilo para dropdown de categor√≠as */
     .dropdown-menu-categories {
         max-height: 240px;
         overflow-y: auto;
@@ -91,58 +91,58 @@
     <div class="card-body">
         <!-- KPIs -->
         <div class="row mb-4" id="kpiRow">
-            <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-primary shadow"><div class="card-body"><div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Ventas del Mes</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiVentasMes">$0</div><div class="small text-muted">Total HistÛrico: <span id="kpiVentasTotales">$0</span></div></div></div></div>
+            <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-primary shadow"><div class="card-body"><div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Ventas del Mes</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiVentasMes">$0</div><div class="small text-muted">Total Hist√≥rico: <span id="kpiVentasTotales">$0</span></div></div></div></div>
             <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-success shadow"><div class="card-body"><div class="text-xs font-weight-bold text-success text-uppercase mb-1">Pedidos</div><div class="h5 mb-0 font-weight-bold text-gray-800"><span id="kpiPedidosCompletados">0</span> Completados</div><div class="small text-muted">Pendientes: <span id="kpiPedidosPendientes">0</span></div></div></div></div>
-            <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-info shadow"><div class="card-body"><div class="text-xs font-weight-bold text-info text-uppercase mb-1">Transacciones</div><div class="h5 mb-0 font-weight-bold text-gray-800"><span id="kpiTxAprobadas">0</span> Aprobadas</div><div class="small text-muted">Pend: <span id="kpiTxPendientes">0</span> ∑ Rech: <span id="kpiTxRechazadas">0</span></div></div></div></div>
-            <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-warning shadow"><div class="card-body"><div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Monto Tx Aprobadas</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiMontoTx">$0</div><div class="small text-muted">MÈtodos: <span id="kpiMetodosCount">0</span></div></div></div></div>
+            <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-info shadow"><div class="card-body"><div class="text-xs font-weight-bold text-info text-uppercase mb-1">Transacciones</div><div class="h5 mb-0 font-weight-bold text-gray-800"><span id="kpiTxAprobadas">0</span> Aprobadas</div><div class="small text-muted">Pend: <span id="kpiTxPendientes">0</span> ¬∑ Rech: <span id="kpiTxRechazadas">0</span></div></div></div></div>
+            <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card kpi-card h-100 border-start-warning shadow"><div class="card-body"><div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Monto Tx Aprobadas</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiMontoTx">$0</div><div class="small text-muted">M√©todos: <span id="kpiMetodosCount">0</span></div></div></div></div>
         </div>
 
-        <!-- Filtros manuales b·sicos -->
+        <!-- Filtros manuales b√°sicos -->
         <div class="row g-3 align-items-end mb-4 filter-section">
             <div class="col-md-3"><label class="form-label">Desde</label><input type="date" id="fDesde" class="form-control" /></div>
             <div class="col-md-3"><label class="form-label">Hasta</label><input type="date" id="fHasta" class="form-control" /></div>
             <div class="col-md-3">
-                <label class="form-label">CategorÌas</label>
+                <label class="form-label">Categor√≠as</label>
                 <div class="dropdown">
                     <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" id="categoriasDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        Seleccionar categorÌas
+                        Seleccionar categor√≠as
                     </button>
                     <div class="dropdown-menu dropdown-menu-categories" id="categoriasMenu" aria-labelledby="categoriasDropdown">
                         <div id="categoriasList">
-                            <!-- Se llenar· din·micamente -->
+                            <!-- Se llenar√° din√°micamente -->
                         </div>
                     </div>
                 </div>
-                <div class="form-text">Seleccione m˙ltiples categorÌas</div>
+                <div class="form-text">Seleccione m√∫ltiples categor√≠as</div>
             </div>
             <div class="col-md-2"><label class="form-label">Top N Productos</label><input type="number" id="fTopN" class="form-control" value="8" min="3" max="20" /></div>
             <div class="col-md-1 text-end"><button id="btnAplicarFiltros" class="btn btn-primary w-100"><i class="fas fa-filter me-1"></i></button></div>
         </div>
 
-        <!-- Gr·ficos fila 1 -->
+        <!-- Gr√°ficos fila 1 -->
         <div class="row mb-4">
             <div class="col-xl-8 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ventas Mensuales</strong></div><div class="card-body"><div style="height:320px"><canvas id="ventas"></canvas><div id="ventasEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
             <div class="col-xl-4 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Pedidos por Estado</strong></div><div class="card-body"><div style="height:320px"><canvas id="funnel"></canvas><div id="funnelEmpty" class="empty-note d-none">Sin datos de funnel</div></div></div></div></div>
         </div>
-        <!-- Gr·ficos fila 2 -->
+        <!-- Gr√°ficos fila 2 -->
         <div class="row mb-4">
-            <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ingresos 30 dÌas (¡rea)</strong></div><div class="card-body"><div style="height:320px"><canvas id="ingresos30"></canvas><div id="ingresosEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
+            <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ingresos 30 d√≠as (√Årea)</strong></div><div class="card-body"><div style="height:320px"><canvas id="ingresos30"></canvas><div id="ingresosEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
             <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Pedidos por Estado</strong></div><div class="card-body"><div style="height:320px"><canvas id="estados"></canvas><div id="estadosEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
         </div>
-        <!-- Gr·ficos fila 3 -->
+        <!-- Gr√°ficos fila 3 -->
         <div class="row mb-4">
-            <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>MÈtodos de Pago (Monto)</strong></div><div class="card-body"><div style="height:320px"><canvas id="pagosMonto"></canvas><div id="pagosEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
+            <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>M√©todos de Pago (Monto)</strong></div><div class="card-body"><div style="height:320px"><canvas id="pagosMonto"></canvas><div id="pagosEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
             <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Top Productos (click filtra)</strong></div><div class="card-body"><div style="height:320px"><canvas id="top"></canvas><div id="topEmpty" class="empty-note d-none">Sin datos</div></div></div></div></div>
         </div>
-        <!-- Gr·ficos fila 4 -->
+        <!-- Gr√°ficos fila 4 -->
         <div class="row mb-4">
             <div class="col-xl-12 mb-4">
                 <div class="card shadow h-100">
-                    <div class="card-header py-2"><strong>Mapa de CategorÌas (Treemap)</strong></div>
+                    <div class="card-header py-2"><strong>Mapa de Categor√≠as (Treemap)</strong></div>
                     <div class="card-body">
                         <div class="treemap-container" style="height:360px">
                             <canvas id="treemap"></canvas>
-                            <div id="treemapEmpty" class="empty-note d-none">Sin datos de categorÌas</div>
+                            <div id="treemapEmpty" class="empty-note d-none">Sin datos de categor√≠as</div>
                             <div id="treemapOverlay" class="treemap-overlay">
                                 <div class="spinner-border text-primary" role="status">
                                     <span class="visually-hidden">Cargando...</span>
@@ -192,7 +192,7 @@
             }); 
             
             state.filtros.metodo.forEach(function(v){ 
-                c.appendChild(badge('MÈtodo: '+v,'metodo',v)); 
+                c.appendChild(badge('M√©todo: '+v,'metodo',v)); 
             });
             
             console.log('Badges actualizados. Estado actual:', state.filtros);
@@ -208,7 +208,7 @@
             document.getElementById('kpiTxRechazadas').textContent=k.tx_rechazadas||0; 
             document.getElementById('kpiMontoTx').textContent=fmtCur.format(k.monto_tx_aprobadas||0); 
             
-            // Actualizar conteo de mÈtodos usando ambos datasets posibles
+            // Actualizar conteo de m√©todos usando ambos datasets posibles
             var metodosCount = 0;
             if(RAW && RAW.metodos_pago && RAW.metodos_pago.labels) {
                 metodosCount = RAW.metodos_pago.labels.length;
@@ -233,7 +233,7 @@
             
             console.log('Renderizando ventas mensuales:', 'labels:', labels, 'filtros mes:', state.filtros.mes);
             
-            // Gr·fico de lÌnea limpio y elegante con indicadores de filtro
+            // Gr√°fico de l√≠nea limpio y elegante con indicadores de filtro
             charts['ventas']=new Chart(ctx,{ 
                 type:'line', 
                 data:{ 
@@ -247,20 +247,20 @@
                             borderWidth:3,
                             fill:true,
                             tension:0.4,
-                            // Colores din·micos para puntos filtrados
+                            // Colores din√°micos para puntos filtrados
                             pointBackgroundColor: labels.map(function(lbl) {
                                 var isFiltered = state.filtros.mes.indexOf(lbl.toUpperCase()) !== -1;
                                 console.log('Punto:', lbl, 'Filtrado:', isFiltered, 'Filtros actuales:', state.filtros.mes);
-                                return isFiltered ? '#ef4444' : '#3b82f6'; // Rojo si est· filtrado, azul normal
+                                return isFiltered ? '#ef4444' : '#3b82f6'; // Rojo si est√° filtrado, azul normal
                             }),
                             pointBorderColor:'#ffffff',
                             pointBorderWidth: labels.map(function(lbl) {
                                 var isFiltered = state.filtros.mes.indexOf(lbl.toUpperCase()) !== -1;
-                                return isFiltered ? 3 : 2; // Borde m·s grueso si est· filtrado
+                                return isFiltered ? 3 : 2; // Borde m√°s grueso si est√° filtrado
                             }),
                             pointRadius: labels.map(function(lbl) {
                                 var isFiltered = state.filtros.mes.indexOf(lbl.toUpperCase()) !== -1;
-                                return isFiltered ? 8 : 5; // Punto m·s grande si est· filtrado  
+                                return isFiltered ? 8 : 5; // Punto m√°s grande si est√° filtrado  
                             }),
                             pointHoverRadius:10,
                             pointHoverBackgroundColor: labels.map(function(lbl) {
@@ -357,7 +357,7 @@
             } 
             if(empty) empty.classList.add('d-none'); 
             
-            console.log('Renderizando gr·fico de dona:', id, 'filterKey:', filterKey, 'labels:', l, 'values:', v);
+            console.log('Renderizando gr√°fico de dona:', id, 'filterKey:', filterKey, 'labels:', l, 'values:', v);
             
             charts[id]=new Chart(c,{ 
                 type:'doughnut', 
@@ -384,7 +384,7 @@
                         var p=charts[id].getElementsAtEventForMode(e,'nearest',{intersect:true},true); 
                         if(p.length) {
                             var clickedLabel = l[p[0].index];
-                            console.log('Click en gr·fico de dona:', id, 'filterKey:', filterKey, 'clickedLabel:', clickedLabel);
+                            console.log('Click en gr√°fico de dona:', id, 'filterKey:', filterKey, 'clickedLabel:', clickedLabel);
                             toggleFilter(filterKey, clickedLabel.toUpperCase()); 
                         }
                     }, 
@@ -421,7 +421,7 @@
                                 label:function(context){
                                     var total = context.dataset.data.reduce(function(a, b) { return a + b; }, 0);
                                     var porcentaje = ((context.raw / total) * 100).toFixed(1);
-                                    // Mostrar formato monetario para mÈtodos de pago
+                                    // Mostrar formato monetario para m√©todos de pago
                                     if(filterKey === 'metodo' && context.raw > 1000) {
                                         return fmtCur.format(context.raw) + ' (' + porcentaje + '%)';
                                     } else {
@@ -548,7 +548,7 @@
                 map[String(l).toUpperCase()]=est.values[i]||0; 
             }); 
             
-            // Crear gr·fico de barras horizontales m·s intuitivo
+            // Crear gr√°fico de barras horizontales m√°s intuitivo
             var estados = ['NUEVO', 'PENDIENTE', 'PAGADO', 'COMPLETADO', 'ENTREGADO'];
             var colores = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#22c55e'];
             var datos = [];
@@ -657,15 +657,15 @@
             try {
                 console.log("Iniciando renderizado de Treemap con datos reales");
                 
-                // Verificar si hay datos reales de categorÌas desde la API
+                // Verificar si hay datos reales de categor√≠as desde la API
                 var series = (RAW && RAW.ventas_por_categoria_mes && RAW.ventas_por_categoria_mes.series) ?
                          RAW.ventas_por_categoria_mes.series : [];
 
-                // Si no hay datos reales, mostrar mensaje vacÌo (NO datos ficticios)
+                // Si no hay datos reales, mostrar mensaje vac√≠o (NO datos ficticios)
                 if(series.length === 0){
-                    console.log("No hay datos de categorÌas disponibles");
+                    console.log("No hay datos de categor√≠as disponibles");
                     if(msg) {
-                        msg.textContent = "No hay datos de ventas por categorÌa disponibles";
+                        msg.textContent = "No hay datos de ventas por categor√≠a disponibles";
                         msg.classList.remove('d-none');
                     }
                     if(overlay) overlay.style.display = 'none';
@@ -691,11 +691,11 @@
                     }
                 });
 
-                // Si despuÈs del procesamiento no hay datos v·lidos
+                // Si despu√©s del procesamiento no hay datos v√°lidos
                 if(items.length === 0) {
-                    console.log("No hay datos v·lidos despuÈs del procesamiento");
+                    console.log("No hay datos v√°lidos despu√©s del procesamiento");
                     if(msg) {
-                        msg.textContent = "No hay ventas registradas por categorÌa";
+                        msg.textContent = "No hay ventas registradas por categor√≠a";
                         msg.classList.remove('d-none');
                     }
                     if(overlay) overlay.style.display = 'none';
@@ -704,7 +704,7 @@
 
                 console.log("Datos reales encontrados para treemap:", items);
                 
-                // Asegurarse de que el plugin est· registrado
+                // Asegurarse de que el plugin est√° registrado
                 if(window.ChartTreemap) {
                     Chart.register(window.ChartTreemap);
                 } else if(window.TreemapController) {
@@ -725,7 +725,7 @@
                                 
                                 var cat = ctx.raw.g || ctx.raw.category || '';
                                 
-                                // Si est· filtrado y no coincide, atenuar el color
+                                // Si est√° filtrado y no coincide, atenuar el color
                                 if (state.filtros.cat.length && 
                                     state.filtros.cat.indexOf(String(cat).toUpperCase()) === -1) {
                                     return 'rgba(37,99,235,.2)';
@@ -794,7 +794,7 @@
             } catch(error) {
                 console.error("Error al renderizar treemap:", error);
                 if(msg) {
-                    msg.textContent = "Error al procesar datos de categorÌas";
+                    msg.textContent = "Error al procesar datos de categor√≠as";
                     msg.classList.remove('d-none');
                 }
             } finally {
@@ -803,7 +803,7 @@
             }
         }
 
-        // FunciÛn de Treemap usando datos reales de la base de datos
+        // Funci√≥n de Treemap usando datos reales de la base de datos
         function renderTreemap(){
             clearChart('treemap');
             var c = document.getElementById('treemap');
@@ -818,15 +818,15 @@
             try {
                 console.log("Iniciando renderizado de Treemap con datos reales");
                 
-                // Verificar si hay datos reales de categorÌas desde la API
+                // Verificar si hay datos reales de categor√≠as desde la API
                 var series = (RAW && RAW.ventas_por_categoria_mes && RAW.ventas_por_categoria_mes.series) ?
                          RAW.ventas_por_categoria_mes.series : [];
 
-                // Si no hay datos reales, mostrar mensaje vacÌo (NO datos ficticios)
+                // Si no hay datos reales, mostrar mensaje vac√≠o (NO datos ficticios)
                 if(series.length === 0){
-                    console.log("No hay datos de categorÌas disponibles");
+                    console.log("No hay datos de categor√≠as disponibles");
                     if(msg) {
-                        msg.textContent = "No hay datos de ventas por categorÌa disponibles";
+                        msg.textContent = "No hay datos de ventas por categor√≠a disponibles";
                         msg.classList.remove('d-none');
                     }
                     if(overlay) overlay.style.display = 'none';
@@ -852,11 +852,11 @@
                     }
                 });
 
-                // Si despuÈs del procesamiento no hay datos v·lidos
+                // Si despu√©s del procesamiento no hay datos v√°lidos
                 if(items.length === 0) {
-                    console.log("No hay datos v·lidos despuÈs del procesamiento");
+                    console.log("No hay datos v√°lidos despu√©s del procesamiento");
                     if(msg) {
-                        msg.textContent = "No hay ventas registradas por categorÌa";
+                        msg.textContent = "No hay ventas registradas por categor√≠a";
                         msg.classList.remove('d-none');
                     }
                     if(overlay) overlay.style.display = 'none';
@@ -865,7 +865,7 @@
 
                 console.log("Datos reales encontrados para treemap:", items);
                 
-                // Asegurarse de que el plugin est· registrado
+                // Asegurarse de que el plugin est√° registrado
                 if(window.ChartTreemap) {
                     Chart.register(window.ChartTreemap);
                 } else if(window.TreemapController) {
@@ -886,7 +886,7 @@
                                 
                                 var cat = ctx.raw.g || ctx.raw.category || '';
                                 
-                                // Si est· filtrado y no coincide, atenuar el color
+                                // Si est√° filtrado y no coincide, atenuar el color
                                 if (state.filtros.cat.length && 
                                     state.filtros.cat.indexOf(String(cat).toUpperCase()) === -1) {
                                     return 'rgba(37,99,235,.2)';
@@ -955,7 +955,7 @@
             } catch(error) {
                 console.error("Error al renderizar treemap:", error);
                 if(msg) {
-                    msg.textContent = "Error al procesar datos de categorÌas";
+                    msg.textContent = "Error al procesar datos de categor√≠as";
                     msg.classList.remove('d-none');
                 }
             } finally {
@@ -964,7 +964,7 @@
             }
         }
 
-        // FunciÛn para manejar checkboxes de categorÌas
+        // Funci√≥n para manejar checkboxes de categor√≠as
         function fillCategoriasList(data) {
             var container = document.getElementById('categoriasList');
             if(!container) return;
@@ -987,7 +987,7 @@
                 check.value = c;
                 check.id = 'cat_' + c.replace(/[^a-zA-Z0-9]/g, '_');
 
-                // Marcar si est· seleccionado
+                // Marcar si est√° seleccionado
                 if (state.selectedCategories.includes(c)) {
                     check.checked = true;
                 }
@@ -1017,17 +1017,17 @@
             });
         }
 
-        // Actualizar texto del dropdown de categorÌas
+        // Actualizar texto del dropdown de categor√≠as
         function updateCategoriesDropdownText() {
             var btn = document.getElementById('categoriasDropdown');
             if (!btn) return;
 
             if (state.selectedCategories.length === 0) {
-                btn.textContent = 'Seleccionar categorÌas';
+                btn.textContent = 'Seleccionar categor√≠as';
             } else if (state.selectedCategories.length === 1) {
                 btn.textContent = state.selectedCategories[0];
             } else {
-                btn.textContent = state.selectedCategories.length + ' categorÌas seleccionadas';
+                btn.textContent = state.selectedCategories.length + ' categor√≠as seleccionadas';
             }
         }
 
@@ -1054,7 +1054,7 @@
             if(data.ingresos_diarios_30) renderArea('ingresos30', data.ingresos_diarios_30.labels, data.ingresos_diarios_30.values, 'Ingresos');
             if(data.pedidos_estados) renderDough('estados', data.pedidos_estados.labels, data.pedidos_estados.values, 'estado');
             
-            // Corregir mÈtodos de pago - usar cualquiera de los dos datasets disponibles
+            // Corregir m√©todos de pago - usar cualquiera de los dos datasets disponibles
             if(data.ventas_por_metodo_monto) {
                 renderDough('pagosMonto', data.ventas_por_metodo_monto.labels, data.ventas_por_metodo_monto.values, 'metodo');
             } else if(data.metodos_pago) {
@@ -1082,7 +1082,7 @@
             
             if(state.filtros.cat.length) {
                 p.set('cat', state.filtros.cat.join(','));
-                console.log('Filtro categorÌas aplicado:', state.filtros.cat.join(','));
+                console.log('Filtro categor√≠as aplicado:', state.filtros.cat.join(','));
             }
             
             if(state.filtros.estado.length) {
@@ -1097,7 +1097,7 @@
             
             if(state.filtros.metodo.length) {
                 p.set('metodo', state.filtros.metodo.join(','));
-                console.log('Filtro mÈtodos aplicado:', state.filtros.metodo.join(','));
+                console.log('Filtro m√©todos aplicado:', state.filtros.metodo.join(','));
             }
             
             if(state.filtros.prodId) {
@@ -1139,7 +1139,7 @@
         function toggleFilter(key, value) {
             console.log('toggleFilter llamado:', 'key:', key, 'value:', value, 'type:', typeof value);
             
-            // Para fechas (mes), mantener el formato original sin convertir a may˙sculas
+            // Para fechas (mes), mantener el formato original sin convertir a may√∫sculas
             var processedValue;
             if(key === 'mes') {
                 processedValue = String(value); // Mantener formato original como "2024-10"
@@ -1161,7 +1161,7 @@
             } else {
                 if(key === 'mes' || key === 'estado' || key === 'cat' || key === 'metodo') {
                     arr.push(processedValue);
-                    console.log('Filtro aÒadido. Array resultante:', arr);
+                    console.log('Filtro a√±adido. Array resultante:', arr);
                 }
             }
             
@@ -1208,7 +1208,7 @@
                 document.getElementById('fDesde').value = last.toISOString().slice(0, 10);
                 document.getElementById('fHasta').value = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOString().slice(0, 10);
 
-                // Llenar el dropdown de categorÌas en lugar del select
+                // Llenar el dropdown de categor√≠as en lugar del select
                 fillCategoriasList(d);
 
                 renderAll(d);
@@ -1221,7 +1221,7 @@
         }
 
         document.getElementById('btnAplicarFiltros').addEventListener('click', function() {
-            // Usar las categorÌas seleccionadas del nuevo dropdown
+            // Usar las categor√≠as seleccionadas del nuevo dropdown
             state.filtros.cat = state.selectedCategories.map(function(c) { return c.toUpperCase(); });
             reload();
         });

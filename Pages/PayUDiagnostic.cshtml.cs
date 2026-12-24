@@ -44,7 +44,7 @@ namespace ComputerStore.Pages
 
             try
             {
-                _logger.LogInformation("Iniciando prueba de conectividad desde p·gina de diagnÛstico...");
+                _logger.LogInformation("Iniciando prueba de conectividad desde p√°gina de diagn√≥stico...");
                 
                 var resultado = await _payUService.ProbarConectividadPayU();
                 
@@ -83,7 +83,7 @@ namespace ComputerStore.Pages
                 var pedidoPrueba = new Pedido
                 {
                     ReferenceCode = $"TEST_{DateTime.UtcNow:yyyyMMddHHmmss}",
-                    Description = "Pago de prueba - DiagnÛstico PayU",
+                    Description = "Pago de prueba - Diagn√≥stico PayU",
                     Amount = 1000m,
                     BuyerName = "Usuario de Prueba",
                     BuyerEmail = "test@compuhipermegared.com"
@@ -91,7 +91,7 @@ namespace ComputerStore.Pages
 
                 _logger.LogInformation("Iniciando prueba de pago con PayU...");
 
-                // Usar par·metros correctos seg˙n documentaciÛn oficial PayU
+                // Usar par√°metros correctos seg√∫n documentaci√≥n oficial PayU
                 var pruebaAprobada = new
                 {
                     numeroTarjeta = "4097440000000004",
@@ -127,18 +127,18 @@ namespace ComputerStore.Pages
                 ViewData["PruebaRechazada"] = pruebaRechazada;
                 ViewData["PruebaPendiente"] = pruebaPendiente;
 
-                // Realizar pago de prueba con par·metros correctos para transacciÛn aprobada
+                // Realizar pago de prueba con par√°metros correctos para transacci√≥n aprobada
                 var resultado = await _payUService.RealizarPago(
                     pedidoPrueba,
                     "TARJETA",
                     "4097440000000004", // Tarjeta VISA de prueba
                     "777", // CVV correcto para aprobadas
                     "05", // Mes menor que 6
-                    "2025", // AÒo futuro
+                    "2025", // A√±o futuro
                     1000m,
                     "VISA",
                     null, null, null, null,
-                    "APPROVED" // Nombre que deberÌa generar transacciÛn aprobada
+                    "APPROVED" // Nombre que deber√≠a generar transacci√≥n aprobada
                 );
 
                 // Analizar el resultado
@@ -148,7 +148,7 @@ namespace ComputerStore.Pages
                     {
                         Success = true,
                         TransactionState = "APPROVED",
-                        Message = "? Pago de prueba procesado correctamente. PayU est· funcionando y aplicando reglas de testing."
+                        Message = "? Pago de prueba procesado correctamente. PayU est√° funcionando y aplicando reglas de testing."
                     };
                 }
                 else if (resultado.Contains("transactionState=PENDING"))
@@ -157,7 +157,7 @@ namespace ComputerStore.Pages
                     {
                         Success = true,
                         TransactionState = "PENDING",
-                        Message = "? Pago pendiente. PayU est· respondiendo correctamente."
+                        Message = "? Pago pendiente. PayU est√° respondiendo correctamente."
                     };
                 }
                 else if (resultado.Contains("transactionState=DECLINED"))
@@ -166,7 +166,7 @@ namespace ComputerStore.Pages
                     {
                         Success = true,
                         TransactionState = "DECLINED",
-                        Message = "? Pago rechazado, pero PayU est· respondiendo correctamente."
+                        Message = "? Pago rechazado, pero PayU est√° respondiendo correctamente."
                     };
                 }
                 else if (resultado.Contains("ERROR"))
@@ -175,7 +175,7 @@ namespace ComputerStore.Pages
                     {
                         Success = false,
                         TransactionState = "ERROR",
-                        Message = "?? Error en el procesamiento del pago. Verificar configuraciÛn."
+                        Message = "?? Error en el procesamiento del pago. Verificar configuraci√≥n."
                     };
                 }
                 else
@@ -238,7 +238,7 @@ namespace ComputerStore.Pages
                     
                     return tipo.ToString() switch
                     {
-                        // Pruebas seg˙n documentaciÛn oficial PayU
+                        // Pruebas seg√∫n documentaci√≥n oficial PayU
                         "APROBADA" => await RealizarPruebaPago("4097440000000004", "777", "APPROVED", "VISA", "05"),
                         "PENDIENTE" => await RealizarPruebaPago("4111111111111111", "777", "PENDING", "VISA", "05", "manual-review-hub@email.com"),
                         "RECHAZADA" => await RealizarPruebaPago("4097440000000004", "666", "REJECTED", "VISA", "07"),
@@ -260,13 +260,13 @@ namespace ComputerStore.Pages
                 var pedidoPrueba = new Pedido
                 {
                     ReferenceCode = $"PSE_TEST_{Guid.NewGuid().ToString("N")[..8]}",
-                    Description = "Prueba PSE - DiagnÛstico PayU",
-                    Amount = 25000, // Monto mÌnimo para PSE
+                    Description = "Prueba PSE - Diagn√≥stico PayU",
+                    Amount = 25000, // Monto m√≠nimo para PSE
                     BuyerName = "Cliente PSE Prueba",
                     BuyerEmail = "pse-test@compuhipermegared.com"
                 };
 
-                _logger.LogInformation("Iniciando prueba PSE especÌfica...");
+                _logger.LogInformation("Iniciando prueba PSE espec√≠fica...");
 
                 var resultado = await _payUService.RealizarPago(
                     pedidoPrueba,
@@ -274,7 +274,7 @@ namespace ComputerStore.Pages
                     null, // No hay tarjeta en PSE
                     null, // No hay CVV en PSE
                     null, // No hay mes en PSE
-                    null, // No hay aÒo en PSE
+                    null, // No hay a√±o en PSE
                     25000,
                     null, // No hay tipo de tarjeta en PSE
                     "123456789", // Documento para PSE
@@ -288,7 +288,7 @@ namespace ComputerStore.Pages
                     return Redirect(resultado);
                 }
 
-                ViewData["TestResult"] = "ERROR: PSE no devolviÛ respuesta v·lida";
+                ViewData["TestResult"] = "ERROR: PSE no devolvi√≥ respuesta v√°lida";
                 return Page();
             }
             catch (Exception ex)
@@ -333,7 +333,7 @@ namespace ComputerStore.Pages
                     return Redirect(resultado);
                 }
 
-                ViewData["TestResult"] = "ERROR: PayU no devolviÛ respuesta v·lida";
+                ViewData["TestResult"] = "ERROR: PayU no devolvi√≥ respuesta v√°lida";
                 return Page();
             }
             catch (Exception ex)

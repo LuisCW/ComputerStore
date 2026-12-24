@@ -47,7 +47,7 @@ _userManager = userManager;
             
    if (!ModelState.IsValid)
      {
-   Console.WriteLine($"? ModelState inv·lido");
+   Console.WriteLine($"? ModelState inv√°lido");
     return Page();
 }
 
@@ -55,22 +55,22 @@ _userManager = userManager;
   if (user == null)
   {
      Console.WriteLine($"? Usuario no encontrado");
-   _logger.LogWarning("Intento de reseteo de contraseÒa para usuario no existente: {Email}", Input.Email);
-     TempData["ErrorMessage"] = "Hubo un error al restablecer la contraseÒa.";
+   _logger.LogWarning("Intento de reseteo de contrase√±a para usuario no existente: {Email}", Input.Email);
+     TempData["ErrorMessage"] = "Hubo un error al restablecer la contrase√±a.";
   return RedirectToPage("./Login");
      }
 
    try
   {
-       Console.WriteLine($"?? Intentando resetear contraseÒa...");
+       Console.WriteLine($"?? Intentando resetear contrase√±a...");
          var result = await _userManager.ResetPasswordAsync(user, Input.Token, Input.Password);
    
         if (result.Succeeded)
       {
-    Console.WriteLine($"? ContraseÒa restablecida exitosamente");
-        _logger.LogInformation("Usuario {Email} restableciÛ su contraseÒa exitosamente.", Input.Email);
+    Console.WriteLine($"? Contrase√±a restablecida exitosamente");
+        _logger.LogInformation("Usuario {Email} restableci√≥ su contrase√±a exitosamente.", Input.Email);
          
-   // Enviar email de confirmaciÛn EN SEGUNDO PLANO
+   // Enviar email de confirmaci√≥n EN SEGUNDO PLANO
         _ = Task.Run(async () =>
       {
      try
@@ -79,30 +79,30 @@ _userManager = userManager;
      if (emailService != null)
    {
         var userName = $"{user.PrimerNombre} {user.PrimerApellido}";
-       Console.WriteLine($"?? [Background] Enviando email de confirmaciÛn...");
+       Console.WriteLine($"?? [Background] Enviando email de confirmaci√≥n...");
          await SendPasswordChangedEmailAsync(emailService, Input.Email, userName);
-          Console.WriteLine($"? [Background] Email de confirmaciÛn enviado");
+          Console.WriteLine($"? [Background] Email de confirmaci√≥n enviado");
   }
        }
     catch (Exception ex)
              {
       Console.WriteLine($"? [Background] Error al enviar email: {ex.Message}");
-        _logger.LogWarning(ex, "No se pudo enviar email de confirmaciÛn");
+        _logger.LogWarning(ex, "No se pudo enviar email de confirmaci√≥n");
       }
    });
 
-       TempData["SuccessMessage"] = "Tu contraseÒa ha sido restablecida exitosamente. Ya puedes iniciar sesiÛn.";
+       TempData["SuccessMessage"] = "Tu contrase√±a ha sido restablecida exitosamente. Ya puedes iniciar sesi√≥n.";
     Console.WriteLine($"?? Redirigiendo a Login");
      return RedirectToPage("./Login");
     }
    
-   Console.WriteLine($"? Error al resetear contraseÒa:");
+   Console.WriteLine($"? Error al resetear contrase√±a:");
    foreach (var error in result.Errors)
        {
        Console.WriteLine($"   - {error.Code}: {error.Description}");
       if (error.Code == "InvalidToken")
        {
-  ModelState.AddModelError(string.Empty, "El enlace de recuperaciÛn ha expirado o es inv·lido. Solicita uno nuevo.");
+  ModelState.AddModelError(string.Empty, "El enlace de recuperaci√≥n ha expirado o es inv√°lido. Solicita uno nuevo.");
    }
            else
    {
@@ -112,9 +112,9 @@ _userManager = userManager;
  }
       catch (Exception ex)
     {
-       Console.WriteLine($"? ExcepciÛn: {ex.Message}");
-       _logger.LogError(ex, "Error al resetear contraseÒa para {Email}", Input.Email);
-  ModelState.AddModelError(string.Empty, "OcurriÛ un error al restablecer la contraseÒa. IntÈntalo de nuevo.");
+       Console.WriteLine($"? Excepci√≥n: {ex.Message}");
+       _logger.LogError(ex, "Error al resetear contrase√±a para {Email}", Input.Email);
+  ModelState.AddModelError(string.Empty, "Ocurri√≥ un error al restablecer la contrase√±a. Int√©ntalo de nuevo.");
   }
 
     return Page();
@@ -122,7 +122,7 @@ _userManager = userManager;
 
         private async Task SendPasswordChangedEmailAsync(EmailService emailService, string email, string userName)
      {
-      var subject = "ContraseÒa Cambiada - CompuHiperMegaRed";
+      var subject = "Contrase√±a Cambiada - CompuHiperMegaRed";
             
    var body = $@"
 <!DOCTYPE html>
@@ -141,27 +141,27 @@ _userManager = userManager;
 <body>
     <div class='container'>
         <div class='header'>
-    <h1>? ContraseÒa Actualizada</h1>
+    <h1>? Contrase√±a Actualizada</h1>
         </div>
         <div class='content'>
         <p>Hola <strong>{userName}</strong>,</p>
      
   <div class='alert-box'>
-   <p style='margin: 0;'><strong>? Tu contraseÒa ha sido cambiada exitosamente</strong></p>
+   <p style='margin: 0;'><strong>? Tu contrase√±a ha sido cambiada exitosamente</strong></p>
   </div>
    
-     <p>Tu contraseÒa de <strong>CompuHiperMegaRed</strong> se ha actualizado correctamente el {DateTime.Now:dd/MM/yyyy} a las {DateTime.Now:HH:mm} (hora del servidor).</p>
+     <p>Tu contrase√±a de <strong>CompuHiperMegaRed</strong> se ha actualizado correctamente el {DateTime.Now:dd/MM/yyyy} a las {DateTime.Now:HH:mm} (hora del servidor).</p>
 
     <p>Si no realizaste este cambio, por favor contacta inmediatamente con nuestro equipo de soporte.</p>
    
      <div style='text-align: center;'>
-        <a href='https://localhost:7100/Account/Login' class='button'>Iniciar SesiÛn Ahora</a>
+        <a href='https://localhost:7100/Account/Login' class='button'>Iniciar Sesi√≥n Ahora</a>
 </div>
        
             <p style='margin-top: 30px;'>Saludos,<br><strong>El equipo de CompuHiperMegaRed</strong></p>
         </div>
     <div class='footer'>
-      <p>Este es un correo autom·tico, por favor no respondas a este mensaje.</p>
+      <p>Este es un correo autom√°tico, por favor no respondas a este mensaje.</p>
    <p>&copy; {DateTime.Now.Year} CompuHiperMegaRed. Todos los derechos reservados.</p>
             <p>Si no reconoces esta actividad, contacta: soporte@computerhipermegared.com</p>
       </div>

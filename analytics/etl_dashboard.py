@@ -8,7 +8,7 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 
-DB_DSN = os.getenv('DATABASE_URL', 'host=localhost port=5432 dbname=ComputerStoreDB user=postgres password=Abcdefghij123 connect_timeout=10 sslmode=prefer')
+DB_DSN = os.environ['DATABASE_URL']  # host=... port=5432 dbname=ComputerStoreDB user=... password=...
 
 
 def get_conn():

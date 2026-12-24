@@ -56,14 +56,14 @@ namespace ComputerStore.Pages.Account
                 var user = await _userManager.FindByEmailAsync(Input.Email);
                 if (user == null)
                 {
-                    ModelState.AddModelError(string.Empty, "Email o contraseña incorrectos.");
+                    ModelState.AddModelError(string.Empty, "Email o contraseÃ±a incorrectos.");
                     return Page();
                 }
 
-                // Verificar si el usuario está activo
+                // Verificar si el usuario estÃ¡ activo
                 if (!user.IsActive)
                 {
-                    ModelState.AddModelError(string.Empty, "Su cuenta está desactivada. Contacte al administrador.");
+                    ModelState.AddModelError(string.Empty, "Su cuenta estÃ¡ desactivada. Contacte al administrador.");
                     return Page();
                 }
 
@@ -72,11 +72,11 @@ namespace ComputerStore.Pages.Account
                 
                 if (result.Succeeded)
                 {
-                    // Actualizar fecha de último acceso
+                    // Actualizar fecha de Ãºltimo acceso
                     user.FechaUltimoAcceso = DateTime.UtcNow;
                     await _userManager.UpdateAsync(user);
 
-                    _logger.LogInformation("Usuario {Email} inició sesión exitosamente.", Input.Email);
+                    _logger.LogInformation("Usuario {Email} iniciÃ³ sesiÃ³n exitosamente.", Input.Email);
                     
                     return LocalRedirect(returnUrl);
                 }
@@ -89,17 +89,17 @@ namespace ComputerStore.Pages.Account
                 if (result.IsLockedOut)
                 {
                     _logger.LogWarning("Cuenta de usuario {Email} bloqueada.", Input.Email);
-                    ModelState.AddModelError(string.Empty, "Cuenta bloqueada por múltiples intentos fallidos. Inténtelo más tarde.");
+                    ModelState.AddModelError(string.Empty, "Cuenta bloqueada por mÃºltiples intentos fallidos. IntÃ©ntelo mÃ¡s tarde.");
                     return Page();
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "Email o contraseña incorrectos.");
+                    ModelState.AddModelError(string.Empty, "Email o contraseÃ±a incorrectos.");
                     return Page();
                 }
             }
 
-            // Si llegamos hasta aquí, algo falló, volver a mostrar el formulario
+            // Si llegamos hasta aquÃ­, algo fallÃ³, volver a mostrar el formulario
             return Page();
         }
     }

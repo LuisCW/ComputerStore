@@ -30,7 +30,7 @@ namespace ComputerStore.Pages.Admin
 
         public async Task OnGetAsync()
         {
-            // Obtener 鷏timas 100 transacciones
+            // Obtener 煤ltimas 100 transacciones
             Ultimas = await _context.Transacciones
                 .AsNoTracking()
                 .OrderByDescending(t => t.FechaTransaccion)
@@ -45,7 +45,7 @@ namespace ComputerStore.Pages.Admin
             // Calcular ingresos totales (solo transacciones aprobadas)
             TotalVentas = Ultimas.Where(t => t.Estado == "APPROVED").Sum(t => t.Monto);
 
-            // Calcular an醠isis de rentabilidad
+            // Calcular an谩lisis de rentabilidad
             await CalcularRentabilidad();
         }
 
@@ -69,7 +69,7 @@ namespace ComputerStore.Pages.Admin
             }
         }
 
-        // ?? NUEVO: Exportar an醠isis de transacciones a Excel
+        // ?? NUEVO: Exportar an谩lisis de transacciones a Excel
         public async Task<IActionResult> OnGetExportTransactionsAnalysisAsync()
         {
             try
@@ -85,14 +85,14 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Error al exportar an醠isis de transacciones: {ex.Message}";
+                TempData["ErrorMessage"] = $"Error al exportar an谩lisis de transacciones: {ex.Message}";
                 return RedirectToPage();
             }
         }
 
         private async Task LoadTransactionsData()
         {
-            // Obtener 鷏timas 100 transacciones
+            // Obtener 煤ltimas 100 transacciones
             Ultimas = await _context.Transacciones
                 .AsNoTracking()
                 .OrderByDescending(t => t.FechaTransaccion)
@@ -107,7 +107,7 @@ namespace ComputerStore.Pages.Admin
             // Calcular ingresos totales (solo transacciones aprobadas)
             TotalVentas = Ultimas.Where(t => t.Estado == "APPROVED").Sum(t => t.Monto);
 
-            // Calcular an醠isis de rentabilidad
+            // Calcular an谩lisis de rentabilidad
             await CalcularRentabilidad();
         }
 
@@ -149,8 +149,8 @@ namespace ComputerStore.Pages.Admin
 
                 foreach (var detalle in detallesPedidos.Where(d => d.Producto != null))
                 {
-                    // Calcular costo de reposici髇:
-                    // - Si el producto tiene un precio de compra espec韋ico, usarlo
+                    // Calcular costo de reposici贸n:
+                    // - Si el producto tiene un precio de compra espec铆fico, usarlo
                     // - Si no, asumir 60% del precio de venta como costo mayorista
                     decimal costoPorUnidad = detalle.Producto.PrecioCompra ?? (detalle.Producto.Price * 0.6m);
                     decimal costoTotalProducto = costoPorUnidad * detalle.Cantidad;
@@ -164,14 +164,14 @@ namespace ComputerStore.Pages.Admin
                     Console.WriteLine($"   ?? Costo total: {costoTotalProducto:C}");
                 }
 
-                // Si no se pudo calcular costo real, usar estimaci髇 del 60%
+                // Si no se pudo calcular costo real, usar estimaci贸n del 60%
                 CostoEstimadoReposicion = costoRealReposicion > 0 ? costoRealReposicion : TotalVentas * 0.6m;
                 GananciaNeta = TotalVentas - CostoEstimadoReposicion;
                 MargenPorcentaje = TotalVentas > 0 ? (double)((GananciaNeta / TotalVentas) * 100) : 0;
                 
                 Console.WriteLine($"?? RESUMEN RENTABILIDAD:");
                 Console.WriteLine($"   ?? Total Ventas: {TotalVentas:C}");
-                Console.WriteLine($"   ?? Costo Reposici髇: {CostoEstimadoReposicion:C}");
+                Console.WriteLine($"   ?? Costo Reposici贸n: {CostoEstimadoReposicion:C}");
                 Console.WriteLine($"   ?? Ganancia Neta: {GananciaNeta:C}");
                 Console.WriteLine($"   ?? Margen: {MargenPorcentaje:F1}%");
             }
@@ -179,12 +179,12 @@ namespace ComputerStore.Pages.Admin
             {
                 Console.WriteLine($"? Error calculando rentabilidad: {ex.Message}");
                 
-                // En caso de error, usar estimaci髇 conservadora
+                // En caso de error, usar estimaci贸n conservadora
                 CostoEstimadoReposicion = TotalVentas * 0.7m; // 70% como costo conservador
                 GananciaNeta = TotalVentas - CostoEstimadoReposicion;
                 MargenPorcentaje = TotalVentas > 0 ? (double)((GananciaNeta / TotalVentas) * 100) : 0;
                 
-                Console.WriteLine($"?? Usando estimaci髇 conservadora:");
+                Console.WriteLine($"?? Usando estimaci贸n conservadora:");
                 Console.WriteLine($"   ?? Total Ventas: {TotalVentas:C}");
                 Console.WriteLine($"   ?? Costo Estimado (70%): {CostoEstimadoReposicion:C}");
                 Console.WriteLine($"   ?? Ganancia Estimada: {GananciaNeta:C}");

@@ -26,7 +26,7 @@ namespace ComputerStore.Pages.Admin
         public DateTime? FiltroFechaInicio { get; set; }
         public DateTime? FiltroFechaFin { get; set; }
 
-        // EstadÌsticas
+        // Estad√≠sticas
         public int TotalEnvios { get; set; }
         public int EnviosEnPreparacion { get; set; }
         public int EnviosEnTransito { get; set; }
@@ -54,7 +54,7 @@ namespace ComputerStore.Pages.Admin
                 FiltroFechaInicio = fechaInicio;
                 FiltroFechaFin = fechaFin;
 
-                // Obtener envÌos desde la base de datos con su pedido y productos
+                // Obtener env√≠os desde la base de datos con su pedido y productos
                 var enviosQuery = _context.Envios
                     .Include(e => e.Pedido)
                         .ThenInclude(p => p.Detalles)
@@ -99,7 +99,7 @@ namespace ComputerStore.Pages.Admin
 
                 Envios = todosEnvios;
 
-                // EstadÌsticas
+                // Estad√≠sticas
                 TotalEnvios = Envios.Count;
                 EnviosEnPreparacion = Envios.Count(e => e.Estado.Contains("PREPARANDO") || e.Estado.Contains("Proceso", StringComparison.OrdinalIgnoreCase));
                 EnviosEnTransito = Envios.Count(e => e.Estado.Contains("TRANSITO") || e.Estado.Contains("ENVIADO", StringComparison.OrdinalIgnoreCase));
@@ -109,12 +109,12 @@ namespace ComputerStore.Pages.Admin
                 // Obtener lista de usuarios para el filtro
                 Usuarios = _userManager.Users.OrderBy(u => u.UserName).ToList();
 
-                _logger.LogInformation("Cargados {Count} envÌos para administraciÛn con filtros aplicados", Envios.Count);
+                _logger.LogInformation("Cargados {Count} env√≠os para administraci√≥n con filtros aplicados", Envios.Count);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cargar envÌos para administraciÛn");
-                TempData["ErrorMessage"] = $"Error al cargar envÌos: {ex.Message}";
+                _logger.LogError(ex, "Error al cargar env√≠os para administraci√≥n");
+                TempData["ErrorMessage"] = $"Error al cargar env√≠os: {ex.Message}";
                 Envios = new List<EnvioInfo>();
             }
         }
@@ -128,11 +128,11 @@ namespace ComputerStore.Pages.Admin
                     .FirstOrDefaultAsync(e => e.NumeroGuia == numeroGuia);
                 if (envio == null)
                 {
-                    TempData["ErrorMessage"] = "EnvÌo no encontrado";
+                    TempData["ErrorMessage"] = "Env√≠o no encontrado";
                     return RedirectToPage();
                 }
 
-                // ProgresiÛn de estados
+                // Progresi√≥n de estados
                 envio.Estado = _payUService.ObtenerSiguienteEstado(envio.Estado);
 
                 var ahora = DateTime.UtcNow;
@@ -151,12 +151,12 @@ namespace ComputerStore.Pages.Admin
                 }
 
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"Estado actualizado a: {envio.Estado} para envÌo {numeroGuia}";
-                _logger.LogInformation("Admin actualizÛ estado de envÌo {NumeroGuia} a {Estado}", numeroGuia, envio.Estado);
+                TempData["SuccessMessage"] = $"Estado actualizado a: {envio.Estado} para env√≠o {numeroGuia}";
+                _logger.LogInformation("Admin actualiz√≥ estado de env√≠o {NumeroGuia} a {Estado}", numeroGuia, envio.Estado);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al actualizar estado del envÌo {NumeroGuia}", numeroGuia);
+                _logger.LogError(ex, "Error al actualizar estado del env√≠o {NumeroGuia}", numeroGuia);
                 TempData["ErrorMessage"] = $"Error al actualizar estado: {ex.Message}";
             }
 
@@ -172,31 +172,31 @@ namespace ComputerStore.Pages.Admin
                     .FirstOrDefaultAsync(e => e.NumeroGuia == numeroGuia);
                 if (envio == null)
                 {
-                    TempData["ErrorMessage"] = "EnvÌo no encontrado";
+                    TempData["ErrorMessage"] = "Env√≠o no encontrado";
                     return RedirectToPage();
                 }
 
                 _context.Envios.Remove(envio);
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"EnvÌo {numeroGuia} eliminado correctamente";
-                _logger.LogInformation("Admin eliminÛ envÌo {NumeroGuia}", numeroGuia);
+                TempData["SuccessMessage"] = $"Env√≠o {numeroGuia} eliminado correctamente";
+                _logger.LogInformation("Admin elimin√≥ env√≠o {NumeroGuia}", numeroGuia);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al eliminar envÌo {NumeroGuia}", numeroGuia);
-                TempData["ErrorMessage"] = $"Error al eliminar envÌo: {ex.Message}";
+                _logger.LogError(ex, "Error al eliminar env√≠o {NumeroGuia}", numeroGuia);
+                TempData["ErrorMessage"] = $"Error al eliminar env√≠o: {ex.Message}";
             }
 
             return RedirectToPage();
         }
 
-        // ?? EXPORTAR ENVÕOS A EXCEL
+        // ?? EXPORTAR ENV√çOS A EXCEL
         public async Task<IActionResult> OnGetExportExcelAsync(string? filtroUsuario = null, string? filtroEstado = null, 
             string? filtroBusqueda = null, DateTime? fechaInicio = null, DateTime? fechaFin = null)
         {
             try
             {
-                _logger.LogInformation("Iniciando exportaciÛn de envÌos a Excel");
+                _logger.LogInformation("Iniciando exportaci√≥n de env√≠os a Excel");
 
                 // Aplicar los mismos filtros que en OnGetAsync
                 var enviosQuery = _context.Envios
@@ -215,7 +215,7 @@ namespace ComputerStore.Pages.Admin
                     enviosQuery = enviosQuery.Where(e => e.Estado.Contains(filtroEstado));
                 }
 
-                // Filtros de fecha con conversiÛn UTC
+                // Filtros de fecha con conversi√≥n UTC
                 if (fechaInicio.HasValue)
                 {
                     var fechaInicioUtc = DateTime.SpecifyKind(fechaInicio.Value.Date, DateTimeKind.Utc);
@@ -231,7 +231,7 @@ namespace ComputerStore.Pages.Admin
                 var enviosDb = await enviosQuery.OrderByDescending(e => e.FechaCreacion).ToListAsync();
                 var todosEnvios = enviosDb.Select(e => e.ToEnvioInfo()).ToList();
 
-                // Filtro de b˙squeda en memoria
+                // Filtro de b√∫squeda en memoria
                 if (!string.IsNullOrEmpty(filtroBusqueda))
                 {
                     todosEnvios = todosEnvios.Where(e =>
@@ -242,7 +242,7 @@ namespace ComputerStore.Pages.Admin
                     ).ToList();
                 }
 
-                _logger.LogInformation("Obtenidos {Count} envÌos para exportar", todosEnvios.Count);
+                _logger.LogInformation("Obtenidos {Count} env√≠os para exportar", todosEnvios.Count);
 
                 var excelData = await _excelExportService.ExportShipmentsToExcelAsync(todosEnvios);
 
@@ -283,18 +283,18 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error completo al exportar envÌos a Excel");
-                TempData["ErrorMessage"] = $"Error al exportar envÌos: {ex.Message}";
+                _logger.LogError(ex, "Error completo al exportar env√≠os a Excel");
+                TempData["ErrorMessage"] = $"Error al exportar env√≠os: {ex.Message}";
                 return RedirectToPage();
             }
         }
 
-        // ?? EXPORTAR AN¡LISIS DE ENVÕOS (TABLA DIN¡MICA)
+        // ?? EXPORTAR AN√ÅLISIS DE ENV√çOS (TABLA DIN√ÅMICA)
         public async Task<IActionResult> OnGetExportAnalysisAsync()
         {
             try
             {
-                _logger.LogInformation("Iniciando exportaciÛn de an·lisis de envÌos");
+                _logger.LogInformation("Iniciando exportaci√≥n de an√°lisis de env√≠os");
                 
                 var allShipments = await _context.Envios
                     .Include(e => e.Pedido)
@@ -334,8 +334,8 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al exportar an·lisis de envÌos");
-                TempData["ErrorMessage"] = $"Error al exportar an·lisis: {ex.Message}";
+                _logger.LogError(ex, "Error al exportar an√°lisis de env√≠os");
+                TempData["ErrorMessage"] = $"Error al exportar an√°lisis: {ex.Message}";
                 return RedirectToPage();
             }
         }
@@ -352,12 +352,12 @@ namespace ComputerStore.Pages.Admin
                 
                 if (envioEntity == null)
                 {
-                    return new JsonResult(new { success = false, message = "EnvÌo no encontrado" });
+                    return new JsonResult(new { success = false, message = "Env√≠o no encontrado" });
                 }
 
                 var envio = envioEntity.ToEnvioInfo();
 
-                // Obtener informaciÛn del usuario
+                // Obtener informaci√≥n del usuario
                 ApplicationUser? usuario = null;
                 if (!string.IsNullOrEmpty(envioEntity.Pedido?.UserId))
                 {
@@ -411,8 +411,8 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error obteniendo detalles del envÌo {NumeroGuia}", numeroGuia);
-                return new JsonResult(new { success = false, message = "Error al obtener detalles del envÌo" });
+                _logger.LogError(ex, "Error obteniendo detalles del env√≠o {NumeroGuia}", numeroGuia);
+                return new JsonResult(new { success = false, message = "Error al obtener detalles del env√≠o" });
             }
         }
 
@@ -422,12 +422,12 @@ namespace ComputerStore.Pages.Admin
 
             var estadosPosibles = new[]
             {
-                new { Codigo = "PREPARANDO", Nombre = "Paquete preparado", Icono = "fas fa-box", Descripcion = "Su pedido ha sido empacado y est· listo para ser recogido por la transportadora" },
+                new { Codigo = "PREPARANDO", Nombre = "Paquete preparado", Icono = "fas fa-box", Descripcion = "Su pedido ha sido empacado y est√° listo para ser recogido por la transportadora" },
                 new { Codigo = "RECOLECTADO", Nombre = "Recogido por transportadora", Icono = "fas fa-truck-pickup", Descripcion = "El paquete ha sido recogido y registrado en el sistema de la transportadora" },
-                new { Codigo = "EN_CENTRO_DISTRIBUCION", Nombre = "En centro de distribuciÛn", Icono = "fas fa-warehouse", Descripcion = "El paquete est· siendo procesado y clasificado para su envÌo" },
-                new { Codigo = "EN_TRANSITO_A_DESTINO", Nombre = "En tr·nsito hacia destino", Icono = "fas fa-shipping-fast", Descripcion = "El paquete viaja hacia su ciudad de destino" },
-                new { Codigo = "LLEGADA_CIUDAD_DESTINO", Nombre = "Llegada a ciudad destino", Icono = "fas fa-map-marker-alt", Descripcion = "El paquete ha llegado a su ciudad y est· siendo preparado para entrega" },
-                new { Codigo = "EN_RUTA_ENTREGA", Nombre = "En ruta de entrega", Icono = "fas fa-route", Descripcion = "El repartidor est· en camino a su direcciÛn registrada" },
+                new { Codigo = "EN_CENTRO_DISTRIBUCION", Nombre = "En centro de distribuci√≥n", Icono = "fas fa-warehouse", Descripcion = "El paquete est√° siendo procesado y clasificado para su env√≠o" },
+                new { Codigo = "EN_TRANSITO_A_DESTINO", Nombre = "En tr√°nsito hacia destino", Icono = "fas fa-shipping-fast", Descripcion = "El paquete viaja hacia su ciudad de destino" },
+                new { Codigo = "LLEGADA_CIUDAD_DESTINO", Nombre = "Llegada a ciudad destino", Icono = "fas fa-map-marker-alt", Descripcion = "El paquete ha llegado a su ciudad y est√° siendo preparado para entrega" },
+                new { Codigo = "EN_RUTA_ENTREGA", Nombre = "En ruta de entrega", Icono = "fas fa-route", Descripcion = "El repartidor est√° en camino a su direcci√≥n registrada" },
                 new { Codigo = "ENTREGADO", Nombre = "Entregado", Icono = "fas fa-check-circle", Descripcion = "Paquete entregado exitosamente" }
             };
 
@@ -469,12 +469,12 @@ namespace ComputerStore.Pages.Admin
                     esPendiente = esPendiente,
                     ubicacion = estado.Codigo switch
                     {
-                        "PREPARANDO" => "Centro de distribuciÛn CompuHiperMegaRed - Bogot·",
-                        "RECOLECTADO" => "Servientrega - Country 2, Cl. 79 #15-22, Bogot·",
-                        "EN_CENTRO_DISTRIBUCION" => "Hub de distribuciÛn regional - Bogot·",
-                        "EN_TRANSITO_A_DESTINO" => "Transporte terrestre - Ruta Bogot·-Destino",
-                        "LLEGADA_CIUDAD_DESTINO" => "Centro de distribuciÛn local",
-                        "EN_RUTA_ENTREGA" => "VehÌculo de entrega - Repartidor asignado",
+                        "PREPARANDO" => "Centro de distribuci√≥n CompuHiperMegaRed - Bogot√°",
+                        "RECOLECTADO" => "Servientrega - Country 2, Cl. 79 #15-22, Bogot√°",
+                        "EN_CENTRO_DISTRIBUCION" => "Hub de distribuci√≥n regional - Bogot√°",
+                        "EN_TRANSITO_A_DESTINO" => "Transporte terrestre - Ruta Bogot√°-Destino",
+                        "LLEGADA_CIUDAD_DESTINO" => "Centro de distribuci√≥n local",
+                        "EN_RUTA_ENTREGA" => "Veh√≠culo de entrega - Repartidor asignado",
                         "ENTREGADO" => envio.DireccionEnvio,
                         _ => "En proceso"
                     }
