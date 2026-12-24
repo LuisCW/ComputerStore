@@ -81,6 +81,9 @@ public class AssistantEngine
         return ids.Select(id => all.FirstOrDefault(p => p.Id == id)).OfType<Products>().ToList();
     }
 
+    /// <summary>Uso que busca el cliente (juegos, estudio...), si ya lo dijo.</summary>
+    public string? CurrentUse => LoadState().Use;
+
     private async Task<AssistantReply> RouteAsync(string text, AssistantState state, IReadOnlyList<Products> all)
     {
         if (Has(text, @"\b(empezar de nuevo|reiniciar|nueva busqueda|otra cosa)\b"))

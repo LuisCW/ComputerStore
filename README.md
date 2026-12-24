@@ -68,25 +68,23 @@ Cada computador, monitor y tarjeta gráfica lleva además un consejo según el u
 
 De forma opcional, un modelo abierto puede añadir un comentario debajo de los productos. Sirve cualquier servidor compatible con la API de OpenAI. Las frases con cifras que no estén en los datos se descartan.
 
-Con [Ollama](https://ollama.com), en un equipo con tarjeta gráfica:
-
-```bash
-ollama pull qwen3:1.7b
-```
+La opción recomendada es [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/), que regala 10.000 neuronas al día: unos 1.500 a 2.000 comentarios con Gemma 4 26B. En el plan gratis, al agotarse la cuota las peticiones fallan y no se cobran. En ese caso Hipo sigue funcionando sin comentarios y vuelve a intentarlo cada 10 minutos.
 
 ```json
-"Assistant": { "Enabled": true, "BaseUrl": "http://127.0.0.1:11434/v1", "Model": "qwen3:1.7b" }
+"Assistant": {
+  "Enabled": true,
+  "BaseUrl": "https://api.cloudflare.com/client/v4/accounts/ID_DE_CUENTA/ai/v1",
+  "Model": "@cf/google/gemma-4-26b-a4b-it",
+  "ApiKey": "TU_TOKEN",
+  "DisableThinking": true
+}
 ```
 
-Con un modelo abierto alojado, por ejemplo en [Groq](https://console.groq.com/docs/models):
+El token va en `appsettings.Development.json` o en la variable `Assistant__ApiKey` del servidor, nunca en el repositorio. El mensaje del cliente se envía al proveedor.
 
-```json
-"Assistant": { "Enabled": true, "BaseUrl": "https://api.groq.com/openai/v1", "Model": "openai/gpt-oss-20b", "ApiKey": "TU_CLAVE", "MaxTokens": 600 }
-```
+También funcionan [Groq](https://console.groq.com/docs/rate-limits) (100 peticiones al día en el plan gratis, a diciembre de 2026) y [Ollama](https://ollama.com) en un equipo propio.
 
-En ese caso, el mensaje del cliente se envía al proveedor.
-
-Viene desactivado porque sin tarjeta gráfica es lento. Medido en un Ryzen 3 2200U con llama.cpp, por comentario completo: Gemma 4 E2B, de 15 a 26 segundos; Qwen3 1.7B, de 16 a 30; Qwen3.5 2B, de 25 a 39.
+En un equipo propio sin tarjeta gráfica es lento. Medido en un Ryzen 3 2200U con llama.cpp, por comentario completo: Gemma 4 E2B, de 15 a 26 segundos; Qwen3 1.7B, de 16 a 30; Qwen3.5 2B, de 25 a 39.
 
 ## Estructura
 

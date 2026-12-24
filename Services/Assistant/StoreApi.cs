@@ -39,7 +39,7 @@ public static class StoreApi
             if (string.IsNullOrEmpty(message)) return Results.BadRequest(new { error = "Escribe un mensaje." });
             if (message.Length > MaxMessage) message = message[..MaxMessage];
             var reply = await engine.HandleAsync(message);
-            reply.CanExplain &= llm.Enabled;
+            reply.CanExplain &= llm.Available;
             return Results.Ok(reply);
         }).RequireRateLimiting("chat");
 
@@ -48,14 +48,14 @@ public static class StoreApi
         {
             var message = request.Message?.Trim() ?? "";
             var products = await engine.GetShownProductsAsync();
-            if (!llm.Enabled || message.Length is 0 or > MaxMessage || products.Count == 0)
+            if (!llm.Available || message.Length is 0 or > MaxMessage || products.Count == 0)
             {
                 ctx.Response.StatusCode = StatusCodes.Status204NoContent;
                 return;
             }
             ctx.Response.ContentType = "text/plain; charset=utf-8";
             ctx.Response.Headers.CacheControl = "no-store";
-            await foreach (var sentence in llm.ExplainAsync(message, products, ctx.RequestAborted))
+            await foreach (var sentence in llm.ExplainAsync(message, products, engine.CurrentUse, ctx.RequestAborted))
             {
                 await ctx.Response.WriteAsync(sentence, ctx.RequestAborted);
                 await ctx.Response.Body.FlushAsync(ctx.RequestAborted);
