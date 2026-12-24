@@ -72,7 +72,7 @@
     </h1>
     <div class="btn-group">
         <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalCampana">
-            <i class="fas fa-plus me-1"></i>Nueva Campaña
+            <i class="fas fa-plus me-1"></i>Nueva CampaÃ±a
         </button>
         <a href="/Admin/Analytics/Marketing" class="btn btn-primary btn-sm">
             <i class="fas fa-chart-line me-1"></i>Ver Analytics
@@ -112,14 +112,14 @@
         <div class="col-12">
             <div class="card shadow border-warning">
                 <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0"><i class="fas fa-tools me-2"></i>Configuración Inicial Requerida</h5>
+                    <h5 class="mb-0"><i class="fas fa-tools me-2"></i>ConfiguraciÃ³n Inicial Requerida</h5>
                 </div>
                 <div class="card-body">
                     <div class="alert alert-warning">
                         <h6><i class="fas fa-database me-2"></i>Tabla MarketingCosts no encontrada</h6>
                         <p class="mb-3">Para comenzar a gestionar tu marketing, necesitamos configurar la base de datos.</p>
                         <form method="post" asp-page-handler="CrearTabla" class="d-inline">
-                            <button type="submit" class="btn btn-warning me-2" onclick="return confirm('¿Crear tabla MarketingCosts?')">
+                            <button type="submit" class="btn btn-warning me-2" onclick="return confirm('Â¿Crear tabla MarketingCosts?')">
                                 <i class="fas fa-plus-circle me-1"></i>Configurar Base de Datos
                             </button>
                         </form>
@@ -139,7 +139,7 @@ else
                     <h6 class="m-0 font-weight-bold text-primary">
                         <i class="fas fa-tachometer-alt me-2"></i>Panel de Control
                     </h6>
-                    <small class="text-muted">Datos de los últimos 30 días</small>
+                    <small class="text-muted">Datos de los Ãºltimos 30 dÃ­as</small>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -156,7 +156,7 @@ else
                         <div class="col-md-3 mb-3">
                             <div class="card border-start-info h-100">
                                 <div class="card-body text-center">
-                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Campañas Activas</div>
+                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">CampaÃ±as Activas</div>
                                     <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalRegistros</div>
                                 </div>
                             </div>
@@ -172,7 +172,7 @@ else
                         <div class="col-md-3 mb-3">
                             <div class="card border-start-danger h-100">
                                 <div class="card-body text-center">
-                                    <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Costo Promedio/Día</div>
+                                    <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Costo Promedio/DÃ­a</div>
                                     <div class="h5 mb-0 font-weight-bold text-gray-800">
                                         @((Model.CostoTotalMes / 30).ToString("C0", new System.Globalization.CultureInfo("es-CO")))
                                     </div>
@@ -240,7 +240,7 @@ else
                                             else
                                             {
                                                 <span class="badge bg-success">
-                                                    <i class="fas fa-check me-1"></i>No requiere configuración
+                                                    <i class="fas fa-check me-1"></i>No requiere configuraciÃ³n
                                                 </span>
                                             }
                                         </div>
@@ -254,13 +254,13 @@ else
         </div>
     </div>
 
-    <!-- Tabla de campañas -->
+    <!-- Tabla de campaÃ±as -->
     <div class="row">
         <div class="col-12">
             <div class="card shadow">
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">
-                        <i class="fas fa-bullhorn me-2"></i>Campañas de Marketing
+                        <i class="fas fa-bullhorn me-2"></i>CampaÃ±as de Marketing
                     </h6>
                     <div class="btn-group btn-group-sm">
                         <button class="btn btn-outline-primary" onclick="filtrarPorCanal('')">Todos</button>
@@ -278,7 +278,7 @@ else
                                 <thead class="table-light">
                                     <tr>
                                         <th>Canal</th>
-                                        <th>Campaña</th>
+                                        <th>CampaÃ±a</th>
                                         <th>Fecha</th>
                                         <th>Costo</th>
                                         <th>CPC</th>
@@ -357,7 +357,7 @@ else
                                                     </button>
                                                     <form method="post" asp-page-handler="EliminarCampana" asp-route-id="@campana.Id" class="d-inline">
                                                         <button type="submit" class="btn btn-outline-danger" 
-                                                                onclick="return confirm('¿Eliminar esta campaña?')">
+                                                                onclick="return confirm('Â¿Eliminar esta campaÃ±a?')">
                                                             <i class="fas fa-trash"></i>
                                                         </button>
                                                     </form>
@@ -373,9 +373,9 @@ else
                     {
                         <div class="text-center py-4">
                             <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
-                            <p class="text-muted">No hay campañas registradas.</p>
+                            <p class="text-muted">No hay campaÃ±as registradas.</p>
                             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCampana">
-                                <i class="fas fa-plus me-1"></i>Crear Primera Campaña
+                                <i class="fas fa-plus me-1"></i>Crear Primera CampaÃ±a
                             </button>
                         </div>
                     }
@@ -388,7 +388,7 @@ else
                             <div class="col-md-6">
                                 <form method="post" asp-page-handler="InsertarDatos" class="d-inline">
                                     <button type="submit" class="btn btn-success btn-sm me-2" 
-                                            onclick="return confirm('¿Insertar datos de prueba adicionales?')">
+                                            onclick="return confirm('Â¿Insertar datos de prueba adicionales?')">
                                         <i class="fas fa-database me-1"></i>Datos de Prueba
                                     </button>
                                 </form>
@@ -396,7 +396,7 @@ else
                             <div class="col-md-6 text-end">
                                 <form method="post" asp-page-handler="LimpiarDatos" class="d-inline">
                                     <button type="submit" class="btn btn-warning btn-sm" 
-                                            onclick="return confirm('¿Eliminar todos los datos de marketing? Esta acción no se puede deshacer.')">
+                                            onclick="return confirm('Â¿Eliminar todos los datos de marketing? Esta acciÃ³n no se puede deshacer.')">
                                         <i class="fas fa-broom me-1"></i>Limpiar Datos
                                     </button>
                                 </form>
@@ -409,14 +409,14 @@ else
     </div>
 }
 
-<!-- Modal para agregar/editar campaña - VERSIÓN CORREGIDA -->
+<!-- Modal para agregar/editar campaÃ±a - VERSIÃ“N CORREGIDA -->
 <div class="modal fade" id="modalCampana" tabindex="-1" aria-labelledby="modalCampanaLabel" aria-hidden="true" data-bs-backdrop="false" data-bs-keyboard="false">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form method="post" asp-page-handler="AgregarCampana" id="formCampana">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalCampanaLabel">
-                        <i class="fas fa-plus-circle me-2"></i>Nueva Campaña de Marketing
+                        <i class="fas fa-plus-circle me-2"></i>Nueva CampaÃ±a de Marketing
                     </h5>
                     <button type="button" class="btn-close" aria-label="Close"></button>
                 </div>
@@ -428,27 +428,27 @@ else
                             <label asp-for="NuevaCampana.Canal" class="form-label">Canal de Marketing *</label>
                             <select asp-for="NuevaCampana.Canal" class="form-select" required>
                                 <option value="">Seleccionar canal...</option>
-                                <option value="Google Ads">?? Google Ads</option>
-                                <option value="Facebook Ads">?? Facebook Ads</option>
-                                <option value="SEO">?? SEO</option>
-                                <option value="Email">?? Email Marketing</option>
-                                <option value="Referrals">?? Referrals</option>
-                                <option value="Instagram">?? Instagram</option>
-                                <option value="LinkedIn">?? LinkedIn</option>
-                                <option value="TikTok">?? TikTok</option>
-                                <option value="YouTube">?? YouTube</option>
-                                <option value="Display">??? Display Ads</option>
+                                <option value="Google Ads">Google Ads</option>
+                                <option value="Facebook Ads">Facebook Ads</option>
+                                <option value="SEO">SEO</option>
+                                <option value="Email">Email Marketing</option>
+                                <option value="Referrals">Referrals</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="Display">Display Ads</option>
                             </select>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label asp-for="NuevaCampana.TipoCampana" class="form-label">Tipo de Campaña</label>
+                            <label asp-for="NuevaCampana.TipoCampana" class="form-label">Tipo de CampaÃ±a</label>
                             <select asp-for="NuevaCampana.TipoCampana" class="form-select">
                                 <option value="">Seleccionar tipo...</option>
                                 <option value="PPC">PPC (Pago Por Clic)</option>
                                 <option value="Social">Social Media</option>
                                 <option value="Display">Display</option>
                                 <option value="Email">Email</option>
-                                <option value="Organic">Orgánico</option>
+                                <option value="Organic">OrgÃ¡nico</option>
                                 <option value="Referral">Referido</option>
                                 <option value="Affiliate">Afiliado</option>
                             </select>
@@ -456,7 +456,7 @@ else
                     </div>
                     
                     <div class="mb-3">
-                        <label asp-for="NuevaCampana.Campana" class="form-label">Nombre de la Campaña *</label>
+                        <label asp-for="NuevaCampana.Campana" class="form-label">Nombre de la CampaÃ±a *</label>
                         <input asp-for="NuevaCampana.Campana" class="form-control" placeholder="Ej: Black Friday 2024 - Laptops Gaming" required />
                     </div>
                     
@@ -472,7 +472,7 @@ else
                                    placeholder="0" min="0" step="100" />
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label asp-for="NuevaCampana.Clicks" class="form-label">Número de Clicks</label>
+                            <label asp-for="NuevaCampana.Clicks" class="form-label">NÃºmero de Clicks</label>
                             <input type="number" asp-for="NuevaCampana.Clicks" class="form-control" 
                                    placeholder="0" min="0" />
                         </div>
@@ -487,12 +487,12 @@ else
                     <div class="mb-3">
                         <label asp-for="NuevaCampana.Notas" class="form-label">Notas Adicionales</label>
                         <textarea asp-for="NuevaCampana.Notas" class="form-control" rows="3" 
-                                  placeholder="Descripción, objetivos, observaciones..."></textarea>
+                                  placeholder="DescripciÃ³n, objetivos, observaciones..."></textarea>
                     </div>
 
                     <hr>
                     <div class="mb-2">
-                        <h6 class="text-danger"><i class="fas fa-percent me-2"></i>Descuento de la campaña</h6>
+                        <h6 class="text-danger"><i class="fas fa-percent me-2"></i>Descuento de la campaÃ±a</h6>
                     </div>
                     <div class="row">
                         <div class="col-md-4 mb-3">
@@ -509,12 +509,12 @@ else
                             </div>
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label asp-for="NuevaCampana.CategoriaDescuento" class="form-label">Categoría</label>
+                            <label asp-for="NuevaCampana.CategoriaDescuento" class="form-label">CategorÃ­a</label>
                             <select asp-for="NuevaCampana.CategoriaDescuento" class="form-select">
                                 <option value="Todos">Todos los productos</option>
                                 <option value="Laptops">Laptops</option>
                                 <option value="Computadores">Computadores</option>
-                                <option value="Periféricos">Periféricos</option>
+                                <option value="PerifÃ©ricos">PerifÃ©ricos</option>
                                 <option value="Monitores">Monitores</option>
                                 <option value="Componentes">Componentes</option>
                                 <option value="Accesorios">Accesorios</option>
@@ -537,7 +537,7 @@ else
                         <i class="fas fa-times me-1"></i>Cancelar
                     </button>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-1"></i>Guardar Campaña
+                        <i class="fas fa-save me-1"></i>Guardar CampaÃ±a
                     </button>
                 </div>
             </form>
@@ -545,7 +545,7 @@ else
     </div>
 </div>
 
-<!-- Modal para configurar cuenta - VERSIÓN CORREGIDA -->
+<!-- Modal para configurar cuenta - VERSIÃ“N CORREGIDA -->
 <div class="modal fade" id="modalConfigurarCuenta" tabindex="-1" aria-labelledby="modalConfiguracionLabel" aria-hidden="true" data-bs-backdrop="false" data-bs-keyboard="false">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -557,7 +557,7 @@ else
             </div>
             <div class="modal-body">
                 <div id="configuracionCuenta">
-                    <!-- Contenido dinámico según la plataforma -->
+                    <!-- Contenido dinÃ¡mico segÃºn la plataforma -->
                 </div>
             </div>
         </div>
@@ -604,7 +604,7 @@ else
                 if (form) {
      form.reset();
   document.getElementById('editandoCampanaId').value = '';
-             document.getElementById('modalCampanaLabel').innerHTML = '<i class="fas fa-plus-circle me-2"></i>Nueva Campaña de Marketing';
+             document.getElementById('modalCampanaLabel').innerHTML = '<i class="fas fa-plus-circle me-2"></i>Nueva CampaÃ±a de Marketing';
      }
        const modal = document.getElementById('modalCampana');
     modal.style.display = 'block';
@@ -663,7 +663,7 @@ else
  if (fIni) fIni.value = data.fechaInicioDescuento || '';
     if (fFin) fFin.value = data.fechaFinDescuento || '';
              toggleCamposDescuento();
-     document.getElementById('modalCampanaLabel').innerHTML = '<i class="fas fa-edit me-2"></i>Editar Campaña de Marketing';
+     document.getElementById('modalCampanaLabel').innerHTML = '<i class="fas fa-edit me-2"></i>Editar CampaÃ±a de Marketing';
         const modal = document.getElementById('modalCampana');
    modal.style.display = 'block';
            modal.classList.add('show');
@@ -675,7 +675,7 @@ else
       }
     } catch (error) {
        console.error('Error:', error);
-       alert('Error cargando campaña');
+       alert('Error cargando campaÃ±a');
       }
    }
 

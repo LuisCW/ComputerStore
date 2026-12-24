@@ -1,4 +1,4 @@
-# Script para Configurar Variables de Entorno en Azure
+ï»¿# Script para Configurar Variables de Entorno en Azure
 # Ejecutar en PowerShell
 
 Write-Host "?? Configurando variables de entorno en Azure..." -ForegroundColor Green
@@ -18,14 +18,14 @@ Write-Host "`n?? Configurando Connection String..." -ForegroundColor Cyan
 az webapp config connection-string set `
     --resource-group $ResourceGroup `
     --name $WebAppName `
-  --settings DefaultConnection="Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true" `
+  --settings DefaultConnection="Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=$($env:SUPABASE_DB_PASSWORD);Port=5432;SSL Mode=Require;Trust Server Certificate=true" `
     --connection-string-type PostgreSQL
 
 # 3. Generar Encryption Key
 Write-Host "`n?? Generando Encryption Key..." -ForegroundColor Cyan
 $EncryptionKey = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 
-# 4. Configurar todas las variables de aplicación
+# 4. Configurar todas las variables de aplicaciÃ³n
 Write-Host "`n? Configurando variables de PayU, Email y Encryption..." -ForegroundColor Cyan
 az webapp config appsettings set `
     --resource-group $ResourceGroup `
@@ -40,14 +40,14 @@ az webapp config appsettings set `
         "EmailSettings__SmtpPort=587" `
         "EmailSettings__FromEmail=lugapemu98@gmail.com" `
         "EmailSettings__FromName=CompuHiperMegaRed" `
-        "EmailSettings__Password=cqlnnaavreoahunu" `
+        "EmailSettings__Password=$($env:SMTP_PASSWORD)" `
         "Encryption__Key=$EncryptionKey"
 
-# 5. Reiniciar la aplicación
-Write-Host "`n?? Reiniciando aplicación..." -ForegroundColor Cyan
+# 5. Reiniciar la aplicaciÃ³n
+Write-Host "`n?? Reiniciando aplicaciÃ³n..." -ForegroundColor Cyan
 az webapp restart --name $WebAppName --resource-group $ResourceGroup
 
-Write-Host "`n? Configuración completada!" -ForegroundColor Green
-Write-Host "`n?? URL de tu aplicación: https://$WebAppName.azurewebsites.net" -ForegroundColor Cyan
+Write-Host "`n? ConfiguraciÃ³n completada!" -ForegroundColor Green
+Write-Host "`n?? URL de tu aplicaciÃ³n: https://$WebAppName.azurewebsites.net" -ForegroundColor Cyan
 Write-Host "`n?? Encryption Key generada: $EncryptionKey" -ForegroundColor Yellow
-Write-Host "`n??  Si aún ves el error, espera 2-3 minutos para que Azure aplique los cambios" -ForegroundColor Magenta
+Write-Host "`n??  Si aÃºn ves el error, espera 2-3 minutos para que Azure aplique los cambios" -ForegroundColor Magenta

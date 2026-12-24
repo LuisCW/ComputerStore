@@ -30,14 +30,14 @@ namespace ComputerStore.Services
 
         public async Task<EnvioInfo> CrearEnvioAsync(long orderId, string transactionId, string userId)
         {
-            // Obtener información del usuario
+            // Obtener informaciÃ³n del usuario
             var usuario = await _userManager.FindByIdAsync(userId);
             if (usuario == null)
             {
                 throw new ArgumentException("Usuario no encontrado");
             }
 
-            // Crear dirección completa
+            // Crear direcciÃ³n completa
             var direccionCompleta = $"{usuario.Direccion}";
             if (!string.IsNullOrEmpty(usuario.DireccionSecundaria))
             {
@@ -67,7 +67,7 @@ namespace ComputerStore.Services
                 }).ToList()
             };
 
-            // Aquí podrías guardar en base de datos si tienes la entidad EnvioEntity configurada
+            // AquÃ­ podrÃ­as guardar en base de datos si tienes la entidad EnvioEntity configurada
             // await GuardarEnBaseDeDatos(envioInfo, usuario);
 
             return envioInfo;
@@ -75,26 +75,26 @@ namespace ComputerStore.Services
 
         public async Task<EnvioInfo?> ObtenerEnvioPorOrderIdAsync(long orderId)
         {
-            // Implementar lógica para obtener de base de datos
+            // Implementar lÃ³gica para obtener de base de datos
             // Por ahora retornamos null
             return null;
         }
 
         public async Task<List<EnvioInfo>> ObtenerEnviosUsuarioAsync(string userId)
         {
-            // Implementar lógica para obtener envíos del usuario
+            // Implementar lÃ³gica para obtener envÃ­os del usuario
             return new List<EnvioInfo>();
         }
 
         public async Task<List<EnvioInfo>> ObtenerTodosLosEnviosAsync()
         {
-            // Implementar lógica para obtener todos los envíos
+            // Implementar lÃ³gica para obtener todos los envÃ­os
             return new List<EnvioInfo>();
         }
 
         public async Task<bool> ActualizarEstadoEnvioAsync(long orderId, string nuevoEstado)
         {
-            // Implementar lógica para actualizar estado en base de datos
+            // Implementar lÃ³gica para actualizar estado en base de datos
             return true;
         }
 
@@ -106,13 +106,13 @@ namespace ComputerStore.Services
             // Generar rastreo basado en el estado actual
             var estados = new[]
             {
-                new { Estado = "PREPARANDO", Dias = -4, Hora = "08:30", Ubicacion = "Centro de distribución CompuHiperMegaRed - Bogotá", Descripcion = "Su pedido ha sido empacado y está listo para ser recogido por la transportadora" },
-                new { Estado = "RECOLECTADO", Dias = -3, Hora = "14:45", Ubicacion = "Servientrega - Sucursal Principal Bogotá", Descripcion = "El paquete ha sido recogido y registrado en el sistema de la transportadora" },
-                new { Estado = "EN_CENTRO_DISTRIBUCION", Dias = -3, Hora = "18:20", Ubicacion = "Hub de distribución regional - Bogotá", Descripcion = "El paquete está siendo procesado y clasificado para su envío" },
-                new { Estado = "EN_TRANSITO_A_DESTINO", Dias = -2, Hora = "06:15", Ubicacion = "Transporte terrestre - Ruta Bogotá-Destino", Descripcion = "El paquete viaja hacia su ciudad de destino" },
-                new { Estado = "LLEGADA_CIUDAD_DESTINO", Dias = -1, Hora = "10:30", Ubicacion = "Centro de distribución local", Descripcion = "El paquete ha llegado a su ciudad y está siendo preparado para entrega" },
-                new { Estado = "EN_RUTA_ENTREGA", Dias = 0, Hora = "09:15", Ubicacion = "Vehículo de entrega - Zona local", Descripcion = "El repartidor está en camino a su dirección registrada" },
-                new { Estado = "ENTREGADO", Dias = 0, Hora = "Pendiente", Ubicacion = "Dirección del cliente", Descripcion = "Entrega programada en horario de 8:00 AM - 6:00 PM" }
+                new { Estado = "PREPARANDO", Dias = -4, Hora = "08:30", Ubicacion = "Centro de distribuciÃ³n CompuHiperMegaRed - BogotÃ¡", Descripcion = "Su pedido ha sido empacado y estÃ¡ listo para ser recogido por la transportadora" },
+                new { Estado = "RECOLECTADO", Dias = -3, Hora = "14:45", Ubicacion = "Servientrega - Sucursal Principal BogotÃ¡", Descripcion = "El paquete ha sido recogido y registrado en el sistema de la transportadora" },
+                new { Estado = "EN_CENTRO_DISTRIBUCION", Dias = -3, Hora = "18:20", Ubicacion = "Hub de distribuciÃ³n regional - BogotÃ¡", Descripcion = "El paquete estÃ¡ siendo procesado y clasificado para su envÃ­o" },
+                new { Estado = "EN_TRANSITO_A_DESTINO", Dias = -2, Hora = "06:15", Ubicacion = "Transporte terrestre - Ruta BogotÃ¡-Destino", Descripcion = "El paquete viaja hacia su ciudad de destino" },
+                new { Estado = "LLEGADA_CIUDAD_DESTINO", Dias = -1, Hora = "10:30", Ubicacion = "Centro de distribuciÃ³n local", Descripcion = "El paquete ha llegado a su ciudad y estÃ¡ siendo preparado para entrega" },
+                new { Estado = "EN_RUTA_ENTREGA", Dias = 0, Hora = "09:15", Ubicacion = "VehÃ­culo de entrega - Zona local", Descripcion = "El repartidor estÃ¡ en camino a su direcciÃ³n registrada" },
+                new { Estado = "ENTREGADO", Dias = 0, Hora = "Pendiente", Ubicacion = "DirecciÃ³n del cliente", Descripcion = "Entrega programada en horario de 8:00 AM - 6:00 PM" }
             };
 
             var estadoIndex = Array.FindIndex(estados, e => e.Estado == estadoActual);
@@ -144,8 +144,8 @@ namespace ComputerStore.Services
             {
                 "PREPARANDO" => "Paquete preparado",
                 "RECOLECTADO" => "Recogido por transportadora",
-                "EN_CENTRO_DISTRIBUCION" => "En centro de distribución",
-                "EN_TRANSITO_A_DESTINO" => "En tránsito hacia destino",
+                "EN_CENTRO_DISTRIBUCION" => "En centro de distribuciÃ³n",
+                "EN_TRANSITO_A_DESTINO" => "En trÃ¡nsito hacia destino",
                 "LLEGADA_CIUDAD_DESTINO" => "Llegada a ciudad destino",
                 "EN_RUTA_ENTREGA" => "En ruta de entrega",
                 "ENTREGADO" => "Entregado",

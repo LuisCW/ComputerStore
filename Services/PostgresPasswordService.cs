@@ -25,17 +25,17 @@ namespace ComputerStore.Services
         {
        try
             {
-    // Conexión con credenciales actuales
-  var connectionString = "Host=localhost;Port=5432;Database=ComputerStoreDB;Username=postgres;Password=Abcdefghij123;Timeout=10;SSL Mode=Prefer";
+    // ConexiÃ³n con credenciales actuales
+  var connectionString = _configuration.GetConnectionString("DefaultConnection");
 
      using var connection = new NpgsqlConnection(connectionString);
            await connection.OpenAsync();
 
-           // Cambiar la contraseña del usuario postgres
+           // Cambiar la contraseÃ±a del usuario postgres
            var command = new NpgsqlCommand($"ALTER USER postgres WITH PASSWORD '{newPassword}';", connection);
            await command.ExecuteNonQueryAsync();
 
-   _logger.LogInformation("Contraseña de PostgreSQL actualizada exitosamente.");
+   _logger.LogInformation("ContraseÃ±a de PostgreSQL actualizada exitosamente.");
 
     // Actualizar appsettings.json
             await UpdateAppSettingsAsync(newPassword);
@@ -44,7 +44,7 @@ namespace ComputerStore.Services
             }
 catch (Exception ex)
     {
-       _logger.LogError(ex, "Error al actualizar contraseña de PostgreSQL");
+       _logger.LogError(ex, "Error al actualizar contraseÃ±a de PostgreSQL");
            return false;
             }
         }
@@ -62,7 +62,7 @@ catch (Exception ex)
             }
         catch (Exception ex)
  {
-          _logger.LogWarning(ex, "Test de conexión falló con la nueva contraseña");
+          _logger.LogWarning(ex, "Test de conexiÃ³n fallÃ³ con la nueva contraseÃ±a");
   return false;
             }
         }

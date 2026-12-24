@@ -30,9 +30,9 @@ namespace ComputerStore.Pages.Admin
             // Cargar configuraciones actuales
             Settings = new SystemSettingsViewModel
             {
-                // ConfiguraciÛn general
+                // Configuraci√≥n general
                 SiteName = _configuration["SiteSettings:Name"] ?? "CompuHiperMegaRed",
-                SiteDescription = _configuration["SiteSettings:Description"] ?? "Tienda de tecnologÌa",
+                SiteDescription = _configuration["SiteSettings:Description"] ?? "Tienda de tecnolog√≠a",
                 SiteEmail = _configuration["SiteSettings:Email"] ?? "admin@compuhipermegared.com",
                 SitePhone = _configuration["SiteSettings:Phone"] ?? "+57 300 123 4567",
                 
@@ -42,15 +42,15 @@ namespace ComputerStore.Pages.Admin
                 PayUAccountId = _configuration["PayU:AccountId"] ?? "",
                 PayUTestMode = bool.Parse(_configuration["PayU:TestMode"] ?? "true"),
                 
-                // ConfiguraciÛn de envÌos
+                // Configuraci√≥n de env√≠os
                 EnvioGratis = decimal.Parse(_configuration["Shipping:FreeShippingThreshold"] ?? "200000"),
                 CostoEnvioBase = decimal.Parse(_configuration["Shipping:BaseCost"] ?? "15000"),
                 
-                // ConfiguraciÛn de stock
+                // Configuraci√≥n de stock
                 StockMinimoGlobal = int.Parse(_configuration["Inventory:MinStock"] ?? "5"),
                 AlertaStockBajo = bool.Parse(_configuration["Inventory:LowStockAlert"] ?? "true"),
                 
-                // ConfiguraciÛn de notificaciones
+                // Configuraci√≥n de notificaciones
                 EmailNotificaciones = bool.Parse(_configuration["Notifications:EmailEnabled"] ?? "true"),
                 SMSNotificaciones = bool.Parse(_configuration["Notifications:SMSEnabled"] ?? "false"),
                 
@@ -59,7 +59,7 @@ namespace ComputerStore.Pages.Admin
                 AnalyticsEnabled = bool.Parse(_configuration["Analytics:Enabled"] ?? "true")
             };
 
-            // Obtener estadÌsticas de la base de datos
+            // Obtener estad√≠sticas de la base de datos
             await LoadDatabaseStats();
         }
 
@@ -74,8 +74,8 @@ namespace ComputerStore.Pages.Admin
 
             try
             {
-                // AquÌ se guardarÌan las configuraciones
-                // En un entorno real, esto se harÌa en appsettings.json o base de datos
+                // Aqu√≠ se guardar√≠an las configuraciones
+                // En un entorno real, esto se har√≠a en appsettings.json o base de datos
                 
                 SuccessMessage = "Configuraciones guardadas exitosamente.";
                 TempData["SuccessMessage"] = SuccessMessage;
@@ -94,7 +94,7 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                // LÛgica para limpiar cache
+                // L√≥gica para limpiar cache
                 TempData["SuccessMessage"] = "Cache limpiado exitosamente.";
                 return RedirectToPage();
             }
@@ -109,8 +109,8 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                // LÛgica para probar conexiÛn con PayU
-                TempData["SuccessMessage"] = "ConexiÛn con PayU probada exitosamente.";
+                // L√≥gica para probar conexi√≥n con PayU
+                TempData["SuccessMessage"] = "Conexi√≥n con PayU probada exitosamente.";
                 return RedirectToPage();
             }
             catch (Exception ex)
@@ -124,7 +124,7 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                // LÛgica para optimizar base de datos
+                // L√≥gica para optimizar base de datos
                 // Ejemplo: VACUUM, REINDEX, etc.
                 TempData["SuccessMessage"] = "Base de datos optimizada exitosamente.";
                 return RedirectToPage();
@@ -164,14 +164,14 @@ namespace ComputerStore.Pages.Admin
         [Required(ErrorMessage = "El nombre del sitio es requerido")]
         public string SiteName { get; set; } = "";
 
-        [Display(Name = "DescripciÛn del sitio")]
+        [Display(Name = "Descripci√≥n del sitio")]
         public string SiteDescription { get; set; } = "";
 
         [Display(Name = "Email de contacto")]
-        [EmailAddress(ErrorMessage = "Formato de email inv·lido")]
+        [EmailAddress(ErrorMessage = "Formato de email inv√°lido")]
         public string SiteEmail { get; set; } = "";
 
-        [Display(Name = "TelÈfono de contacto")]
+        [Display(Name = "Tel√©fono de contacto")]
         public string SitePhone { get; set; } = "";
 
         // PayU Configuration
@@ -188,16 +188,16 @@ namespace ComputerStore.Pages.Admin
         public bool PayUTestMode { get; set; } = true;
 
         // Shipping Configuration
-        [Display(Name = "EnvÌo gratis desde")]
+        [Display(Name = "Env√≠o gratis desde")]
         [Range(0, double.MaxValue, ErrorMessage = "El monto debe ser positivo")]
         public decimal EnvioGratis { get; set; } = 200000;
 
-        [Display(Name = "Costo base de envÌo")]
+        [Display(Name = "Costo base de env√≠o")]
         [Range(0, double.MaxValue, ErrorMessage = "El costo debe ser positivo")]
         public decimal CostoEnvioBase { get; set; } = 15000;
 
         // Inventory Configuration
-        [Display(Name = "Stock mÌnimo global")]
+        [Display(Name = "Stock m√≠nimo global")]
         [Range(0, int.MaxValue, ErrorMessage = "El stock debe ser positivo")]
         public int StockMinimoGlobal { get; set; } = 5;
 
@@ -213,7 +213,7 @@ namespace ComputerStore.Pages.Admin
 
         // Analytics Configuration
         [Display(Name = "URL del servidor de analytics")]
-        [Url(ErrorMessage = "Formato de URL inv·lido")]
+        [Url(ErrorMessage = "Formato de URL inv√°lido")]
         public string AnalyticsUrl { get; set; } = "";
 
         [Display(Name = "Analytics habilitado")]

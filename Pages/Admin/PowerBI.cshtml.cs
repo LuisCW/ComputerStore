@@ -29,12 +29,12 @@ namespace ComputerStore.Pages.Admin
             try
             {
                 SaveConfiguration();
-                Message = "Configuración de Power BI guardada exitosamente.";
+                Message = "ConfiguraciÃ³n de Power BI guardada exitosamente.";
                 IsConfigured = true;
             }
             catch (Exception ex)
             {
-                Message = $"Error al guardar la configuración: {ex.Message}";
+                Message = $"Error al guardar la configuraciÃ³n: {ex.Message}";
             }
 
             return Page();
@@ -44,12 +44,12 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                // Aquí implementarías la lógica para probar la conexión con Power BI
+                // AquÃ­ implementarÃ­as la lÃ³gica para probar la conexiÃ³n con Power BI
                 var isValid = ValidatePowerBIConnection();
                 
                 if (isValid)
                 {
-                    Message = "? Conexión con Power BI exitosa.";
+                    Message = "? ConexiÃ³n con Power BI exitosa.";
                 }
                 else
                 {
@@ -58,7 +58,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                Message = $"? Error de conexión: {ex.Message}";
+                Message = $"? Error de conexiÃ³n: {ex.Message}";
             }
 
             return Page();
@@ -66,7 +66,7 @@ namespace ComputerStore.Pages.Admin
 
         private void LoadConfiguration()
         {
-            // Aquí cargarías la configuración desde la base de datos o archivo de configuración
+            // AquÃ­ cargarÃ­as la configuraciÃ³n desde la base de datos o archivo de configuraciÃ³n
             // Por ahora, valores por defecto
             Config = new PowerBIConfiguration
             {
@@ -84,9 +84,9 @@ namespace ComputerStore.Pages.Admin
 
         private void SaveConfiguration()
         {
-            // Aquí guardarías la configuración en la base de datos o archivo de configuración
+            // AquÃ­ guardarÃ­as la configuraciÃ³n en la base de datos o archivo de configuraciÃ³n
             // Por ahora, simular guardado exitoso
-            Console.WriteLine("Configuración de Power BI guardada:");
+            Console.WriteLine("ConfiguraciÃ³n de Power BI guardada:");
             Console.WriteLine($"Workspace ID: {Config.WorkspaceId}");
             Console.WriteLine($"Report ID: {Config.ReportId}");
             Console.WriteLine($"Embed URL: {Config.EmbedUrl}");
@@ -94,8 +94,8 @@ namespace ComputerStore.Pages.Admin
 
         private bool ValidatePowerBIConnection()
         {
-            // Aquí implementarías la validación real de Power BI
-            // Por ahora, simular validación
+            // AquÃ­ implementarÃ­as la validaciÃ³n real de Power BI
+            // Por ahora, simular validaciÃ³n
             return !string.IsNullOrEmpty(Config.ClientId) && 
                    !string.IsNullOrEmpty(Config.ReportId);
         }

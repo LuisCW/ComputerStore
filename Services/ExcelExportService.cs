@@ -40,7 +40,7 @@ namespace ComputerStore.Services
             {
                 try
                 {
-                    _logger.LogInformation("Iniciando generaciÛn de Excel con {Count} productos", products.Count);
+                    _logger.LogInformation("Iniciando generaci√≥n de Excel con {Count} productos", products.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -50,10 +50,10 @@ namespace ComputerStore.Services
                     // Configurar headers
                     var headers = new string[]
                     {
-                        "ID", "SKU", "Nombre", "Marca", "CategorÌa", 
+                        "ID", "SKU", "Nombre", "Marca", "Categor√≠a", 
                         "Precio Venta", "Precio Compra", "Stock", 
-                        "Stock MÌnimo", "Estado", "Disponibilidad",
-                        "Fecha CreaciÛn", "Margen %", "Valor Inventario", "Estado Stock"
+                        "Stock M√≠nimo", "Estado", "Disponibilidad",
+                        "Fecha Creaci√≥n", "Margen %", "Valor Inventario", "Estado Stock"
                     };
 
                     // Escribir headers
@@ -139,7 +139,7 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El archivo Excel generado est· vacÌo");
+                        throw new InvalidOperationException("El archivo Excel generado est√° vac√≠o");
                     }
 
                     _logger.LogInformation("Excel generado exitosamente: {FileSize} bytes", bytes.Length);
@@ -147,7 +147,7 @@ namespace ComputerStore.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error crÌtico generando Excel");
+                    _logger.LogError(ex, "Error cr√≠tico generando Excel");
                     
                     // Generar CSV como fallback
                     _logger.LogInformation("Generando CSV como alternativa...");
@@ -162,16 +162,16 @@ namespace ComputerStore.Services
             {
                 try
                 {
-                    _logger.LogInformation("Generando Excel con tabla din·mica real - {Count} productos", products.Count);
+                    _logger.LogInformation("Generando Excel con tabla din√°mica real - {Count} productos", products.Count);
                     
                     using var package = new ExcelPackage();
                     
-                    // HOJA 1: Datos fuente para la tabla din·mica
+                    // HOJA 1: Datos fuente para la tabla din√°mica
                     var dataSheet = package.Workbook.Worksheets.Add("Datos Fuente");
                     
                     // Headers para datos fuente
                     var sourceHeaders = new string[] { 
-                        "CategorÌa", "Marca", "Nombre", "Precio", "PrecioCompra", 
+                        "Categor√≠a", "Marca", "Nombre", "Precio", "PrecioCompra", 
                         "Stock", "ValorInventario", "Estado", "EstadoStock" 
                     };
                     
@@ -209,14 +209,14 @@ namespace ComputerStore.Services
 
                     try 
                     {
-                        // HOJA 2: Intentar crear tabla din·mica real
-                        var pivotSheet = package.Workbook.Worksheets.Add("Tabla Din·mica");
+                        // HOJA 2: Intentar crear tabla din√°mica real
+                        var pivotSheet = package.Workbook.Worksheets.Add("Tabla Din√°mica");
                         
-                        // Crear tabla din·mica
+                        // Crear tabla din√°mica
                         var pivotTable = pivotSheet.PivotTables.Add(pivotSheet.Cells["A3"], dataRange, "TablaDinamicaProductos");
 
                         // Configurar campos de fila
-                        pivotTable.RowFields.Add(pivotTable.Fields["CategorÌa"]);
+                        pivotTable.RowFields.Add(pivotTable.Fields["Categor√≠a"]);
                         pivotTable.RowFields.Add(pivotTable.Fields["Marca"]);
 
                         // Configurar campos de datos
@@ -236,28 +236,28 @@ namespace ComputerStore.Services
                         // Campo de filtro
                         pivotTable.PageFields.Add(pivotTable.Fields["Estado"]);
 
-                        // TÌtulo para la tabla din·mica
-                        pivotSheet.Cells["A1"].Value = "TABLA DIN¡MICA - AN¡LISIS DE PRODUCTOS";
+                        // T√≠tulo para la tabla din√°mica
+                        pivotSheet.Cells["A1"].Value = "TABLA DIN√ÅMICA - AN√ÅLISIS DE PRODUCTOS";
                         pivotSheet.Cells["A1"].Style.Font.Size = 16;
                         pivotSheet.Cells["A1"].Style.Font.Bold = true;
 
-                        _logger.LogInformation("Tabla din·mica real creada exitosamente");
+                        _logger.LogInformation("Tabla din√°mica real creada exitosamente");
                     }
                     catch (Exception pivotEx)
                     {
-                        _logger.LogWarning(pivotEx, "No se pudo crear tabla din·mica real, creando resumen manual");
+                        _logger.LogWarning(pivotEx, "No se pudo crear tabla din√°mica real, creando resumen manual");
                         
-                        // HOJA 2 ALTERNATIVA: Resumen manual si falla la tabla din·mica
+                        // HOJA 2 ALTERNATIVA: Resumen manual si falla la tabla din√°mica
                         var summarySheet = package.Workbook.Worksheets.Add("Resumen Agrupado");
                         
-                        // TÌtulo - CORREGIDO: usar el formato correcto
-                        summarySheet.Cells[1, 1].Value = "RESUMEN DE PRODUCTOS POR CATEGORÕA Y MARCA";
+                        // T√≠tulo - CORREGIDO: usar el formato correcto
+                        summarySheet.Cells[1, 1].Value = "RESUMEN DE PRODUCTOS POR CATEGOR√çA Y MARCA";
                         summarySheet.Cells[1, 1].Style.Font.Size = 16;
                         summarySheet.Cells[1, 1].Style.Font.Bold = true;
-                        summarySheet.Cells[1, 1, 1, 5].Merge = true; // CORREGIDO: usar coordenadas numÈricas
+                        summarySheet.Cells[1, 1, 1, 5].Merge = true; // CORREGIDO: usar coordenadas num√©ricas
                         
                         // Headers del resumen
-                        var headers = new string[] { "CategorÌa", "Marca", "Cantidad Productos", "Stock Total", "Valor Total" };
+                        var headers = new string[] { "Categor√≠a", "Marca", "Cantidad Productos", "Stock Total", "Valor Total" };
                         
                         for (int i = 0; i < headers.Length; i++)
                         {
@@ -273,7 +273,7 @@ namespace ComputerStore.Services
                         var groupedData = products
                             .Where(p => p != null)
                             .GroupBy(p => new { 
-                                Category = p.Category ?? "Sin CategorÌa", 
+                                Category = p.Category ?? "Sin Categor√≠a", 
                                 Brand = p.Brand ?? "Sin Marca" 
                             })
                             .Select(g => new
@@ -315,10 +315,10 @@ namespace ComputerStore.Services
                         summarySheet.Cells.AutoFitColumns();
                     }
 
-                    // HOJA 3: EstadÌsticas adicionales
-                    var statsSheet = package.Workbook.Worksheets.Add("EstadÌsticas");
+                    // HOJA 3: Estad√≠sticas adicionales
+                    var statsSheet = package.Workbook.Worksheets.Add("Estad√≠sticas");
                     
-                    statsSheet.Cells[1, 1].Value = "ESTADÕSTICAS GENERALES";
+                    statsSheet.Cells[1, 1].Value = "ESTAD√çSTICAS GENERALES";
                     statsSheet.Cells[1, 1].Style.Font.Size = 16;
                     statsSheet.Cells[1, 1].Style.Font.Bold = true;
                     
@@ -344,7 +344,7 @@ namespace ComputerStore.Services
                     statsSheet.Cells[8, 1].Value = "Productos Bajo Stock:"; 
                     statsSheet.Cells[8, 2].Value = productosBajoStock;
                     
-                    // Formatear estadÌsticas - CORREGIDO: usar coordenadas numÈricas
+                    // Formatear estad√≠sticas - CORREGIDO: usar coordenadas num√©ricas
                     statsSheet.Cells[3, 1, 8, 1].Style.Font.Bold = true;
                     statsSheet.Cells.AutoFitColumns();
 
@@ -352,39 +352,39 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El archivo de an·lisis est· vacÌo");
+                        throw new InvalidOperationException("El archivo de an√°lisis est√° vac√≠o");
                     }
 
-                    _logger.LogInformation("Excel con an·lisis completo generado: {FileSize} bytes", bytes.Length);
+                    _logger.LogInformation("Excel con an√°lisis completo generado: {FileSize} bytes", bytes.Length);
                     return bytes;
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error generando an·lisis Excel");
+                    _logger.LogError(ex, "Error generando an√°lisis Excel");
                     return GenerateSimpleCsv(products);
                 }
             });
         }
 
-        // ?? EXPORTAR ENVÕOS A EXCEL
+        // ?? EXPORTAR ENV√çOS A EXCEL
         public async Task<byte[]> ExportShipmentsToExcelAsync(List<EnvioInfo> shipments)
         {
             return await Task.Run(() =>
             {
                 try
                 {
-                    _logger.LogInformation("Iniciando generaciÛn de Excel con {Count} envÌos", shipments.Count);
+                    _logger.LogInformation("Iniciando generaci√≥n de Excel con {Count} env√≠os", shipments.Count);
                     
                     using var package = new ExcelPackage();
                     
-                    var worksheet = package.Workbook.Worksheets.Add("EnvÌos");
+                    var worksheet = package.Workbook.Worksheets.Add("Env√≠os");
                     
-                    // Headers para envÌos
+                    // Headers para env√≠os
                     var headers = new string[]
                     {
-                        "N˙mero GuÌa", "Order ID", "Transaction ID", "Estado", "Producto", 
-                        "Precio Total", "Fecha CreaciÛn", "Fecha Estimada Entrega", 
-                        "DirecciÛn EnvÌo", "Transportadora", "Peso (Kg)", "Observaciones"
+                        "N√∫mero Gu√≠a", "Order ID", "Transaction ID", "Estado", "Producto", 
+                        "Precio Total", "Fecha Creaci√≥n", "Fecha Estimada Entrega", 
+                        "Direcci√≥n Env√≠o", "Transportadora", "Peso (Kg)", "Observaciones"
                     };
 
                     // Escribir headers
@@ -398,7 +398,7 @@ namespace ComputerStore.Services
                         cell.Style.Font.Color.SetColor(System.Drawing.Color.White);
                     }
 
-                    // Escribir datos de envÌos
+                    // Escribir datos de env√≠os
                     int row = 2;
                     foreach (var shipment in shipments)
                     {
@@ -421,7 +421,7 @@ namespace ComputerStore.Services
                         }
                         catch (Exception ex)
                         {
-                            _logger.LogWarning(ex, "Error procesando envÌo: {NumeroGuia}", shipment.NumeroGuia);
+                            _logger.LogWarning(ex, "Error procesando env√≠o: {NumeroGuia}", shipment.NumeroGuia);
                         }
                     }
 
@@ -443,28 +443,28 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El archivo Excel de envÌos est· vacÌo");
+                        throw new InvalidOperationException("El archivo Excel de env√≠os est√° vac√≠o");
                     }
 
-                    _logger.LogInformation("Excel de envÌos generado exitosamente: {FileSize} bytes", bytes.Length);
+                    _logger.LogInformation("Excel de env√≠os generado exitosamente: {FileSize} bytes", bytes.Length);
                     return bytes;
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error crÌtico generando Excel de envÌos");
+                    _logger.LogError(ex, "Error cr√≠tico generando Excel de env√≠os");
                     return GenerateShipmentsCsv(shipments);
                 }
             });
         }
 
-        // ?? AN¡LISIS DE ENVÕOS CON TABLA DIN¡MICA
+        // ?? AN√ÅLISIS DE ENV√çOS CON TABLA DIN√ÅMICA
         public async Task<byte[]> ExportShipmentsAnalysisAsync(List<EnvioInfo> shipments)
         {
             return await Task.Run(() =>
             {
                 try
                 {
-                    _logger.LogInformation("Generando an·lisis de envÌos - {Count} envÌos", shipments.Count);
+                    _logger.LogInformation("Generando an√°lisis de env√≠os - {Count} env√≠os", shipments.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -473,7 +473,7 @@ namespace ComputerStore.Services
                     
                     var sourceHeaders = new string[] { 
                         "Estado", "Transportadora", "Precio", "PesoKg", 
-                        "FechaCreacion", "Mes", "AÒo", "DireccionEnvio"
+                        "FechaCreacion", "Mes", "A√±o", "DireccionEnvio"
                     };
                     
                     for (int i = 0; i < sourceHeaders.Length; i++)
@@ -505,7 +505,7 @@ namespace ComputerStore.Services
                     // HOJA 2: Resumen por Estado
                     var summarySheet = package.Workbook.Worksheets.Add("Resumen por Estado");
                     
-                    summarySheet.Cells[1, 1].Value = "AN¡LISIS DE ENVÕOS POR ESTADO";
+                    summarySheet.Cells[1, 1].Value = "AN√ÅLISIS DE ENV√çOS POR ESTADO";
                     summarySheet.Cells[1, 1].Style.Font.Size = 16;
                     summarySheet.Cells[1, 1].Style.Font.Bold = true;
                     summarySheet.Cells[1, 1, 1, 4].Merge = true;
@@ -554,10 +554,10 @@ namespace ComputerStore.Services
                         estadoTable.TableStyle = TableStyles.Medium3;
                     }
 
-                    // HOJA 3: EstadÌsticas Generales
-                    var statsSheet = package.Workbook.Worksheets.Add("EstadÌsticas");
+                    // HOJA 3: Estad√≠sticas Generales
+                    var statsSheet = package.Workbook.Worksheets.Add("Estad√≠sticas");
                     
-                    statsSheet.Cells[1, 1].Value = "ESTADÕSTICAS GENERALES DE ENVÕOS";
+                    statsSheet.Cells[1, 1].Value = "ESTAD√çSTICAS GENERALES DE ENV√çOS";
                     statsSheet.Cells[1, 1].Style.Font.Size = 16;
                     statsSheet.Cells[1, 1].Style.Font.Bold = true;
                     
@@ -568,7 +568,7 @@ namespace ComputerStore.Services
                     var enviosEntregados = shipments.Count(s => (s.Estado ?? "").Contains("ENTREGADO"));
                     var enviosEnTransito = shipments.Count(s => (s.Estado ?? "").Contains("TRANSITO"));
                     
-                    statsSheet.Cells[3, 1].Value = "Total EnvÌos:"; 
+                    statsSheet.Cells[3, 1].Value = "Total Env√≠os:"; 
                     statsSheet.Cells[3, 2].Value = totalEnvios;
                     statsSheet.Cells[4, 1].Value = "Valor Total:"; 
                     statsSheet.Cells[4, 2].Value = (double)totalValor;
@@ -578,9 +578,9 @@ namespace ComputerStore.Services
                     statsSheet.Cells[5, 2].Style.Numberformat.Format = "$#,##0.00";
                     statsSheet.Cells[6, 1].Value = "Peso Total (Kg):"; 
                     statsSheet.Cells[6, 2].Value = pesoTotal;
-                    statsSheet.Cells[7, 1].Value = "EnvÌos Entregados:"; 
+                    statsSheet.Cells[7, 1].Value = "Env√≠os Entregados:"; 
                     statsSheet.Cells[7, 2].Value = enviosEntregados;
-                    statsSheet.Cells[8, 1].Value = "EnvÌos en Transito:"; 
+                    statsSheet.Cells[8, 1].Value = "Env√≠os en Transito:"; 
                     statsSheet.Cells[8, 2].Value = enviosEnTransito;
                     
                     statsSheet.Cells[3, 1, 8, 1].Style.Font.Bold = true;
@@ -590,15 +590,15 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El an·lisis de envÌos est· vacÌo");
+                        throw new InvalidOperationException("El an√°lisis de env√≠os est√° vac√≠o");
                     }
 
-                    _logger.LogInformation("An·lisis de envÌos generado: {FileSize} bytes", bytes.Length);
+                    _logger.LogInformation("An√°lisis de env√≠os generado: {FileSize} bytes", bytes.Length);
                     return bytes;
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error generando an·lisis de envÌos");
+                    _logger.LogError(ex, "Error generando an√°lisis de env√≠os");
                     return GenerateShipmentsCsv(shipments);
                 }
             });
@@ -611,7 +611,7 @@ namespace ComputerStore.Services
             {
                 try
                 {
-                    _logger.LogInformation("Iniciando generaciÛn de Excel con {Count} pedidos", orders.Count);
+                    _logger.LogInformation("Iniciando generaci√≥n de Excel con {Count} pedidos", orders.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -620,8 +620,8 @@ namespace ComputerStore.Services
                     // Headers para pedidos
                     var headers = new string[]
                     {
-                        "Transaction ID", "Order ID", "Reference Code", "Estado", "MÈtodo de Pago", 
-                        "Monto", "Moneda", "Fecha TransacciÛn", "Usuario", "Email Usuario",
+                        "Transaction ID", "Order ID", "Reference Code", "Estado", "M√©todo de Pago", 
+                        "Monto", "Moneda", "Fecha Transacci√≥n", "Usuario", "Email Usuario",
                         "Response Message", "Trazability Code", "Authorization Code"
                     };
 
@@ -682,7 +682,7 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El archivo Excel de pedidos est· vacÌo");
+                        throw new InvalidOperationException("El archivo Excel de pedidos est√° vac√≠o");
                     }
 
                     _logger.LogInformation("Excel de pedidos generado exitosamente: {FileSize} bytes", bytes.Length);
@@ -690,20 +690,20 @@ namespace ComputerStore.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error crÌtico generando Excel de pedidos");
+                    _logger.LogError(ex, "Error cr√≠tico generando Excel de pedidos");
                     return GenerateOrdersCsv(orders);
                 }
             });
         }
 
-        // ?? NUEVO: AN¡LISIS DE PEDIDOS CON TABLA DIN¡MICA
+        // ?? NUEVO: AN√ÅLISIS DE PEDIDOS CON TABLA DIN√ÅMICA
         public async Task<byte[]> ExportOrdersAnalysisAsync(List<TransaccionInfo> orders)
         {
             return await Task.Run(() =>
             {
                 try
                 {
-                    _logger.LogInformation("Generando an·lisis de pedidos - {Count} transacciones", orders.Count);
+                    _logger.LogInformation("Generando an√°lisis de pedidos - {Count} transacciones", orders.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -712,7 +712,7 @@ namespace ComputerStore.Services
                     
                     var sourceHeaders = new string[] { 
                         "Estado", "MetodoPago", "Monto", "Moneda", 
-                        "FechaTransaccion", "Mes", "AÒo", "Usuario"
+                        "FechaTransaccion", "Mes", "A√±o", "Usuario"
                     };
                     
                     for (int i = 0; i < sourceHeaders.Length; i++)
@@ -744,7 +744,7 @@ namespace ComputerStore.Services
                     // HOJA 2: Resumen por Estado
                     var summarySheet = package.Workbook.Worksheets.Add("Resumen por Estado");
                     
-                    summarySheet.Cells[1, 1].Value = "AN¡LISIS DE TRANSACCIONES POR ESTADO";
+                    summarySheet.Cells[1, 1].Value = "AN√ÅLISIS DE TRANSACCIONES POR ESTADO";
                     summarySheet.Cells[1, 1].Style.Font.Size = 16;
                     summarySheet.Cells[1, 1].Style.Font.Bold = true;
                     summarySheet.Cells[1, 1, 1, 4].Merge = true;
@@ -793,15 +793,15 @@ namespace ComputerStore.Services
                         estadoTable.TableStyle = TableStyles.Medium4;
                     }
 
-                    // HOJA 3: Resumen por MÈtodo de Pago
-                    var paymentSheet = package.Workbook.Worksheets.Add("Resumen por MÈtodo Pago");
+                    // HOJA 3: Resumen por M√©todo de Pago
+                    var paymentSheet = package.Workbook.Worksheets.Add("Resumen por M√©todo Pago");
                     
-                    paymentSheet.Cells[1, 1].Value = "AN¡LISIS POR M…TODO DE PAGO";
+                    paymentSheet.Cells[1, 1].Value = "AN√ÅLISIS POR M√âTODO DE PAGO";
                     paymentSheet.Cells[1, 1].Style.Font.Size = 16;
                     paymentSheet.Cells[1, 1].Style.Font.Bold = true;
                     paymentSheet.Cells[1, 1, 1, 4].Merge = true;
 
-                    var paymentHeaders = new string[] { "MÈtodo de Pago", "Cantidad", "Valor Total", "Porcentaje" };
+                    var paymentHeaders = new string[] { "M√©todo de Pago", "Cantidad", "Valor Total", "Porcentaje" };
                     for (int i = 0; i < paymentHeaders.Length; i++)
                     {
                         var cell = paymentSheet.Cells[3, i + 1];
@@ -813,7 +813,7 @@ namespace ComputerStore.Services
                     }
 
                     var paymentStats = orders
-                        .GroupBy(o => o.MetodoPago ?? "Sin MÈtodo")
+                        .GroupBy(o => o.MetodoPago ?? "Sin M√©todo")
                         .Select(g => new
                         {
                             Metodo = g.Key,
@@ -847,10 +847,10 @@ namespace ComputerStore.Services
 
                     paymentSheet.Cells.AutoFitColumns();
 
-                    // HOJA 4: EstadÌsticas Generales
-                    var statsSheet = package.Workbook.Worksheets.Add("EstadÌsticas");
+                    // HOJA 4: Estad√≠sticas Generales
+                    var statsSheet = package.Workbook.Worksheets.Add("Estad√≠sticas");
                     
-                    statsSheet.Cells[1, 1].Value = "ESTADÕSTICAS GENERALES DE TRANSACCIONES";
+                    statsSheet.Cells[1, 1].Value = "ESTAD√çSTICAS GENERALES DE TRANSACCIONES";
                     statsSheet.Cells[1, 1].Style.Font.Size = 16;
                     statsSheet.Cells[1, 1].Style.Font.Bold = true;
                     
@@ -891,15 +891,15 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El an·lisis de pedidos est· vacÌo");
+                        throw new InvalidOperationException("El an√°lisis de pedidos est√° vac√≠o");
                     }
 
-                    _logger.LogInformation("An·lisis de pedidos generado: {FileSize} bytes", bytes.Length);
+                    _logger.LogInformation("An√°lisis de pedidos generado: {FileSize} bytes", bytes.Length);
                     return bytes;
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error generando an·lisis de pedidos");
+                    _logger.LogError(ex, "Error generando an√°lisis de pedidos");
                     return GenerateOrdersCsv(orders);
                 }
             });
@@ -912,7 +912,7 @@ namespace ComputerStore.Services
             {
                 try
                 {
-                    _logger.LogInformation("Iniciando generaciÛn de Excel con {Count} usuarios", users.Count);
+                    _logger.LogInformation("Iniciando generaci√≥n de Excel con {Count} usuarios", users.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -922,8 +922,8 @@ namespace ComputerStore.Services
                     var headers = new string[]
                     {
                         "ID", "Usuario", "Email", "Nombre Completo", "Tipo Documento", 
-                        "N˙mero Documento", "TelÈfono", "Ciudad", "Departamento", 
-                        "DirecciÛn", "Fecha Registro", "⁄ltimo Acceso", "Estado", "Roles"
+                        "N√∫mero Documento", "Tel√©fono", "Ciudad", "Departamento", 
+                        "Direcci√≥n", "Fecha Registro", "√öltimo Acceso", "Estado", "Roles"
                     };
 
                     // Escribir headers
@@ -993,7 +993,7 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El archivo Excel de usuarios est· vacÌo");
+                        throw new InvalidOperationException("El archivo Excel de usuarios est√° vac√≠o");
                     }
 
                     _logger.LogInformation("Excel de usuarios generado exitosamente: {FileSize} bytes", bytes.Length);
@@ -1001,20 +1001,20 @@ namespace ComputerStore.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error crÌtico generando Excel de usuarios");
+                    _logger.LogError(ex, "Error cr√≠tico generando Excel de usuarios");
                     return GenerateUsersCsv(users, admins);
                 }
             });
         }
 
-        // ?? NUEVO: AN¡LISIS DE USUARIOS CON TABLA DIN¡MICA
+        // ?? NUEVO: AN√ÅLISIS DE USUARIOS CON TABLA DIN√ÅMICA
         public async Task<byte[]> ExportUsersAnalysisAsync(List<ApplicationUser> users, List<ApplicationUser> admins)
         {
             return await Task.Run(() =>
             {
                 try
                 {
-                    _logger.LogInformation("Generando an·lisis de usuarios - {Count} usuarios", users.Count);
+                    _logger.LogInformation("Generando an√°lisis de usuarios - {Count} usuarios", users.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -1023,7 +1023,7 @@ namespace ComputerStore.Services
                     
                     var sourceHeaders = new string[] { 
                         "Usuario", "Email", "TipoDocumento", "Ciudad", "Departamento", 
-                        "FechaRegistro", "Mes", "AÒo", "Estado", "Rol"
+                        "FechaRegistro", "Mes", "A√±o", "Estado", "Rol"
                     };
                     
                     for (int i = 0; i < sourceHeaders.Length; i++)
@@ -1057,7 +1057,7 @@ namespace ComputerStore.Services
                     // HOJA 2: Resumen por Ciudad
                     var citySheet = package.Workbook.Worksheets.Add("Resumen por Ciudad");
                     
-                    citySheet.Cells[1, 1].Value = "AN¡LISIS DE USUARIOS POR CIUDAD";
+                    citySheet.Cells[1, 1].Value = "AN√ÅLISIS DE USUARIOS POR CIUDAD";
                     citySheet.Cells[1, 1].Style.Font.Size = 16;
                     citySheet.Cells[1, 1].Style.Font.Bold = true;
                     citySheet.Cells[1, 1, 1, 4].Merge = true;
@@ -1108,7 +1108,7 @@ namespace ComputerStore.Services
                     // HOJA 3: Resumen por Departamento
                     var deptoSheet = package.Workbook.Worksheets.Add("Resumen por Departamento");
                     
-                    deptoSheet.Cells[1, 1].Value = "AN¡LISIS DE USUARIOS POR DEPARTAMENTO";
+                    deptoSheet.Cells[1, 1].Value = "AN√ÅLISIS DE USUARIOS POR DEPARTAMENTO";
                     deptoSheet.Cells[1, 1].Style.Font.Size = 16;
                     deptoSheet.Cells[1, 1].Style.Font.Bold = true;
                     deptoSheet.Cells[1, 1, 1, 4].Merge = true;
@@ -1158,10 +1158,10 @@ namespace ComputerStore.Services
 
                     deptoSheet.Cells.AutoFitColumns();
 
-                    // HOJA 4: EstadÌsticas Generales
-                    var statsSheet = package.Workbook.Worksheets.Add("EstadÌsticas");
+                    // HOJA 4: Estad√≠sticas Generales
+                    var statsSheet = package.Workbook.Worksheets.Add("Estad√≠sticas");
                     
-                    statsSheet.Cells[1, 1].Value = "ESTADÕSTICAS GENERALES DE USUARIOS";
+                    statsSheet.Cells[1, 1].Value = "ESTAD√çSTICAS GENERALES DE USUARIOS";
                     statsSheet.Cells[1, 1].Style.Font.Size = 16;
                     statsSheet.Cells[1, 1].Style.Font.Bold = true;
                     
@@ -1191,9 +1191,9 @@ namespace ComputerStore.Services
                     statsSheet.Cells[8, 2].Value = ciudadesUnicas;
                     statsSheet.Cells[9, 1].Value = "Departamentos Representados:"; 
                     statsSheet.Cells[9, 2].Value = departamentosUnicos;
-                    statsSheet.Cells[10, 1].Value = "Usuarios con TelÈfono:"; 
+                    statsSheet.Cells[10, 1].Value = "Usuarios con Tel√©fono:"; 
                     statsSheet.Cells[10, 2].Value = usuariosConTelefono;
-                    statsSheet.Cells[11, 1].Value = "Registros ⁄ltimos 30 dÌas:"; 
+                    statsSheet.Cells[11, 1].Value = "Registros √öltimos 30 d√≠as:"; 
                     statsSheet.Cells[11, 2].Value = registrosUltimos30Dias;
                     statsSheet.Cells[12, 1].Value = "Promedio Registros/Mes:"; 
                     statsSheet.Cells[12, 2].Value = Math.Round(promedioRegistrosPorMes, 1);
@@ -1205,15 +1205,15 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El an·lisis de usuarios est· vacÌo");
+                        throw new InvalidOperationException("El an√°lisis de usuarios est√° vac√≠o");
                     }
 
-                    _logger.LogInformation("An·lisis de usuarios generado: {FileSize} bytes", bytes.Length);
+                    _logger.LogInformation("An√°lisis de usuarios generado: {FileSize} bytes", bytes.Length);
                     return bytes;
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error generando an·lisis de usuarios");
+                    _logger.LogError(ex, "Error generando an√°lisis de usuarios");
                     return GenerateUsersCsv(users, admins);
                 }
             });
@@ -1226,7 +1226,7 @@ namespace ComputerStore.Services
             {
                 try
                 {
-                    _logger.LogInformation("Iniciando generaciÛn de Excel con {Count} transacciones", transactions.Count);
+                    _logger.LogInformation("Iniciando generaci√≥n de Excel con {Count} transacciones", transactions.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -1235,9 +1235,9 @@ namespace ComputerStore.Services
                     // Headers para transacciones
                     var headers = new string[]
                     {
-                        "ID", "Transaction ID", "Pedido ID", "Estado", "MÈtodo de Pago", 
-                        "Monto", "Moneda", "Reference Code", "Fecha TransacciÛn", 
-                        "Response Message", "Trazability Code", "Authorization Code", "Par·metros Extra"
+                        "ID", "Transaction ID", "Pedido ID", "Estado", "M√©todo de Pago", 
+                        "Monto", "Moneda", "Reference Code", "Fecha Transacci√≥n", 
+                        "Response Message", "Trazability Code", "Authorization Code", "Par√°metros Extra"
                     };
 
                     // Escribir headers
@@ -1275,7 +1275,7 @@ namespace ComputerStore.Services
                         }
                         catch (Exception ex)
                         {
-                            _logger.LogWarning(ex, "Error procesando transacciÛn: {TransactionId}", transaction.TransactionId);
+                            _logger.LogWarning(ex, "Error procesando transacci√≥n: {TransactionId}", transaction.TransactionId);
                         }
                     }
 
@@ -1298,7 +1298,7 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El archivo Excel de transacciones est· vacÌo");
+                        throw new InvalidOperationException("El archivo Excel de transacciones est√° vac√≠o");
                     }
 
                     _logger.LogInformation("Excel de transacciones generado exitosamente: {FileSize} bytes", bytes.Length);
@@ -1306,20 +1306,20 @@ namespace ComputerStore.Services
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error crÌtico generando Excel de transacciones");
+                    _logger.LogError(ex, "Error cr√≠tico generando Excel de transacciones");
                     return GenerateTransactionsCsv(transactions);
                 }
             });
         }
 
-        // ?? NUEVO: AN¡LISIS DE TRANSACCIONES CON RENTABILIDAD
+        // ?? NUEVO: AN√ÅLISIS DE TRANSACCIONES CON RENTABILIDAD
         public async Task<byte[]> ExportTransactionsAnalysisAsync(List<TransaccionEntity> transactions, decimal totalVentas, decimal costoReposicion, decimal gananciaNeta, double margenPorcentaje)
         {
             return await Task.Run(() =>
             {
                 try
                 {
-                    _logger.LogInformation("Generando an·lisis de transacciones - {Count} transacciones", transactions.Count);
+                    _logger.LogInformation("Generando an√°lisis de transacciones - {Count} transacciones", transactions.Count);
                     
                     using var package = new ExcelPackage();
                     
@@ -1328,7 +1328,7 @@ namespace ComputerStore.Services
                     
                     var sourceHeaders = new string[] { 
                         "Estado", "MetodoPago", "Monto", "Moneda", 
-                        "FechaTransaccion", "Mes", "AÒo", "Trimestre", "DiaSemana"
+                        "FechaTransaccion", "Mes", "A√±o", "Trimestre", "DiaSemana"
                     };
                     
                     for (int i = 0; i < sourceHeaders.Length; i++)
@@ -1358,16 +1358,16 @@ namespace ComputerStore.Services
                     dataTable.TableStyle = TableStyles.Medium9;
                     dataSheet.Cells.AutoFitColumns();
 
-                    // HOJA 2: An·lisis de Rentabilidad
-                    var profitabilitySheet = package.Workbook.Worksheets.Add("An·lisis de Rentabilidad");
+                    // HOJA 2: An√°lisis de Rentabilidad
+                    var profitabilitySheet = package.Workbook.Worksheets.Add("An√°lisis de Rentabilidad");
                     
-                    profitabilitySheet.Cells[1, 1].Value = "AN¡LISIS DE RENTABILIDAD Y FINANCIERO";
+                    profitabilitySheet.Cells[1, 1].Value = "AN√ÅLISIS DE RENTABILIDAD Y FINANCIERO";
                     profitabilitySheet.Cells[1, 1].Style.Font.Size = 18;
                     profitabilitySheet.Cells[1, 1].Style.Font.Bold = true;
                     profitabilitySheet.Cells[1, 1, 1, 4].Merge = true;
                     
                     // KPIs principales
-                    profitabilitySheet.Cells[3, 1].Value = "M…TRICAS PRINCIPALES";
+                    profitabilitySheet.Cells[3, 1].Value = "M√âTRICAS PRINCIPALES";
                     profitabilitySheet.Cells[3, 1].Style.Font.Size = 14;
                     profitabilitySheet.Cells[3, 1].Style.Font.Bold = true;
                     profitabilitySheet.Cells[3, 1].Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
@@ -1381,7 +1381,7 @@ namespace ComputerStore.Services
                     profitabilitySheet.Cells[5, 2].Style.Font.Bold = true;
                     profitabilitySheet.Cells[5, 2].Style.Font.Color.SetColor(System.Drawing.Color.FromArgb(40, 167, 69));
                     
-                    profitabilitySheet.Cells[6, 1].Value = "Costo de ReposiciÛn:";
+                    profitabilitySheet.Cells[6, 1].Value = "Costo de Reposici√≥n:";
                     profitabilitySheet.Cells[6, 2].Value = (double)costoReposicion;
                     profitabilitySheet.Cells[6, 2].Style.Numberformat.Format = "$#,##0.00";
                     profitabilitySheet.Cells[6, 2].Style.Font.Bold = true;
@@ -1401,18 +1401,18 @@ namespace ComputerStore.Services
                                                                              margenPorcentaje >= 10 ? System.Drawing.Color.FromArgb(255, 193, 7) : 
                                                                              System.Drawing.Color.FromArgb(220, 53, 69));
 
-                    // Formatear mÈtricas principales
+                    // Formatear m√©tricas principales
                     profitabilitySheet.Cells[5, 1, 8, 1].Style.Font.Bold = true;
 
-                    // HOJA 3: Resumen por MÈtodo de Pago
-                    var paymentSheet = package.Workbook.Worksheets.Add("Por MÈtodo de Pago");
+                    // HOJA 3: Resumen por M√©todo de Pago
+                    var paymentSheet = package.Workbook.Worksheets.Add("Por M√©todo de Pago");
                     
-                    paymentSheet.Cells[1, 1].Value = "AN¡LISIS POR M…TODO DE PAGO";
+                    paymentSheet.Cells[1, 1].Value = "AN√ÅLISIS POR M√âTODO DE PAGO";
                     paymentSheet.Cells[1, 1].Style.Font.Size = 16;
                     paymentSheet.Cells[1, 1].Style.Font.Bold = true;
                     paymentSheet.Cells[1, 1, 1, 5].Merge = true;
 
-                    var paymentHeaders = new string[] { "MÈtodo de Pago", "Cantidad", "Monto Total", "Monto Promedio", "Porcentaje" };
+                    var paymentHeaders = new string[] { "M√©todo de Pago", "Cantidad", "Monto Total", "Monto Promedio", "Porcentaje" };
                     for (int i = 0; i < paymentHeaders.Length; i++)
                     {
                         var cell = paymentSheet.Cells[3, i + 1];
@@ -1461,7 +1461,7 @@ namespace ComputerStore.Services
                     // HOJA 4: Resumen por Estado
                     var statusSheet = package.Workbook.Worksheets.Add("Por Estado");
                     
-                    statusSheet.Cells[1, 1].Value = "AN¡LISIS POR ESTADO DE TRANSACCI”N";
+                    statusSheet.Cells[1, 1].Value = "AN√ÅLISIS POR ESTADO DE TRANSACCI√ìN";
                     statusSheet.Cells[1, 1].Style.Font.Size = 16;
                     statusSheet.Cells[1, 1].Style.Font.Bold = true;
                     statusSheet.Cells[1, 1, 1, 5].Merge = true;
@@ -1512,10 +1512,10 @@ namespace ComputerStore.Services
                         statusTable.TableStyle = TableStyles.Medium8;
                     }
 
-                    // HOJA 5: EstadÌsticas Temporales
-                    var timeSheet = package.Workbook.Worksheets.Add("EstadÌsticas Temporales");
+                    // HOJA 5: Estad√≠sticas Temporales
+                    var timeSheet = package.Workbook.Worksheets.Add("Estad√≠sticas Temporales");
                     
-                    timeSheet.Cells[1, 1].Value = "ESTADÕSTICAS TEMPORALES";
+                    timeSheet.Cells[1, 1].Value = "ESTAD√çSTICAS TEMPORALES";
                     timeSheet.Cells[1, 1].Style.Font.Size = 16;
                     timeSheet.Cells[1, 1].Style.Font.Bold = true;
                     
@@ -1539,11 +1539,11 @@ namespace ComputerStore.Services
                     timeSheet.Cells[6, 2].Value = transaccionesRechazadas;
                     timeSheet.Cells[7, 1].Value = "Transacciones Hoy:"; 
                     timeSheet.Cells[7, 2].Value = transaccionesHoy;
-                    timeSheet.Cells[8, 1].Value = "Transacciones ⁄ltimos 7 dÌas:"; 
+                    timeSheet.Cells[8, 1].Value = "Transacciones √öltimos 7 d√≠as:"; 
                     timeSheet.Cells[8, 2].Value = transaccionesUltimos7Dias;
-                    timeSheet.Cells[9, 1].Value = "Transacciones ⁄ltimos 30 dÌas:"; 
+                    timeSheet.Cells[9, 1].Value = "Transacciones √öltimos 30 d√≠as:"; 
                     timeSheet.Cells[9, 2].Value = transaccionesUltimos30Dias;
-                    timeSheet.Cells[10, 1].Value = "Monto Promedio por TransacciÛn:"; 
+                    timeSheet.Cells[10, 1].Value = "Monto Promedio por Transacci√≥n:"; 
                     timeSheet.Cells[10, 2].Value = (double)montoPromedioPorTransaccion;
                     timeSheet.Cells[10, 2].Style.Numberformat.Format = "$#,##0.00";
                     timeSheet.Cells[11, 1].Value = "Promedio Transacciones/Hora:"; 
@@ -1561,15 +1561,15 @@ namespace ComputerStore.Services
                     
                     if (bytes == null || bytes.Length == 0)
                     {
-                        throw new InvalidOperationException("El an·lisis de transacciones est· vacÌo");
+                        throw new InvalidOperationException("El an√°lisis de transacciones est√° vac√≠o");
                     }
 
-                    _logger.LogInformation("An·lisis de transacciones generado: {FileSize} bytes", bytes.Length);
+                    _logger.LogInformation("An√°lisis de transacciones generado: {FileSize} bytes", bytes.Length);
                     return bytes;
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Error generando an·lisis de transacciones");
+                    _logger.LogError(ex, "Error generando an√°lisis de transacciones");
                     return GenerateTransactionsCsv(transactions);
                 }
             });
@@ -1594,8 +1594,8 @@ namespace ComputerStore.Services
             return metodoPago switch
             {
                 "PSE" => "PSE",
-                "CREDIT_CARD" => "Tarjeta de CrÈdito",
-                "DEBIT_CARD" => "Tarjeta DÈbito",
+                "CREDIT_CARD" => "Tarjeta de Cr√©dito",
+                "DEBIT_CARD" => "Tarjeta D√©bito",
                 "EFECTY" => "Efecty",
                 "NEQUI" => "Nequi",
                 "BALOTO" => "Baloto",
@@ -1671,7 +1671,7 @@ namespace ComputerStore.Services
                 
                 var csv = new System.Text.StringBuilder();
                 
-                csv.AppendLine("ID;SKU;Nombre;Marca;CategorÌa;Precio;Stock;Estado");
+                csv.AppendLine("ID;SKU;Nombre;Marca;Categor√≠a;Precio;Stock;Estado");
 
                 foreach (var product in products)
                 {
@@ -1701,7 +1701,7 @@ namespace ComputerStore.Services
         {
             try
             {
-                _logger.LogInformation("Generando CSV de envÌos con {Count} registros", shipments.Count);
+                _logger.LogInformation("Generando CSV de env√≠os con {Count} registros", shipments.Count);
                 
                 var csv = new System.Text.StringBuilder();
                 
@@ -1721,13 +1721,13 @@ namespace ComputerStore.Services
                 }
 
                 var bytes = System.Text.Encoding.UTF8.GetBytes(csv.ToString());
-                _logger.LogInformation("CSV de envÌos generado: {FileSize} bytes", bytes.Length);
+                _logger.LogInformation("CSV de env√≠os generado: {FileSize} bytes", bytes.Length);
                 return bytes;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error generando CSV de envÌos");
-                var errorCsv = "Error;No se pudieron exportar los envÌos\n";
+                _logger.LogError(ex, "Error generando CSV de env√≠os");
+                var errorCsv = "Error;No se pudieron exportar los env√≠os\n";
                 return System.Text.Encoding.UTF8.GetBytes(errorCsv);
             }
         }

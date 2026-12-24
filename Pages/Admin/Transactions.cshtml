@@ -8,7 +8,7 @@
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">
         <i class="fas fa-credit-card me-2"></i>
-        An·lisis de Transacciones
+        An√°lisis de Transacciones
     </h1>
     <div>
         <!-- ?? NUEVOS: Botones de Excel -->
@@ -24,7 +24,7 @@
                 </li>
                 <li>
                     <a class="dropdown-item" href="?handler=ExportTransactionsAnalysis">
-                        <i class="fas fa-chart-line me-2"></i>An·lisis de Rentabilidad
+                        <i class="fas fa-chart-line me-2"></i>An√°lisis de Rentabilidad
                     </a>
                 </li>
             </ul>
@@ -122,16 +122,16 @@
     </div>
 </div>
 
-<!-- An·lisis de Ganancias -->
+<!-- An√°lisis de Ganancias -->
 <div class="row mb-4">
     <div class="col-xl-12">
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                <h6 class="m-0 font-weight-bold text-primary">?? An·lisis de Rentabilidad</h6>
+                <h6 class="m-0 font-weight-bold text-primary">An√°lisis de Rentabilidad</h6>
                 <div class="card-header-info">
                     <small class="text-muted">
                         <i class="fas fa-info-circle me-1"></i>
-                        Excel incluye an·lisis completo por mÈtodo de pago, estado y estadÌsticas temporales
+                        Excel incluye an√°lisis completo por m√©todo de pago, estado y estad√≠sticas temporales
                     </small>
                 </div>
             </div>
@@ -140,19 +140,19 @@
                     <div class="col-md-4">
                         <div class="text-center">
                             <h4 class="text-success" id="totalVentas">@Model.TotalVentas.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("es-CO"))</h4>
-                            <p class="mb-0">?? Ingresos por Ventas</p>
+                            <p class="mb-0">Ingresos por Ventas</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="text-center">
                             <h4 class="text-warning" id="costoReposicion">@Model.CostoEstimadoReposicion.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("es-CO"))</h4>
-                            <p class="mb-0">?? Costo de ReposiciÛn</p>
+                            <p class="mb-0">Costo de Reposici√≥n</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="text-center">
                             <h4 class="text-info" id="gananciaNeta">@Model.GananciaNeta.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("es-CO"))</h4>
-                            <p class="mb-0">?? Ganancia Neta</p>
+                            <p class="mb-0">Ganancia Neta</p>
                         </div>
                     </div>
                 </div>
@@ -171,17 +171,17 @@
 <!-- Lista de Transacciones -->
 <div class="card shadow">
     <div class="card-header py-3 d-flex justify-content-between align-items-center">
-        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-credit-card me-2"></i>⁄ltimas Transacciones</h6>
-        <input id="search" class="form-control form-control-sm" placeholder="Buscar por ID o mÈtodo" style="max-width:280px" />
+        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-credit-card me-2"></i>√öltimas Transacciones</h6>
+        <input id="search" class="form-control form-control-sm" placeholder="Buscar por ID o m√©todo" style="max-width:280px" />
     </div>
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-bordered" id="transactionsTable">
                 <thead class="table-light">
                     <tr>
-                        <th>ID TransacciÛn</th>
+                        <th>ID Transacci√≥n</th>
                         <th>Fecha</th>
-                        <th>MÈtodo</th>
+                        <th>M√©todo</th>
                         <th>Monto</th>
                         <th>Estado</th>
                         <th>Acciones</th>
@@ -244,9 +244,9 @@ $(document).ready(function() {
     });
     
     // Los valores de rentabilidad ya se renderizan desde el servidor
-    console.log('P·gina de transacciones cargada correctamente');
+    console.log('P√°gina de transacciones cargada correctamente');
 
-    // ?? NUEVO: Toast notifications para exportaciÛn
+    // ?? NUEVO: Toast notifications para exportaci√≥n
     @if (TempData["SuccessMessage"] != null && TempData["SuccessMessage"].ToString().Contains("exportar"))
     {
         <text>
@@ -256,12 +256,12 @@ $(document).ready(function() {
 });
 
 function verDetalles(transactionId) {
-    // FunciÛn para ver detalles de transacciÛn
-    alert(`Ver detalles de transacciÛn: ${transactionId}`);
-    // AquÌ podrÌas abrir un modal o redirigir a una p·gina de detalles
+    // Funci√≥n para ver detalles de transacci√≥n
+    alert(`Ver detalles de transacci√≥n: ${transactionId}`);
+    // Aqu√≠ podr√≠as abrir un modal o redirigir a una p√°gina de detalles
 }
 
-// B˙squeda personalizada
+// B√∫squeda personalizada
 document.getElementById('search').addEventListener('keyup', function() {
     $('#transactionsTable').DataTable().search(this.value).draw();
 });

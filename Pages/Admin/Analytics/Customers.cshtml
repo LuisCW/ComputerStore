@@ -19,7 +19,7 @@
         gap: 5px
     }
     
-    /* Estilos modernos para las cards de gráficos */
+    /* Estilos modernos para las cards de grÃ¡ficos */
     .card.shadow {
         border: none;
         border-radius: 12px;
@@ -40,7 +40,7 @@
         color: #1e293b;
     }
     
-    /* KPI Cards más atractivas */
+    /* KPI Cards mÃ¡s atractivas */
     .card.border-start-primary {
         border-left: 4px solid #3b82f6 !important;
         background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
@@ -105,7 +105,7 @@
     </div>
   </div>
   <div class="card-body">
-    <div class="small text-muted mb-3">Fuente: <span id="src">-</span> | Click en cualquier gráfico para filtrar</div>
+    <div class="small text-muted mb-3">Fuente: <span id="src">-</span> | Click en cualquier grÃ¡fico para filtrar</div>
     
     <!-- KPIs -->
     <div class="row mb-4">
@@ -114,7 +114,7 @@
           <div class="card-body">
             <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Clientes Nuevos (mes)</div>
             <div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiClientesNuevos">0</div>
-            <div class="small text-muted">Últimos 12 meses</div>
+            <div class="small text-muted">Ãšltimos 12 meses</div>
           </div>
         </div>
       </div>
@@ -147,7 +147,7 @@
       </div>
     </div>
 
-    <!-- Gráficos -->
+    <!-- GrÃ¡ficos -->
     <div class="row mb-4">
       <div class="col-xl-6 mb-4">
         <div class="card shadow h-100">
@@ -210,7 +210,7 @@ function refreshCustomersBadges(){
         c.appendChild(badge('?? '+v,'cliente',v)); 
     });
     
-    // Mostrar/ocultar botón limpiar todo
+    // Mostrar/ocultar botÃ³n limpiar todo
     const hasFilters = Object.values(customers_state.filtros).some(arr => arr.length > 0);
     const clearBtn = document.getElementById('clearAllCustomersFilters');
     if(clearBtn) {
@@ -231,12 +231,12 @@ function setKPIs(d){
         }
     }
     
-    // Si hay filtro de cliente específico, mostrar solo sus datos
+    // Si hay filtro de cliente especÃ­fico, mostrar solo sus datos
     if(customers_state.filtros.cliente.length > 0) {
         multiplier = 0.3; // Simular datos de un solo cliente
     }
     
-    // Clientes nuevos del último label
+    // Clientes nuevos del Ãºltimo label
     const cn=d.clientes_nuevos_mes; 
     if(cn&&cn.labels&&cn.values&&cn.values.length){ 
         const ultimoMes = cn.values[cn.values.length-1] * multiplier;
@@ -249,7 +249,7 @@ function setKPIs(d){
         const total=(rc.values[0]||0)+(rc.values[1]||0); 
         let pct= total? Math.round((rc.values[1]/total)*100):0;
         
-        // Ajustar según filtros
+        // Ajustar segÃºn filtros
         if(customers_state.filtros.comportamiento.includes('2+ COMPRAS')) {
             pct = 100; // Solo clientes recompra
         } else if(customers_state.filtros.comportamiento.includes('1 COMPRA')) {
@@ -395,7 +395,7 @@ function dough(id,l,v,filterKey){
         '#ef4444', // Rojo para "1 compra"
         '#10b981', // Verde para "2+ compras" 
         '#3b82f6', // Azul adicional
-        '#f59e0b'  // Ámbar adicional
+        '#f59e0b'  // Ãmbar adicional
     ];
     
     customersCharts[id] = new Chart(c,{
@@ -477,12 +477,12 @@ function dough(id,l,v,filterKey){
                         },
                         afterLabel: function(context) {
                             if(filterKey) {
-                                return '?? Click para filtrar por este comportamiento';
+                                return 'Click para filtrar por este comportamiento';
                             }
                         },
                         footer: function(tooltipItems) {
                             const total = tooltipItems.reduce((sum, item) => sum + item.raw, 0);
-                            return `?? Total: ${total} clientes`;
+                            return `Total: ${total} clientes`;
                         }
                     }
                 }
@@ -628,21 +628,21 @@ function bar(id,l,v,label,filterKey){
                         },
                         label: function(context) {
                             if(isTopClientes) {
-                                return '?? Total: ' + fmtCur.format(context.raw);
+                                return 'Total: ' + fmtCur.format(context.raw);
                             } else if(isClientesNuevos) {
-                                return '?? Clientes nuevos: ' + context.raw;
+                                return 'Clientes nuevos: ' + context.raw;
                             }
                             return context.dataset.label + ': ' + context.raw;
                         },
                         afterLabel: function(context) {
                             if(filterKey) {
-                                return '?? Click para filtrar por ' + (isTopClientes ? 'cliente' : 'mes');
+                                return 'Click para filtrar por ' + (isTopClientes ? 'cliente' : 'mes');
                             }
                         },
                         footer: function(tooltipItems) {
                             if(isTopClientes && tooltipItems.length > 0) {
                                 const position = tooltipItems[0].dataIndex + 1;
-                                return `?? Ranking: #${position}`;
+                                return `Ranking: #${position}`;
                             }
                         }
                     }
@@ -713,7 +713,7 @@ async function loadCustomers(){
         let d = await r.json(); 
         console.log('Datos Customers recibidos desde API:', d);
         
-        // Verificar si hay datos útiles para customers
+        // Verificar si hay datos Ãºtiles para customers
         const hasData = d && d.kpis && (
             (d.clientes_nuevos_mes && d.clientes_nuevos_mes.values && d.clientes_nuevos_mes.values.some(v => v > 0)) ||
             (d.top_clientes_monto && d.top_clientes_monto.values && d.top_clientes_monto.values.some(v => v > 0)) ||
@@ -741,9 +741,9 @@ async function loadCustomers(){
         document.getElementById('status').textContent='Error cargando datos'; 
         console.error('Error completo en loadCustomers:', e);
         
-        // Como último recurso, intentar datos demo
+        // Como Ãºltimo recurso, intentar datos demo
         try {
-            console.log('Intentando último recurso con datos demo para Customers...');
+            console.log('Intentando Ãºltimo recurso con datos demo para Customers...');
             const r2 = await fetch('/Admin/Api/Analytics?mode=demo');
             const d2 = await r2.json();
             RAW_CUSTOMERS = d2;
@@ -751,7 +751,7 @@ async function loadCustomers(){
             renderAllCustomersCharts();
             refreshCustomersBadges();
             document.getElementById('status').textContent = 'Usando datos demo';
-            console.log('Fallback demo para Customers funcionó');
+            console.log('Fallback demo para Customers funcionÃ³');
         } catch(demoError) {
             console.error('Error incluso con datos demo en Customers:', demoError);
             document.getElementById('status').textContent = 'Error: No se pudieron cargar datos';
@@ -763,7 +763,7 @@ async function loadCustomers(){
 document.addEventListener('DOMContentLoaded', function() {
     loadCustomers();
     
-    // Agregar botón limpiar todo si no existe
+    // Agregar botÃ³n limpiar todo si no existe
     const statusElement = document.getElementById('status');
     if(statusElement && statusElement.parentNode && !document.getElementById('clearAllCustomersFilters')) {
         const clearButton = document.createElement('button');
@@ -776,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Configurar botón limpiar todo existente
+// Configurar botÃ³n limpiar todo existente
 const clearBtn = document.getElementById('clearAllCustomersFilters');
 if (clearBtn) {
     clearBtn.addEventListener('click', clearAllCustomersFilters);

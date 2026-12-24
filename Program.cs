@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Globalization;
 using Microsoft.AspNetCore.Identity;
@@ -8,6 +8,7 @@ using ComputerStore.Data;
 using ComputerStore.Middleware;
 using ComputerStore.Models;
 using ComputerStore.Services;
+using ComputerStore.Services.Assistant;
 
 Log.Logger = new LoggerConfiguration()
  .WriteTo.Console()
@@ -187,6 +188,13 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
+    options.AccessDeniedPath = "/Account/Login";
+});
+
 // 🛒 CRÍTICO: CONFIGURAR SESIONES PARA EL CARRITO
 builder.Services.AddDistributedMemoryCache(); // ✅ Usa memoria en lugar de Redis
 builder.Services.AddSession(options =>
@@ -194,7 +202,7 @@ builder.Services.AddSession(options =>
     options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.None;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.Name = ".ComputerStore.Session";
 });
@@ -206,12 +214,8 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeAreaPage("Identity", "/Account/Logout");
 });
 
-// Configurar caché de memoria con límites
-builder.Services.AddMemoryCache(options =>
-{
-    options.SizeLimit = 100; // Límite de 100 entradas en caché
-    options.CompactionPercentage = 0.25; // Liberar 25% cuando se alcance el límite
-});
+// Sin SizeLimit: con él, toda entrada que no declare tamaño lanza una excepción.
+builder.Services.AddMemoryCache();
 Console.WriteLine("💾 Caché de memoria configurado para optimizar consultas");
 
 // Agregar compresión de respuesta en Program.cs
@@ -262,6 +266,9 @@ builder.Services.AddHttpClient();
 // Registrar el servicio JsonExportService
 builder.Services.AddScoped<JsonExportService>();
 
+// Catálogo de la tienda, asistente de compra y su API
+builder.Services.AddStoreAssistant(builder.Configuration);
+
 Log.Logger = new LoggerConfiguration()
  .WriteTo.Console()
  .CreateLogger();
@@ -297,11 +304,13 @@ app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 // Tracking de tráfico (después de auth para capturar UserId)
 app.UseTrafficTracking();
 
 app.MapRazorPages();
+app.MapStoreApi();
 
 // 🔧 INICIALIZAR BASE DE DATOS Y CONFIGURAR ZONA HORARIA
 using (var scope = app.Services.CreateScope())
@@ -371,6 +380,15 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+// "dotnet run -- sync-catalog" actualiza productos, precios y fotos desde Data/Catalog/catalog.json y termina.
+if (args.Contains("sync-catalog"))
+{
+    using var scope = app.Services.CreateScope();
+    var (creados, actualizados) = await scope.ServiceProvider.GetRequiredService<CatalogSyncService>().SyncAsync();
+    Console.WriteLine($"Catálogo sincronizado: {creados} productos creados, {actualizados} actualizados");
+    return;
+}
+
 // Generar el archivo JSON al iniciar la aplicación
 using (var scope = app.Services.CreateScope())
 {
@@ -383,7 +401,6 @@ Console.WriteLine("🚀 Aplicación iniciada correctamente");
 Console.WriteLine($"🌐 URLs disponibles:");
 Console.WriteLine($"   - https://localhost:7108");
 Console.WriteLine($"   - http://localhost:5108");
-Console.WriteLine($"👤 Credenciales Admin: Admin / E_commerce123$");
 Console.WriteLine("🛒 Carrito de compras configurado y funcionando");
 Console.WriteLine("📊 Excel: Configuración automática habilitada");
 Console.WriteLine("⚡ Optimizaciones de rendimiento: Paginación BD + Caché habilitado");
@@ -414,4 +431,3 @@ static string ConvertPostgreSqlUriToConnectionString(string uri)
     }
 }
 
-//CwJ4jyBHT2FBX_x

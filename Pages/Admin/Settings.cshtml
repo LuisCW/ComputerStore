@@ -1,14 +1,14 @@
 @page
 @model ComputerStore.Pages.Admin.SettingsModel
 @{
-    ViewData["Title"] = "Configuración del Sistema";
+    ViewData["Title"] = "ConfiguraciÃ³n del Sistema";
     Layout = "_AdminLayout";
 }
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">
         <i class="fas fa-cogs me-2"></i>
-        Configuración del Sistema
+        ConfiguraciÃ³n del Sistema
     </h1>
     <div>
         <a href="/Admin/Dashboard" class="btn btn-secondary btn-sm shadow-sm">
@@ -45,7 +45,7 @@
     </div>
 }
 
-<!-- Estadísticas del Sistema -->
+<!-- EstadÃ­sticas del Sistema -->
 <div class="row mb-4">
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-primary shadow h-100 py-2">
@@ -112,15 +112,15 @@
     </div>
 </div>
 
-<!-- Formulario de Configuración -->
+<!-- Formulario de ConfiguraciÃ³n -->
 <form method="post">
     <div class="row">
-        <!-- Configuración General -->
+        <!-- ConfiguraciÃ³n General -->
         <div class="col-xl-6 mb-4">
             <div class="card shadow h-100">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-primary">
-                        <i class="fas fa-globe me-2"></i>Configuración General
+                        <i class="fas fa-globe me-2"></i>ConfiguraciÃ³n General
                     </h6>
                 </div>
                 <div class="card-body">
@@ -151,12 +151,12 @@
             </div>
         </div>
 
-        <!-- Configuración de PayU -->
+        <!-- ConfiguraciÃ³n de PayU -->
         <div class="col-xl-6 mb-4">
             <div class="card shadow h-100">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-success">
-                        <i class="fas fa-credit-card me-2"></i>Configuración PayU
+                        <i class="fas fa-credit-card me-2"></i>ConfiguraciÃ³n PayU
                     </h6>
                 </div>
                 <div class="card-body">
@@ -184,18 +184,18 @@
                     </div>
 
                     <button type="submit" asp-page-handler="TestPayU" class="btn btn-outline-success btn-sm">
-                        <i class="fas fa-plug me-1"></i>Probar Conexión
+                        <i class="fas fa-plug me-1"></i>Probar ConexiÃ³n
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Configuración de Envíos -->
+        <!-- ConfiguraciÃ³n de EnvÃ­os -->
         <div class="col-xl-6 mb-4">
             <div class="card shadow h-100">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-info">
-                        <i class="fas fa-shipping-fast me-2"></i>Configuración de Envíos
+                        <i class="fas fa-shipping-fast me-2"></i>ConfiguraciÃ³n de EnvÃ­os
                     </h6>
                 </div>
                 <div class="card-body">
@@ -206,7 +206,7 @@
                             <input asp-for="Settings.EnvioGratis" type="number" step="1000" class="form-control" />
                         </div>
                         <span asp-validation-for="Settings.EnvioGratis" class="text-danger"></span>
-                        <small class="text-muted">Monto mínimo para envío gratis</small>
+                        <small class="text-muted">Monto mÃ­nimo para envÃ­o gratis</small>
                     </div>
 
                     <div class="form-group mb-3">
@@ -216,18 +216,18 @@
                             <input asp-for="Settings.CostoEnvioBase" type="number" step="1000" class="form-control" />
                         </div>
                         <span asp-validation-for="Settings.CostoEnvioBase" class="text-danger"></span>
-                        <small class="text-muted">Costo base de envío para pedidos menores</small>
+                        <small class="text-muted">Costo base de envÃ­o para pedidos menores</small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Configuración de Inventario -->
+        <!-- ConfiguraciÃ³n de Inventario -->
         <div class="col-xl-6 mb-4">
             <div class="card shadow h-100">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-warning">
-                        <i class="fas fa-warehouse me-2"></i>Configuración de Inventario
+                        <i class="fas fa-warehouse me-2"></i>ConfiguraciÃ³n de Inventario
                     </h6>
                 </div>
                 <div class="card-body">
@@ -235,7 +235,7 @@
                         <label asp-for="Settings.StockMinimoGlobal" class="form-label"></label>
                         <input asp-for="Settings.StockMinimoGlobal" type="number" min="0" class="form-control" />
                         <span asp-validation-for="Settings.StockMinimoGlobal" class="text-danger"></span>
-                        <small class="text-muted">Stock mínimo por defecto para nuevos productos</small>
+                        <small class="text-muted">Stock mÃ­nimo por defecto para nuevos productos</small>
                     </div>
 
                     <div class="form-check mb-3">
@@ -247,19 +247,19 @@
             </div>
         </div>
 
-        <!-- Configuración de Notificaciones -->
+        <!-- ConfiguraciÃ³n de Notificaciones -->
         <div class="col-xl-6 mb-4">
             <div class="card shadow h-100">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-secondary">
-                        <i class="fas fa-bell me-2"></i>Configuración de Notificaciones
+                        <i class="fas fa-bell me-2"></i>ConfiguraciÃ³n de Notificaciones
                     </h6>
                 </div>
                 <div class="card-body">
                     <div class="form-check mb-3">
                         <input asp-for="Settings.EmailNotificaciones" class="form-check-input" type="checkbox" />
                         <label asp-for="Settings.EmailNotificaciones" class="form-check-label"></label>
-                        <small class="text-muted d-block">Enviar notificaciones por correo electrónico</small>
+                        <small class="text-muted d-block">Enviar notificaciones por correo electrÃ³nico</small>
                     </div>
 
                     <div class="form-check mb-3">
@@ -271,12 +271,12 @@
             </div>
         </div>
 
-        <!-- Configuración de Analytics -->
+        <!-- ConfiguraciÃ³n de Analytics -->
         <div class="col-xl-6 mb-4">
             <div class="card shadow h-100">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-dark">
-                        <i class="fas fa-chart-line me-2"></i>Configuración de Analytics
+                        <i class="fas fa-chart-line me-2"></i>ConfiguraciÃ³n de Analytics
                     </h6>
                 </div>
                 <div class="card-body">
@@ -290,14 +290,14 @@
                     <div class="form-check mb-3">
                         <input asp-for="Settings.AnalyticsEnabled" class="form-check-input" type="checkbox" />
                         <label asp-for="Settings.AnalyticsEnabled" class="form-check-label"></label>
-                        <small class="text-muted d-block">Habilitar recolección de datos de analytics</small>
+                        <small class="text-muted d-block">Habilitar recolecciÃ³n de datos de analytics</small>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Botones de Acción -->
+    <!-- Botones de AcciÃ³n -->
     <div class="row mb-4">
         <div class="col-12">
             <div class="card shadow">
@@ -310,16 +310,16 @@
                     <div class="row">
                         <div class="col-md-8">
                             <button type="submit" class="btn btn-primary me-2">
-                                <i class="fas fa-save me-1"></i>Guardar Configuración
+                                <i class="fas fa-save me-1"></i>Guardar ConfiguraciÃ³n
                             </button>
                             
                             <button type="submit" asp-page-handler="ClearCache" class="btn btn-outline-warning me-2" 
-                                    onclick="return confirm('¿Está seguro de que desea limpiar el cache?')">
+                                    onclick="return confirm('Â¿EstÃ¡ seguro de que desea limpiar el cache?')">
                                 <i class="fas fa-broom me-1"></i>Limpiar Cache
                             </button>
                             
                             <button type="submit" asp-page-handler="OptimizeDatabase" class="btn btn-outline-info me-2"
-                                    onclick="return confirm('¿Está seguro de que desea optimizar la base de datos?')">
+                                    onclick="return confirm('Â¿EstÃ¡ seguro de que desea optimizar la base de datos?')">
                                 <i class="fas fa-database me-1"></i>Optimizar BD
                             </button>
                         </div>
@@ -335,13 +335,13 @@
     </div>
 </form>
 
-<!-- Información del Sistema -->
+<!-- InformaciÃ³n del Sistema -->
 <div class="row">
     <div class="col-12">
         <div class="card shadow">
             <div class="card-header py-3">
                 <h6 class="m-0 font-weight-bold text-dark">
-                    <i class="fas fa-info-circle me-2"></i>Información del Sistema
+                    <i class="fas fa-info-circle me-2"></i>InformaciÃ³n del Sistema
                 </h6>
             </div>
             <div class="card-body">
@@ -349,7 +349,7 @@
                     <div class="col-md-6">
                         <table class="table table-sm table-borderless">
                             <tr>
-                                <td><strong>Versión de .NET:</strong></td>
+                                <td><strong>VersiÃ³n de .NET:</strong></td>
                                 <td>.NET 8.0</td>
                             </tr>
                             <tr>
@@ -369,7 +369,7 @@
                                 <td>Kestrel</td>
                             </tr>
                             <tr>
-                                <td><strong>Última actualización:</strong></td>
+                                <td><strong>Ãšltima actualizaciÃ³n:</strong></td>
                                 <td>@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</td>
                             </tr>
                             <tr>
@@ -400,11 +400,11 @@
                 });
             });
 
-            // Confirmación antes de salir si hay cambios
+            // ConfirmaciÃ³n antes de salir si hay cambios
             window.addEventListener('beforeunload', function(e) {
                 if (document.title.includes('*')) {
                     e.preventDefault();
-                    e.returnValue = '¿Está seguro de que desea salir sin guardar los cambios?';
+                    e.returnValue = 'Â¿EstÃ¡ seguro de que desea salir sin guardar los cambios?';
                     return e.returnValue;
                 }
             });

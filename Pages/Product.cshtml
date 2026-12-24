@@ -1,0 +1,67 @@
+@page "{id:int}"
+@using ComputerStore.Services
+@using ComputerStore.Services.Assistant
+@model ComputerStore.Pages.ProductModel
+@{
+    var p = Model.Producto;
+    ViewData["Title"] = p.Name;
+    ViewData["Description"] = p.Description;
+    ViewData["Category"] = p.Category;
+    var disponible = CatalogQueryService.IsAvailable(p);
+}
+<div class="wrap">
+    <div class="detail">
+        <partial name="_ProductPhoto" model="p" />
+        <div>
+            <a href="/Products?category=@Uri.EscapeDataString(p.Category)">@p.Category</a>
+            <h1 class="mt-1">@p.Name</h1>
+            <div>
+                <span class="tag">@AssistantEngine.Money(p.Price)</span>
+                @if (p.OriginalPrice > p.Price)
+                {
+                    <del class="text-muted ms-2">@AssistantEngine.Money(p.OriginalPrice.Value)</del>
+                }
+            </div>
+            <p>@p.Description</p>
+            @if (disponible)
+            {
+                <p class="stock">@(p.Stock <= 3 ? $"Quedan {p.Stock}" : "Disponible")</p>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button type="button" class="btn btn-primary btn-lg" data-add="@p.Id">Agregar al carrito</button>
+                    <a class="btn btn-outline-primary btn-lg" href="https://wa.me/573237684390?text=@Uri.EscapeDataString($"Hola, me interesa: {p.Name}")" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+                </div>
+            }
+            else
+            {
+                <p class="soldout">Agotado por ahora</p>
+            }
+            <h2 class="h5 mt-4">Ficha técnica</h2>
+            <table class="specs">
+                <tbody>
+                    <tr><th scope="row">Marca</th><td>@p.Brand</td></tr>
+                    @foreach (var d in p.Details.Where(d => !string.IsNullOrWhiteSpace(d.Value)))
+                    {
+                        <tr><th scope="row">@d.Key</th><td>@d.Value</td></tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(p.Color))
+                    {
+                        <tr><th scope="row">Color</th><td>@p.Color</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.Similares.Count > 0)
+    {
+        <section class="sec">
+            <div class="sec-head"><h2>También te puede servir</h2></div>
+            <div class="grid">
+                @foreach (var s in Model.Similares)
+                {
+                    <partial name="_ProductCard" model="s" />
+                }
+            </div>
+        </section>
+    }
+</div>

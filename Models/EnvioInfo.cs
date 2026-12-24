@@ -7,14 +7,14 @@ namespace ComputerStore.Models
         public long OrderId { get; set; }
         public string TransactionId { get; set; } = string.Empty;
         public string NumeroGuia { get; set; } = string.Empty;
-        public string UserId { get; set; } = string.Empty; // ? CR蚑ICO: ID del usuario propietario del env韔
+        public string UserId { get; set; } = string.Empty; // ? CR脥TICO: ID del usuario propietario del env铆o
         public string NombreProducto { get; set; } = string.Empty; // Nombre del producto principal
-        public decimal PrecioTotal { get; set; } // Precio total del env韔
+        public decimal PrecioTotal { get; set; } // Precio total del env铆o
         public string Estado { get; set; } = "PREPARANDO";
         public string Transportadora { get; set; } = "Servientrega";
-        public string DireccionEnvio { get; set; } = string.Empty; // Direcci髇 como string simple
-        public DireccionEnvio? DireccionOrigen { get; set; } // Direcci髇 estructurada de origen
-        public DireccionEnvio? DireccionDestino { get; set; } // Direcci髇 estructurada de destino
+        public string DireccionEnvio { get; set; } = string.Empty; // Direcci贸n como string simple
+        public DireccionEnvio? DireccionOrigen { get; set; } // Direcci贸n estructurada de origen
+        public DireccionEnvio? DireccionDestino { get; set; } // Direcci贸n estructurada de destino
         public decimal PesoKg { get; set; } = 2.5m; // Peso del paquete
         
         // ? MEJORA: Fechas del seguimiento con zona horaria correcta (Colombia GMT-5)
@@ -36,9 +36,9 @@ namespace ComputerStore.Models
         {
             "PREPARANDO" => "?? Preparando",
             "RECOLECTADO" => "?? Recolectado",
-            "EN_TRANSITO_ORIGEN" => "?? En tr醤sito desde origen",
-            "EN_CENTRO_DISTRIBUCION" => "?? En centro de distribuci髇",
-            "EN_TRANSITO_DESTINO" => "?? En tr醤sito a destino",
+            "EN_TRANSITO_ORIGEN" => "?? En tr谩nsito desde origen",
+            "EN_CENTRO_DISTRIBUCION" => "?? En centro de distribuci贸n",
+            "EN_TRANSITO_DESTINO" => "?? En tr谩nsito a destino",
             "EN_RUTA_ENTREGA" => "?? En ruta de entrega",
             "ENTREGADO" => "? Entregado",
             _ => Estado
@@ -47,7 +47,7 @@ namespace ComputerStore.Models
         public string FechaCreacionFormateada => FechaCreacion.ToString("dd/MM/yyyy HH:mm");
         public string FechaEstimadaEntregaFormateada => FechaEstimadaEntrega.ToString("dd/MM/yyyy");
         
-        // ? SEGURIDAD: Verificar si el env韔 pertenece al usuario especificado
+        // ? SEGURIDAD: Verificar si el env铆o pertenece al usuario especificado
         public bool PerteneceAUsuario(string userId) => !string.IsNullOrEmpty(UserId) && UserId == userId;
         
         // ? UTILIDAD: Obtener color del estado para UI
@@ -85,7 +85,7 @@ namespace ComputerStore.Models
         public string? Complemento { get; set; }
         public string? Barrio { get; set; }
         
-        // ? MEJORA: Direcci髇 completa formateada
+        // ? MEJORA: Direcci贸n completa formateada
         public string DireccionCompleta
         {
             get

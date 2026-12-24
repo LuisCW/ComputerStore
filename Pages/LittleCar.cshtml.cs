@@ -7,12 +7,13 @@ using System.Threading.Tasks;
 using System.Globalization;
 using ComputerStore.Models;
 using ComputerStore.Services;
+using ComputerStore.Services.Assistant;
 using System.Text.Json.Serialization;
 using System.Text.Json;
 
 namespace ComputerStore.Pages
 {
-    // [Authorize] // Se quita para permitir ver el carrito sin iniciar sesi髇
+    // [Authorize] // Se quita para permitir ver el carrito sin iniciar sesi贸n
     public class LittleCarModel : PageModel
     {
         private readonly LittleCarService _carritoService;
@@ -25,7 +26,7 @@ namespace ComputerStore.Pages
         [BindProperty]
         public string MetodoPago { get; set; }
 
-        // Propiedades para Tarjeta de Cr閐ito
+        // Propiedades para Tarjeta de Cr茅dito
         [BindProperty]
         public string NumeroTarjeta { get; set; }
         [BindProperty]
@@ -64,7 +65,7 @@ namespace ComputerStore.Pages
             {
                 _logger.LogInformation("=== INICIANDO CARGA DE CARRITO ===");
                 
-                // Cargar carrito desde sesi髇 (funciona con o sin sesi髇 iniciada)
+                // Cargar carrito desde sesi贸n (funciona con o sin sesi贸n iniciada)
                 ProductosCarrito = _carritoService.ObtenerCarrito();
                 Total = _carritoService.ObtenerTotal();
                 
@@ -88,7 +89,7 @@ namespace ComputerStore.Pages
                 // Validar integridad del carrito
                 if (!_carritoService.ValidarCarrito())
                 {
-                    _logger.LogWarning("Carrito inv醠ido detectado, recargando...");
+                    _logger.LogWarning("Carrito inv谩lido detectado, recargando...");
                     ProductosCarrito = _carritoService.ObtenerCarrito();
                     Total = _carritoService.ObtenerTotal();
                 }
@@ -97,7 +98,7 @@ namespace ComputerStore.Pages
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error cr韙ico al cargar el carrito");
+                _logger.LogError(ex, "Error cr铆tico al cargar el carrito");
                 ProductosCarrito = new List<Products>();
                 Total = 0;
             }
@@ -105,14 +106,14 @@ namespace ComputerStore.Pages
 
         public JsonResult OnPostEliminarProducto(int id)
         {
-            // Permitir eliminar con o sin autenticaci髇, ya que el carrito es por sesi髇
+            // Permitir eliminar con o sin autenticaci贸n, ya que el carrito es por sesi贸n
             int nuevoConteo = _carritoService.EliminarDelCarrito(id);
-            return new JsonResult(new { success = true, cartCount = nuevoConteo });
+            return new JsonResult(new { success = true, cartCount = nuevoConteo, total = AssistantEngine.Money(_carritoService.ObtenerTotal()) });
         }
 
         public JsonResult OnPostVaciarCarrito()
         {
-            // Permitir vaciar con o sin autenticaci髇
+            // Permitir vaciar con o sin autenticaci贸n
             _carritoService.VaciarCarrito();
             return new JsonResult(new { success = true, cartCount = 0 });
         }
@@ -121,11 +122,11 @@ namespace ComputerStore.Pages
         {
             try
             {
-                // Requerir inicio de sesi髇 para proceder al pago
+                // Requerir inicio de sesi贸n para proceder al pago
                 if (!User.Identity.IsAuthenticated)
                 {
                     var returnUrl = Url.Page("/LittleCar");
-                    return Redirect($"/Identity/Account/Login?returnUrl={Uri.EscapeDataString(returnUrl)}");
+                    return Redirect($"/Account/Login?returnUrl={Uri.EscapeDataString(returnUrl)}");
                 }
 
                 var total = _carritoService.ObtenerTotal();
@@ -165,7 +166,7 @@ namespace ComputerStore.Pages
                         return Page();
                     }
 
-                    // Construir los par醡etros de redirecci髇
+                    // Construir los par谩metros de redirecci贸n
                     var redirectParams = new
                     {
                         transactionState = payUResponse.TransactionResponse.State,
@@ -181,7 +182,7 @@ namespace ComputerStore.Pages
         : null
                     };
 
-                    // Manejar redirecci髇 para m閠odos de pago espec韋icos
+                    // Manejar redirecci贸n para m茅todos de pago espec铆ficos
                     switch (MetodoPago)
                     {
                         case "PSE" when payUResponse.TransactionResponse.State.Equals("PENDING", StringComparison.OrdinalIgnoreCase):
@@ -190,12 +191,12 @@ namespace ComputerStore.Pages
                                 : RedirectToPage("/ConfirmacionPago", redirectParams);
 
                         case "NEQUI" when payUResponse.TransactionResponse.State.Equals("PENDING", StringComparison.OrdinalIgnoreCase):
-                            // Agregar l骻ica espec韋ica para Nequi si es necesario
+                            // Agregar l贸gica espec铆fica para Nequi si es necesario
                             return RedirectToPage("/ConfirmacionPago", redirectParams);
 
                         case "EFECTY" when payUResponse.TransactionResponse.State.Equals("PENDING", StringComparison.OrdinalIgnoreCase):
-                            // Agregar l骻ica espec韋ica para Efecty si es necesario
-                            // Puede incluir la generaci髇 de c骴igo de pago o redirecci髇
+                            // Agregar l贸gica espec铆fica para Efecty si es necesario
+                            // Puede incluir la generaci贸n de c贸digo de pago o redirecci贸n
                             return RedirectToPage("/ConfirmacionPago", redirectParams);
                     }
 
@@ -205,7 +206,7 @@ namespace ComputerStore.Pages
                         _carritoService.VaciarCarrito();
                     }
 
-                    // Redireccionar a la p醙ina de confirmaci髇
+                    // Redireccionar a la p谩gina de confirmaci贸n
                     return RedirectToPage("/ConfirmacionPago", redirectParams);
                 }
                 catch (JsonException ex)
@@ -253,8 +254,8 @@ namespace ComputerStore.Pages
 
                 if (respuesta?.TransactionResponse == null)
                 {
-                    _logger.LogError("Respuesta de PayU inv醠ida o nula");
-                    throw new Exception("Respuesta de PayU inv醠ida");
+                    _logger.LogError("Respuesta de PayU inv谩lida o nula");
+                    throw new Exception("Respuesta de PayU inv谩lida");
                 }
 
                 return new RespuestaPago

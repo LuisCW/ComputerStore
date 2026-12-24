@@ -71,9 +71,9 @@
         var originalBtnText = $submitBtn.html();
         $submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Procesando...');
         $.ajax({ url: $form.attr('action'), type: $form.attr('method') || 'POST', data: $form.serialize(), success: function(response) {
-            if (response && response.success) { showAlert('success', response.message || 'Operación completada exitosamente'); if (response.redirect) { window.location.href = response.redirect; } }
+            if (response && response.success) { showAlert('success', response.message || 'OperaciÃ³n completada exitosamente'); if (response.redirect) { window.location.href = response.redirect; } }
             else { showAlert('danger', (response && response.message) || 'Error al procesar la solicitud'); }
-        }, error: function() { showAlert('danger', 'Error de conexión. Por favor intente nuevamente.'); }, complete: function() { $submitBtn.prop('disabled', false).html(originalBtnText); } });
+        }, error: function() { showAlert('danger', 'Error de conexiÃ³n. Por favor intente nuevamente.'); }, complete: function() { $submitBtn.prop('disabled', false).html(originalBtnText); } });
     });
 
     function showAlert(type, message) {
@@ -83,7 +83,7 @@
         setTimeout(function() { $('.alert').first().fadeOut('slow'); }, 5000);
     }
 
-    $('.delete-confirm').on('click', function(e) { e.preventDefault(); var $this = $(this); var message = $this.data('message') || '¿Está seguro de que desea eliminar este elemento?'; if (confirm(message)) { if ($this.closest('form').length) { $this.closest('form').submit(); } else { window.location.href = $this.attr('href'); } } });
+    $('.delete-confirm').on('click', function(e) { e.preventDefault(); var $this = $(this); var message = $this.data('message') || 'Â¿EstÃ¡ seguro de que desea eliminar este elemento?'; if (confirm(message)) { if ($this.closest('form').length) { $this.closest('form').submit(); } else { window.location.href = $this.attr('href'); } } });
 
     window.AdminRealTime = { init: function() { this.updateStats(); setInterval(this.updateStats, 30000); }, updateStats: function() { $.get('/Admin/Api/Stats', function(data) { if (data) { $('.stat-ventas-hoy').text(data.ventasHoy); $('.stat-pedidos-hoy').text(data.pedidosHoy); $('.stat-envios-activos').text(data.enviosActivos); $('.stat-productos-bajo-stock').text(data.productosBajoStock); } }); } };
 

@@ -1,43 +1,43 @@
-#!/usr/bin/env pwsh
+Ôªø#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Optimiza la base de datos de Supabase agregando Ìndices para mejorar el rendimiento
+    Optimiza la base de datos de Supabase agregando √≠ndices para mejorar el rendimiento
 
 .DESCRIPTION
-    Este script agrega Ìndices optimizados a la base de datos de Supabase para:
-    - Acelerar las consultas de productos con paginaciÛn
-    - Mejorar el rendimiento de filtros por categorÌa, marca y color
-    - Optimizar b˙squedas y ordenamientos
+    Este script agrega √≠ndices optimizados a la base de datos de Supabase para:
+    - Acelerar las consultas de productos con paginaci√≥n
+    - Mejorar el rendimiento de filtros por categor√≠a, marca y color
+    - Optimizar b√∫squedas y ordenamientos
 #>
 
 Write-Host "=============================================" -ForegroundColor Cyan
-Write-Host "? OPTIMIZACI”N DE ÕNDICES EN SUPABASE" -ForegroundColor Cyan
+Write-Host "? OPTIMIZACI√ìN DE √çNDICES EN SUPABASE" -ForegroundColor Cyan
 Write-Host "=============================================" -ForegroundColor Cyan
 Write-Host ""
 
-# ConfiguraciÛn de Supabase
+# Configuraci√≥n de Supabase
 $supabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $supabasePort = "5432"
 $supabaseDb = "postgres"
 $supabaseUser = "postgres"
-$supabasePassword = "CwJ4jyBHT2FBX_x"
+$supabasePassword = $env:SUPABASE_DB_PASSWORD
 
-# Configurar variable de entorno para la contraseÒa
+# Configurar variable de entorno para la contrase√±a
 $env:PGPASSWORD = $supabasePassword
 
 Write-Host "?? Conectando a Supabase..." -ForegroundColor Yellow
 Write-Host "   Host: $supabaseHost" -ForegroundColor Gray
 Write-Host ""
 
-# Script SQL para crear Ìndices optimizados
+# Script SQL para crear √≠ndices optimizados
 $sqlScript = @"
 -- ============================================
--- OPTIMIZACI”N DE ÕNDICES PARA RENDIMIENTO
+-- OPTIMIZACI√ìN DE √çNDICES PARA RENDIMIENTO
 -- ============================================
 
--- Verificar y crear Ìndices para tabla Productos (solo si no existen)
+-- Verificar y crear √≠ndices para tabla Productos (solo si no existen)
 
--- 1. Õndice en Color (para filtros)
+-- 1. √çndice en Color (para filtros)
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -45,13 +45,13 @@ BEGIN
       WHERE tablename = 'Productos' AND indexname = 'IX_Productos_Color'
   ) THEN
         CREATE INDEX IX_Productos_Color ON "Productos" ("Color");
-        RAISE NOTICE '? Õndice IX_Productos_Color creado';
+        RAISE NOTICE '? √çndice IX_Productos_Color creado';
     ELSE
-        RAISE NOTICE '??  Õndice IX_Productos_Color ya existe';
+        RAISE NOTICE '??  √çndice IX_Productos_Color ya existe';
     END IF;
 END`$`$;
 
--- 2. Õndice en IsActive (para filtros de productos activos)
+-- 2. √çndice en IsActive (para filtros de productos activos)
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -59,13 +59,13 @@ BEGIN
      WHERE tablename = 'Productos' AND indexname = 'IX_Productos_IsActive'
     ) THEN
         CREATE INDEX IX_Productos_IsActive ON "Productos" ("IsActive");
-        RAISE NOTICE '? Õndice IX_Productos_IsActive creado';
+        RAISE NOTICE '? √çndice IX_Productos_IsActive creado';
     ELSE
-   RAISE NOTICE '??  Õndice IX_Productos_IsActive ya existe';
+   RAISE NOTICE '??  √çndice IX_Productos_IsActive ya existe';
     END IF;
 END`$`$;
 
--- 3. Õndice compuesto para GetAllProducts (IsActive + CreatedDate)
+-- 3. √çndice compuesto para GetAllProducts (IsActive + CreatedDate)
 DO `$`$
 BEGIN
   IF NOT EXISTS (
@@ -73,13 +73,13 @@ BEGIN
     WHERE tablename = 'Productos' AND indexname = 'IX_Productos_IsActive_CreatedDate'
     ) THEN
         CREATE INDEX IX_Productos_IsActive_CreatedDate ON "Productos" ("IsActive", "CreatedDate" DESC);
-      RAISE NOTICE '? Õndice IX_Productos_IsActive_CreatedDate creado';
+      RAISE NOTICE '? √çndice IX_Productos_IsActive_CreatedDate creado';
     ELSE
-        RAISE NOTICE '??  Õndice IX_Productos_IsActive_CreatedDate ya existe';
+        RAISE NOTICE '??  √çndice IX_Productos_IsActive_CreatedDate ya existe';
     END IF;
 END`$`$;
 
--- 4. Õndice compuesto para filtros por categorÌa (IsActive + Category)
+-- 4. √çndice compuesto para filtros por categor√≠a (IsActive + Category)
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -87,13 +87,13 @@ BEGIN
         WHERE tablename = 'Productos' AND indexname = 'IX_Productos_IsActive_Category'
     ) THEN
   CREATE INDEX IX_Productos_IsActive_Category ON "Productos" ("IsActive", "Category");
-        RAISE NOTICE '? Õndice IX_Productos_IsActive_Category creado';
+        RAISE NOTICE '? √çndice IX_Productos_IsActive_Category creado';
     ELSE
-        RAISE NOTICE '??  Õndice IX_Productos_IsActive_Category ya existe';
+        RAISE NOTICE '??  √çndice IX_Productos_IsActive_Category ya existe';
   END IF;
 END`$`$;
 
--- 5. Õndice compuesto para productos destacados (IsActive + Price)
+-- 5. √çndice compuesto para productos destacados (IsActive + Price)
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -101,13 +101,13 @@ BEGIN
         WHERE tablename = 'Productos' AND indexname = 'IX_Productos_IsActive_Price'
     ) THEN
         CREATE INDEX IX_Productos_IsActive_Price ON "Productos" ("IsActive", "Price" DESC);
-        RAISE NOTICE '? Õndice IX_Productos_IsActive_Price creado';
+        RAISE NOTICE '? √çndice IX_Productos_IsActive_Price creado';
     ELSE
-        RAISE NOTICE '??  Õndice IX_Productos_IsActive_Price ya existe';
+        RAISE NOTICE '??  √çndice IX_Productos_IsActive_Price ya existe';
     END IF;
 END`$`$;
 
--- 6. Õndice compuesto para m·s vendidos (IsActive + Stock)
+-- 6. √çndice compuesto para m√°s vendidos (IsActive + Stock)
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -115,13 +115,13 @@ BEGIN
         WHERE tablename = 'Productos' AND indexname = 'IX_Productos_IsActive_Stock'
     ) THEN
         CREATE INDEX IX_Productos_IsActive_Stock ON "Productos" ("IsActive", "Stock" DESC);
-   RAISE NOTICE '? Õndice IX_Productos_IsActive_Stock creado';
+   RAISE NOTICE '? √çndice IX_Productos_IsActive_Stock creado';
     ELSE
-        RAISE NOTICE '??  Õndice IX_Productos_IsActive_Stock ya existe';
+        RAISE NOTICE '??  √çndice IX_Productos_IsActive_Stock ya existe';
     END IF;
 END`$`$;
 
--- 7. Õndices de texto para b˙squedas (usando GIN para mejor rendimiento en b˙squedas LIKE)
+-- 7. √çndices de texto para b√∫squedas (usando GIN para mejor rendimiento en b√∫squedas LIKE)
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -129,23 +129,23 @@ BEGIN
         WHERE tablename = 'Productos' AND indexname = 'IX_Productos_Name_gin'
     ) THEN
         CREATE INDEX IX_Productos_Name_gin ON "Productos" USING gin ("Name" gin_trgm_ops);
-        RAISE NOTICE '? Õndice IX_Productos_Name_gin creado';
+        RAISE NOTICE '? √çndice IX_Productos_Name_gin creado';
     ELSE
- RAISE NOTICE '??  Õndice IX_Productos_Name_gin ya existe';
+ RAISE NOTICE '??  √çndice IX_Productos_Name_gin ya existe';
     END IF;
 EXCEPTION
     WHEN undefined_object THEN
-      RAISE NOTICE '??  ExtensiÛn pg_trgm no disponible, usando Ìndice B-tree est·ndar';
+      RAISE NOTICE '??  Extensi√≥n pg_trgm no disponible, usando √≠ndice B-tree est√°ndar';
   IF NOT EXISTS (
  SELECT 1 FROM pg_indexes 
         WHERE tablename = 'Productos' AND indexname = 'IX_Productos_Name_btree'
         ) THEN
    CREATE INDEX IX_Productos_Name_btree ON "Productos" ("Name");
-        RAISE NOTICE '? Õndice IX_Productos_Name_btree creado';
+        RAISE NOTICE '? √çndice IX_Productos_Name_btree creado';
         END IF;
 END`$`$;
 
--- 8. Õndice para b˙squedas en Description
+-- 8. √çndice para b√∫squedas en Description
 DO `$`$
 BEGIN
     IF NOT EXISTS (
@@ -153,19 +153,19 @@ BEGIN
         WHERE tablename = 'Productos' AND indexname = 'IX_Productos_Description_gin'
     ) THEN
       CREATE INDEX IX_Productos_Description_gin ON "Productos" USING gin ("Description" gin_trgm_ops);
-RAISE NOTICE '? Õndice IX_Productos_Description_gin creado';
+RAISE NOTICE '? √çndice IX_Productos_Description_gin creado';
     ELSE
-        RAISE NOTICE '??  Õndice IX_Productos_Description_gin ya existe';
+        RAISE NOTICE '??  √çndice IX_Productos_Description_gin ya existe';
     END IF;
 EXCEPTION
     WHEN undefined_object THEN
-        RAISE NOTICE '??  ExtensiÛn pg_trgm no disponible para Description';
+        RAISE NOTICE '??  Extensi√≥n pg_trgm no disponible para Description';
 END`$`$;
 
--- Analizar la tabla para actualizar estadÌsticas
+-- Analizar la tabla para actualizar estad√≠sticas
 ANALYZE "Productos";
 
--- Mostrar Ìndices creados
+-- Mostrar √≠ndices creados
 SELECT 
     schemaname,
 tablename,
@@ -175,7 +175,7 @@ FROM pg_indexes
 WHERE tablename = 'Productos'
 ORDER BY indexname;
 
-SELECT '? OptimizaciÛn completada - Total de Ìndices en Productos: ' || COUNT(*) 
+SELECT '? Optimizaci√≥n completada - Total de √≠ndices en Productos: ' || COUNT(*) 
 FROM pg_indexes 
 WHERE tablename = 'Productos';
 "@
@@ -201,13 +201,13 @@ try {
     
     Write-Host ""
     Write-Host "=============================================" -ForegroundColor Green
-    Write-Host "? OPTIMIZACI”N COMPLETADA EXITOSAMENTE" -ForegroundColor Green
+    Write-Host "? OPTIMIZACI√ìN COMPLETADA EXITOSAMENTE" -ForegroundColor Green
     Write-Host "=============================================" -ForegroundColor Green
     Write-Host ""
     Write-Host "?? Beneficios:" -ForegroundColor Cyan
-  Write-Host "   ? Las consultas de productos ser·n 5-10x m·s r·pidas" -ForegroundColor White
-    Write-Host "   ? La paginaciÛn ser· instant·nea" -ForegroundColor White
-    Write-Host "   ? Los filtros y b˙squedas ser·n mucho m·s r·pidos" -ForegroundColor White
+  Write-Host "   ? Las consultas de productos ser√°n 5-10x m√°s r√°pidas" -ForegroundColor White
+    Write-Host "   ? La paginaci√≥n ser√° instant√°nea" -ForegroundColor White
+    Write-Host "   ? Los filtros y b√∫squedas ser√°n mucho m√°s r√°pidos" -ForegroundColor White
     Write-Host "? Menor carga en Supabase" -ForegroundColor White
     Write-Host ""
 }
@@ -219,9 +219,9 @@ catch {
     Write-Host $_.Exception.Message -ForegroundColor Red
     Write-Host ""
     Write-Host "?? Posibles soluciones:" -ForegroundColor Yellow
-    Write-Host "   1. Verifica que PostgreSQL client (psql) estÈ instalado" -ForegroundColor White
+    Write-Host "   1. Verifica que PostgreSQL client (psql) est√© instalado" -ForegroundColor White
     Write-Host "2. Verifica las credenciales de Supabase" -ForegroundColor White
-    Write-Host "   3. Verifica la conexiÛn a internet" -ForegroundColor White
+    Write-Host "   3. Verifica la conexi√≥n a internet" -ForegroundColor White
     exit 1
 }
 finally {
@@ -234,6 +234,6 @@ finally {
     Remove-Item Env:\PGPASSWORD -ErrorAction SilentlyContinue
 }
 
-Write-Host "?? PrÛximo paso: Despliega la aplicaciÛn optimizada" -ForegroundColor Cyan
+Write-Host "?? Pr√≥ximo paso: Despliega la aplicaci√≥n optimizada" -ForegroundColor Cyan
 Write-Host "   Ejecuta: .\deploy-app.ps1" -ForegroundColor White
 Write-Host ""

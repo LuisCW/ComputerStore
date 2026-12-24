@@ -4,24 +4,24 @@ namespace ComputerStore.Services
 {
     public interface IProductService
     {
-        // MÈtodos para la p·gina principal
+        // M√©todos para la p√°gina principal
         Task<List<Products>> GetProductosDestacadosAsync();
         Task<List<Products>> GetNuevosLanzamientosAsync();
         Task<List<Products>> GetMasVendidosAsync();
         
-        // MÈtodos b·sicos CRUD
+        // M√©todos b√°sicos CRUD
         Task<List<Products>> GetAllProductsAsync();
         Task<Products?> GetProductByIdAsync(int id);
         Task<List<Products>> GetProductsByCategoryAsync(string category);
         Task<List<Products>> SearchProductsAsync(string searchTerm);
         
-        // MÈtodos para el admin
+        // M√©todos para el admin
         Task<Products> CreateProductAsync(Products product);
         Task<Products> UpdateProductAsync(Products product);
         Task<bool> DeleteProductAsync(Products product);
         Task<bool> DeleteProductAsync(int id);
         
-        // MÈtodos optimizados con paginaciÛn
+        // M√©todos optimizados con paginaci√≥n
         Task<(List<Products> Products, int TotalCount)> GetProductsPagedAsync(int pageNumber, int pageSize);
         Task<(List<Products> Products, int TotalCount)> GetProductsByCategoryPagedAsync(string category, int pageNumber, int pageSize);
         Task<(List<Products> Products, int TotalCount)> SearchProductsPagedAsync(string searchTerm, int pageNumber, int pageSize);

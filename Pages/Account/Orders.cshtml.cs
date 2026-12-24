@@ -71,10 +71,10 @@ namespace ComputerStore.Pages.Account
                     .ToListAsync();
                 Envios = enviosDb.Select(e => e.ToEnvioInfo()).ToList();
 
-                _logger.LogInformation("Cargados {PedidosCount} pedidos, {TransaccionesCount} transacciones y {EnviosCount} envíos para el usuario {UserId}",
+                _logger.LogInformation("Cargados {PedidosCount} pedidos, {TransaccionesCount} transacciones y {EnviosCount} envÃ­os para el usuario {UserId}",
                     Pedidos.Count, Transacciones.Count, Envios.Count, CurrentUser.Id);
 
-                // Sincronizar: si hay transacción APPROVED y pedido Pendiente, actualizar
+                // Sincronizar: si hay transacciÃ³n APPROVED y pedido Pendiente, actualizar
                 await SincronizarTransaccionesConPedidos();
             }
             catch (Exception ex)

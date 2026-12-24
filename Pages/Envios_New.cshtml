@@ -1,7 +1,7 @@
 @page
 @model ComputerStore.Pages.EnviosModel
 @{
-    ViewData["Title"] = "Seguimiento de EnvÌos";
+    ViewData["Title"] = "Seguimiento de Env√≠os";
 }
 
 <div class="container mt-4">
@@ -10,11 +10,11 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h1 class="mb-0">
                     <i class="fas fa-truck me-2 shipping-truck-icon"></i>
-                    Seguimiento de EnvÌos
+                    Seguimiento de Env√≠os
                 </h1>
                 <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#trackingModal">
                     <i class="fas fa-search me-2"></i>
-                    Rastrear EnvÌo
+                    Rastrear Env√≠o
                 </button>
             </div>
         </div>
@@ -39,7 +39,7 @@
         </div>
     }
 
-    <!-- EstadÌsticas r·pidas mejoradas -->
+    <!-- Estad√≠sticas r√°pidas mejoradas -->
     @if (Model.Envios.Any())
     {
         <div class="row mb-4">
@@ -75,7 +75,7 @@
                     <div class="card-body text-center">
                         <i class="fas fa-truck fa-2x mb-2"></i>
                         <h4>@Model.Envios.Count(e => e.Estado == "EN_TRANSITO_A_DESTINO")</h4>
-                        <p class="mb-0 small">En Tr·nsito</p>
+                        <p class="mb-0 small">En Tr√°nsito</p>
                     </div>
                 </div>
             </div>
@@ -100,7 +100,7 @@
         </div>
     }
 
-    <!-- Lista de envÌos mejorada -->
+    <!-- Lista de env√≠os mejorada -->
     @if (Model.Envios.Any())
     {
         <div class="row">
@@ -268,7 +268,7 @@
         <div class="text-center py-5">
             <div class="text-muted">
                 <i class="fas fa-shipping-fast fa-4x mb-3"></i>
-                <h4>No hay envÌos registrados</h4>
+                <h4>No hay env√≠os registrados</h4>
                 <p>@Model.Mensaje</p>
                 <a href="/Products" class="btn btn-primary">
                     <i class="fas fa-shopping-cart me-2"></i>
@@ -286,12 +286,12 @@
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title" id="trackingDetailsModalLabel">
                     <i class="fas fa-route me-2"></i>
-                    Trayecto Detallado del EnvÌo
+                    Trayecto Detallado del Env√≠o
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="trackingDetailsContent">
-                <!-- Contenido din·mico -->
+                <!-- Contenido din√°mico -->
             </div>
         </div>
     </div>
@@ -307,8 +307,8 @@
                 { 
                     estado: 'PREPARANDO', 
                     titulo: 'Preparando el pedido',
-                    descripcion: 'El pedido est· siendo preparado en nuestras instalaciones',
-                    ubicacion: 'CompuHiperMegaRed - Centro de DistribuciÛn',
+                    descripcion: 'El pedido est√° siendo preparado en nuestras instalaciones',
+                    ubicacion: 'CompuHiperMegaRed - Centro de Distribuci√≥n',
                     icon: 'fas fa-box',
                     color: 'warning'
                 },
@@ -316,52 +316,52 @@
                     estado: 'RECOLECTADO', 
                     titulo: 'Recolectado por transportadora',
                     descripcion: 'La transportadora ha recolectado el paquete',
-                    ubicacion: 'Servientrega - Punto de RecolecciÛn',
+                    ubicacion: 'Servientrega - Punto de Recolecci√≥n',
                     icon: 'fas fa-hand-paper',
                     color: 'info'
                 },
                 { 
                     estado: 'EN_CENTRO_DISTRIBUCION', 
-                    titulo: 'En centro de distribuciÛn',
-                    descripcion: 'El paquete est· en proceso de clasificaciÛn',
-                    ubicacion: 'Centro de DistribuciÛn Regional',
+                    titulo: 'En centro de distribuci√≥n',
+                    descripcion: 'El paquete est√° en proceso de clasificaci√≥n',
+                    ubicacion: 'Centro de Distribuci√≥n Regional',
                     icon: 'fas fa-warehouse',
                     color: 'primary'
                 },
                 { 
                     estado: 'EN_TRANSITO_A_DESTINO', 
-                    titulo: 'En tr·nsito hacia destino',
+                    titulo: 'En tr√°nsito hacia destino',
                     descripcion: 'El paquete viaja hacia tu ciudad',
-                    ubicacion: 'En tr·nsito por carretera',
+                    ubicacion: 'En tr√°nsito por carretera',
                     icon: 'fas fa-truck',
                     color: 'info'
                 },
                 { 
                     estado: 'EN_RUTA_ENTREGA', 
                     titulo: 'En ruta de entrega',
-                    descripcion: 'El repartidor est· en camino a tu domicilio',
-                    ubicacion: 'VehÌculo de entrega local',
+                    descripcion: 'El repartidor est√° en camino a tu domicilio',
+                    ubicacion: 'Veh√≠culo de entrega local',
                     icon: 'fas fa-map-marker-alt',
                     color: 'warning'
                 },
                 { 
                     estado: 'ENTREGADO', 
-                    titulo: '°Entregado exitosamente!',
-                    descripcion: 'El pedido ha sido entregado en la direcciÛn registrada',
+                    titulo: '¬°Entregado exitosamente!',
+                    descripcion: 'El pedido ha sido entregado en la direcci√≥n registrada',
                     ubicacion: 'Domicilio del cliente',
                     icon: 'fas fa-check-circle',
                     color: 'success'
                 }
             ];
 
-            // Obtener Ìndice del estado actual
+            // Obtener √≠ndice del estado actual
             const estadoIndex = trayectoCompleto.findIndex(t => t.estado === estadoActual);
             
             let content = `
                 <div class="mb-3">
                     <h6 class="text-primary">
                         <i class="fas fa-barcode me-2"></i>
-                        N˙mero de GuÌa: ${numeroGuia}
+                        N√∫mero de Gu√≠a: ${numeroGuia}
                     </h6>
                 </div>
                 <div class="shipping-timeline">
@@ -395,7 +395,7 @@
                 <div class="mt-4 p-3 bg-light rounded">
                     <h6 class="text-primary mb-2">
                         <i class="fas fa-info-circle me-2"></i>
-                        InformaciÛn de Entrega
+                        Informaci√≥n de Entrega
                     </h6>
                     <div class="row">
                         <div class="col-md-6">
@@ -404,17 +404,17 @@
                         </div>
                         <div class="col-md-6">
                             <small class="text-muted d-block">Tiempo estimado:</small>
-                            <strong>3-5 dÌas h·biles</strong>
+                            <strong>3-5 d√≠as h√°biles</strong>
                         </div>
                     </div>
                     <div class="mt-3">
                         <p class="text-muted mb-2">
                             <i class="fas fa-home me-2"></i>
-                            <strong>Entrega a domicilio:</strong> El paquete ser· entregado en la direcciÛn que registraste en tu perfil.
+                            <strong>Entrega a domicilio:</strong> El paquete ser√° entregado en la direcci√≥n que registraste en tu perfil.
                         </p>
                         <p class="text-muted mb-2">
                             <i class="fas fa-phone me-2"></i>
-                            <strong>Contacto:</strong> +57 323 768 4390 para informaciÛn adicional.
+                            <strong>Contacto:</strong> +57 323 768 4390 para informaci√≥n adicional.
                         </p>
                     </div>
                 </div>
@@ -511,7 +511,7 @@
             "PREPARANDO" => "Preparando",
             "RECOLECTADO" => "Recolectado",
             "EN_CENTRO_DISTRIBUCION" => "En Centro",
-            "EN_TRANSITO_A_DESTINO" => "En Tr·nsito",
+            "EN_TRANSITO_A_DESTINO" => "En Tr√°nsito",
             "EN_RUTA_ENTREGA" => "En Ruta",
             "ENTREGADO" => "Entregado",
             "FALLIDO" => "Intento Fallido",
@@ -568,14 +568,14 @@
     {
         return estado switch
         {
-            "PREPARANDO" => "El pedido ser· recolectado por la transportadora",
-            "RECOLECTADO" => "El pedido se dirigir· al centro de distribuciÛn",
-            "EN_CENTRO_DISTRIBUCION" => "El pedido ser· enviado hacia tu ciudad",
-            "EN_TRANSITO_A_DESTINO" => "El pedido llegar· a tu ciudad para entrega local",
-            "EN_RUTA_ENTREGA" => "El repartidor se dirigir· a tu domicilio registrado",
-            "ENTREGADO" => "°Pedido entregado! Gracias por tu compra",
-            "FALLIDO" => "Se programar· un nuevo intento de entrega",
-            _ => "InformaciÛn no disponible"
+            "PREPARANDO" => "El pedido ser√° recolectado por la transportadora",
+            "RECOLECTADO" => "El pedido se dirigir√° al centro de distribuci√≥n",
+            "EN_CENTRO_DISTRIBUCION" => "El pedido ser√° enviado hacia tu ciudad",
+            "EN_TRANSITO_A_DESTINO" => "El pedido llegar√° a tu ciudad para entrega local",
+            "EN_RUTA_ENTREGA" => "El repartidor se dirigir√° a tu domicilio registrado",
+            "ENTREGADO" => "¬°Pedido entregado! Gracias por tu compra",
+            "FALLIDO" => "Se programar√° un nuevo intento de entrega",
+            _ => "Informaci√≥n no disponible"
         };
     }
 
@@ -589,11 +589,11 @@
             },
             "RECOLECTADO" => new Dictionary<string, (string, string)> 
             { 
-                { "EN_CENTRO_DISTRIBUCION", ("En Centro de DistribuciÛn", "fas fa-warehouse") } 
+                { "EN_CENTRO_DISTRIBUCION", ("En Centro de Distribuci√≥n", "fas fa-warehouse") } 
             },
             "EN_CENTRO_DISTRIBUCION" => new Dictionary<string, (string, string)> 
             { 
-                { "EN_TRANSITO_A_DESTINO", ("En Tr·nsito a Destino", "fas fa-truck") } 
+                { "EN_TRANSITO_A_DESTINO", ("En Tr√°nsito a Destino", "fas fa-truck") } 
             },
             "EN_TRANSITO_A_DESTINO" => new Dictionary<string, (string, string)> 
             { 

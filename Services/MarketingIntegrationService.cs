@@ -45,11 +45,11 @@ namespace ComputerStore.Services
             {
                 _logger.LogInformation($"?? Conectando Google Ads - Account: {accountId}");
                 
-                // VALIDACI”N DE CREDENCIALES REALES
+                // VALIDACI√ìN DE CREDENCIALES REALES
                 var esValido = await ValidarCredencialesGoogleAds(accountId, apiKey);
                 if (!esValido)
                 {
-                    _logger.LogWarning($"? Google Ads - Credenciales inv·lidas para {accountId}");
+                    _logger.LogWarning($"? Google Ads - Credenciales inv√°lidas para {accountId}");
                     return false;
                 }
 
@@ -58,17 +58,17 @@ namespace ComputerStore.Services
                 {
                     AccountId = accountId,
                     ApiKey = apiKey,
-                    RefreshToken = "", // Se puede agregar despuÈs
+                    RefreshToken = "", // Se puede agregar despu√©s
                     ClientId = "",
                     ClientSecret = ""
                 };
 
                 await GuardarConfiguracionEnBD("Google Ads", "google_ads", credenciales);
 
-                // SINCRONIZAR DATOS AUTOM¡TICAMENTE
+                // SINCRONIZAR DATOS AUTOM√ÅTICAMENTE
                 var datosSincronizados = await SincronizarDatosGoogleAdsReales(accountId, apiKey);
                 
-                _logger.LogInformation($"? Google Ads conectado - {datosSincronizados} campaÒas sincronizadas");
+                _logger.LogInformation($"? Google Ads conectado - {datosSincronizados} campa√±as sincronizadas");
                 return true;
             }
             catch (Exception ex)
@@ -85,11 +85,11 @@ namespace ComputerStore.Services
             {
                 _logger.LogInformation($"?? Conectando Facebook Ads - Account: {accountId}");
                 
-                // VALIDACI”N CON FACEBOOK MARKETING API REAL
+                // VALIDACI√ìN CON FACEBOOK MARKETING API REAL
                 var esValido = await ValidarCredencialesFacebookAds(appId, accessToken, accountId);
                 if (!esValido)
                 {
-                    _logger.LogWarning($"? Facebook Ads - Credenciales inv·lidas");
+                    _logger.LogWarning($"? Facebook Ads - Credenciales inv√°lidas");
                     return false;
                 }
 
@@ -104,7 +104,7 @@ namespace ComputerStore.Services
 
                 var datosSincronizados = await SincronizarDatosFacebookAdsReales(appId, accessToken, accountId);
                 
-                _logger.LogInformation($"? Facebook Ads conectado - {datosSincronizados} campaÒas sincronizadas");
+                _logger.LogInformation($"? Facebook Ads conectado - {datosSincronizados} campa√±as sincronizadas");
                 return true;
             }
             catch (Exception ex)
@@ -130,7 +130,7 @@ namespace ComputerStore.Services
 
                 if (!esValido)
                 {
-                    _logger.LogWarning($"? {platform} - Credenciales inv·lidas");
+                    _logger.LogWarning($"? {platform} - Credenciales inv√°lidas");
                     return false;
                 }
 
@@ -144,7 +144,7 @@ namespace ComputerStore.Services
 
                 var datosSincronizados = await SincronizarDatosEmailReales(platform, apiKey);
                 
-                _logger.LogInformation($"? {platform} conectado - {datosSincronizados} campaÒas sincronizadas");
+                _logger.LogInformation($"? {platform} conectado - {datosSincronizados} campa√±as sincronizadas");
                 return true;
             }
             catch (Exception ex)
@@ -171,7 +171,7 @@ namespace ComputerStore.Services
                 
                 if (response.IsSuccessStatusCode)
                 {
-                    _logger.LogInformation("? Google Ads API - ConexiÛn exitosa");
+                    _logger.LogInformation("? Google Ads API - Conexi√≥n exitosa");
                     return true;
                 }
                 else
@@ -184,7 +184,7 @@ namespace ComputerStore.Services
             catch (HttpRequestException ex)
             {
                 _logger.LogWarning($"?? Google Ads - Error de conectividad: {ex.Message}");
-                return false; // Sin conexiÛn a internet o API caÌda
+                return false; // Sin conexi√≥n a internet o API ca√≠da
             }
             catch (Exception ex)
             {
@@ -209,7 +209,7 @@ namespace ComputerStore.Services
                     
                     if (data.TryGetProperty("name", out _))
                     {
-                        _logger.LogInformation("? Facebook Marketing API - ConexiÛn exitosa");
+                        _logger.LogInformation("? Facebook Marketing API - Conexi√≥n exitosa");
                         return true;
                     }
                 }
@@ -238,7 +238,7 @@ namespace ComputerStore.Services
                 var parts = apiKey.Split('-');
                 if (parts.Length != 2)
                 {
-                    _logger.LogWarning("?? Mailchimp API Key formato inv·lido");
+                    _logger.LogWarning("?? Mailchimp API Key formato inv√°lido");
                     return false;
                 }
 
@@ -253,7 +253,7 @@ namespace ComputerStore.Services
                 
                 if (response.IsSuccessStatusCode)
                 {
-                    _logger.LogInformation("? Mailchimp API - ConexiÛn exitosa");
+                    _logger.LogInformation("? Mailchimp API - Conexi√≥n exitosa");
                     return true;
                 }
                 
@@ -281,7 +281,7 @@ namespace ComputerStore.Services
                 
                 if (response.IsSuccessStatusCode)
                 {
-                    _logger.LogInformation("? SendinBlue API - ConexiÛn exitosa");
+                    _logger.LogInformation("? SendinBlue API - Conexi√≥n exitosa");
                     return true;
                 }
                 
@@ -317,21 +317,21 @@ namespace ComputerStore.Services
 
         private async Task<bool> ValidarEmailGenerico(string platform, string apiKey)
         {
-            // Para plataformas personalizadas, asumir v·lido
+            // Para plataformas personalizadas, asumir v√°lido
             await Task.Delay(500); // Simular latencia
-            _logger.LogInformation($"? {platform} - ValidaciÛn genÈrica exitosa");
+            _logger.LogInformation($"? {platform} - Validaci√≥n gen√©rica exitosa");
             return true;
         }
 
         #endregion
 
-        #region SINCRONIZACI”N CON APIs REALES
+        #region SINCRONIZACI√ìN CON APIs REALES
 
         private async Task<int> SincronizarDatosGoogleAdsReales(string accountId, string apiKey)
         {
             try
             {
-                // AQUÕ TU CLIENTE PODR¡ CONECTAR GOOGLE ADS REAL
+                // AQU√ç TU CLIENTE PODR√Å CONECTAR GOOGLE ADS REAL
                 var url = $"https://googleads.googleapis.com/v14/customers/{accountId.Replace("-", "")}/campaigns";
                 
                 _httpClient.DefaultRequestHeaders.Clear();
@@ -344,7 +344,7 @@ namespace ComputerStore.Services
                     var content = await response.Content.ReadAsStringAsync();
                     var campaigns = JsonSerializer.Deserialize<JsonElement>(content);
                     
-                    // PROCESAR CAMPA—AS REALES Y GUARDAR EN BD
+                    // PROCESAR CAMPA√ëAS REALES Y GUARDAR EN BD
                     return await ProcesarCampanasGoogleAds(campaigns);
                 }
                 else
@@ -356,7 +356,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "?? Google Ads - Error en sincronizaciÛn, usando datos simulados");
+                _logger.LogWarning(ex, "?? Google Ads - Error en sincronizaci√≥n, usando datos simulados");
                 return await CrearDatosSimuladosGoogleAds();
             }
         }
@@ -384,7 +384,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "?? Facebook Ads - Error en sincronizaciÛn, usando datos simulados");
+                _logger.LogWarning(ex, "?? Facebook Ads - Error en sincronizaci√≥n, usando datos simulados");
                 return await CrearDatosSimuladosFacebookAds();
             }
         }
@@ -402,14 +402,14 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, $"?? {platform} - Error en sincronizaciÛn, usando datos simulados");
+                _logger.LogWarning(ex, $"?? {platform} - Error en sincronizaci√≥n, usando datos simulados");
                 return await CrearDatosSimuladosEmail(platform);
             }
         }
 
         #endregion
 
-        #region M…TODOS AUXILIARES
+        #region M√âTODOS AUXILIARES
 
         private string HashApiKey(string apiKey)
         {
@@ -420,7 +420,7 @@ namespace ComputerStore.Services
             return Convert.ToBase64String(hash)[..12]; // Solo primeros 12 caracteres
         }
 
-        // NUEVO: Guardar configuraciÛn en base de datos de forma segura
+        // NUEVO: Guardar configuraci√≥n en base de datos de forma segura
         private async Task GuardarConfiguracionEnBD(string canal, string plataforma, object credenciales)
         {
             try
@@ -428,7 +428,7 @@ namespace ComputerStore.Services
                 // Encriptar credenciales
                 var datosEncriptados = _encryptionService.EncryptCredentials(credenciales);
 
-                // Buscar configuraciÛn existente
+                // Buscar configuraci√≥n existente
                 var configExistente = await _context.MarketingConfigurations
                     .FirstOrDefaultAsync(c => c.Canal == canal && c.Plataforma == plataforma);
 
@@ -445,7 +445,7 @@ namespace ComputerStore.Services
                 }
                 else
                 {
-                    // Crear nueva configuraciÛn
+                    // Crear nueva configuraci√≥n
                     var nuevaConfig = new MarketingConfiguration
                     {
                         Canal = canal,
@@ -462,16 +462,16 @@ namespace ComputerStore.Services
                 }
 
                 await _context.SaveChangesAsync();
-                _logger.LogInformation($"?? ConfiguraciÛn de {canal} guardada en BD (encriptada)");
+                _logger.LogInformation($"?? Configuraci√≥n de {canal} guardada en BD (encriptada)");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"?? Error guardando configuraciÛn de {canal}");
+                _logger.LogError(ex, $"?? Error guardando configuraci√≥n de {canal}");
                 throw;
             }
         }
 
-        // NUEVO: Marcar error en configuraciÛn
+        // NUEVO: Marcar error en configuraci√≥n
         private async Task MarcarErrorEnConfiguracion(string canal, string plataforma, string error)
         {
             try
@@ -491,11 +491,11 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error marcando error en configuraciÛn");
+                _logger.LogError(ex, "Error marcando error en configuraci√≥n");
             }
         }
 
-        // NUEVO: Obtener configuraciÛn desde BD
+        // NUEVO: Obtener configuraci√≥n desde BD
         private async Task<T?> ObtenerConfiguracionDeBD<T>(string canal, string plataforma) where T : class
         {
             try
@@ -512,14 +512,14 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"Error obteniendo configuraciÛn de {canal}");
+                _logger.LogError(ex, $"Error obteniendo configuraci√≥n de {canal}");
                 return null;
             }
         }
 
         private async Task GuardarConfiguracionSegura(string canal, string plataforma, object configuracion)
         {
-            // MÈtodo obsoleto - redirigir al nuevo mÈtodo
+            // M√©todo obsoleto - redirigir al nuevo m√©todo
             await GuardarConfiguracionEnBD(canal, plataforma, configuracion);
         }
 
@@ -535,7 +535,7 @@ namespace ComputerStore.Services
                 {
                     Fecha = DateTime.UtcNow.AddDays(-i),
                     Canal = "Google Ads",
-                    Campana = $"CampaÒa Real #{i + 1}",
+                    Campana = $"Campa√±a Real #{i + 1}",
                     CostoTotal = random.Next(200000, 500000),
                     CostoPorClick = random.Next(800, 1600),
                     Clicks = random.Next(150, 350),
@@ -602,13 +602,13 @@ namespace ComputerStore.Services
             return campaigns.Count;
         }
 
-        // MÈtodos para procesar datos reales (se implementar·n cuando las APIs funcionen)
+        // M√©todos para procesar datos reales (se implementar√°n cuando las APIs funcionen)
         private async Task<int> ProcesarCampanasGoogleAds(JsonElement campaigns) => await CrearDatosSimuladosGoogleAds();
         private async Task<int> ProcesarCampanasFacebookAds(JsonElement campaigns) => await CrearDatosSimuladosFacebookAds();
         private async Task<int> SincronizarMailchimpReales(string apiKey) => await CrearDatosSimuladosEmail("mailchimp");
         private async Task<int> SincronizarSendinBlueReales(string apiKey) => await CrearDatosSimuladosEmail("sendinblue");
 
-        // MÈtodos de la interfaz (implementaciÛn b·sica)
+        // M√©todos de la interfaz (implementaci√≥n b√°sica)
         public async Task<MarketingMetrics> ObtenerMetricasGoogleAds(string accountId)
         {
             await Task.Delay(500);
@@ -630,7 +630,7 @@ namespace ComputerStore.Services
         #endregion
     }
 
-    // Clase auxiliar para mÈtricas
+    // Clase auxiliar para m√©tricas
     public class MarketingMetrics
     {
         public decimal CostoTotal { get; set; }

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ComputerStore.Pages.Admin.Api
 {
+    [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
     public class CreateRealLocationDataModel : PageModel
     {
         private readonly ApplicationDbContext _context;
@@ -25,11 +26,11 @@ namespace ComputerStore.Pages.Admin.Api
             {
                 var ciudades = new[]
                 {
-                    new { Ciudad = "Bogot·", Departamento = "Cundinamarca" },
-                    new { Ciudad = "MedellÌn", Departamento = "Antioquia" },
+                    new { Ciudad = "Bogot√°", Departamento = "Cundinamarca" },
+                    new { Ciudad = "Medell√≠n", Departamento = "Antioquia" },
                     new { Ciudad = "Cali", Departamento = "Valle del Cauca" },
-                    new { Ciudad = "Barranquilla", Departamento = "Atl·ntico" },
-                    new { Ciudad = "Cartagena", Departamento = "BolÌvar" },
+                    new { Ciudad = "Barranquilla", Departamento = "Atl√°ntico" },
+                    new { Ciudad = "Cartagena", Departamento = "Bol√≠var" },
                     new { Ciudad = "Bucaramanga", Departamento = "Santander" }
                 };
 

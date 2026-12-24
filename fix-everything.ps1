@@ -1,36 +1,36 @@
-# Script Maestro - Solucionar y Desplegar en Azure
-# Este script ejecuta todo el proceso de corrección automáticamente
+ï»¿# Script Maestro - Solucionar y Desplegar en Azure
+# Este script ejecuta todo el proceso de correcciÃ³n automÃ¡ticamente
 
 Write-Host "========================================" -ForegroundColor Green
-Write-Host "?? PROCESO COMPLETO DE CORRECCIÓN" -ForegroundColor Green
+Write-Host "?? PROCESO COMPLETO DE CORRECCIÃ“N" -ForegroundColor Green
 Write-Host "========================================`n" -ForegroundColor Green
 
 $ErrorActionPreference = "Continue"
 
-# Configuración
+# ConfiguraciÃ³n
 $ResourceGroup = "CompuHiperMegaRed"
 $WebAppName = "compuhipermegared"
 
-Write-Host "?? Este script ejecutará:" -ForegroundColor Cyan
-Write-Host "   1??  Diagnóstico de Supabase"
-Write-Host "   2??  Corrección de configuración en Azure"
-Write-Host "   3??  Re-despliegue de la aplicación"
-Write-Host "   4??  Verificación final`n"
+Write-Host "?? Este script ejecutarÃ¡:" -ForegroundColor Cyan
+Write-Host "   1??  DiagnÃ³stico de Supabase"
+Write-Host "   2??  CorrecciÃ³n de configuraciÃ³n en Azure"
+Write-Host "   3??  Re-despliegue de la aplicaciÃ³n"
+Write-Host "   4??  VerificaciÃ³n final`n"
 
-$confirm = Read-Host "¿Deseas continuar? (S/N)"
+$confirm = Read-Host "Â¿Deseas continuar? (S/N)"
 if ($confirm -ne "S" -and $confirm -ne "s") {
-    Write-Host "? Operación cancelada" -ForegroundColor Red
+    Write-Host "? OperaciÃ³n cancelada" -ForegroundColor Red
   exit
 }
 
 # ========================================
-# PASO 1: DIAGNÓSTICO
+# PASO 1: DIAGNÃ“STICO
 # ========================================
 Write-Host "`n========================================" -ForegroundColor Yellow
-Write-Host "1??  DIAGNÓSTICO" -ForegroundColor Yellow
+Write-Host "1??  DIAGNÃ“STICO" -ForegroundColor Yellow
 Write-Host "========================================`n" -ForegroundColor Yellow
 
-Write-Host "?? Verificando conexión a Supabase..." -ForegroundColor Cyan
+Write-Host "?? Verificando conexiÃ³n a Supabase..." -ForegroundColor Cyan
 
 $SupabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $SupabasePort = 5432
@@ -45,7 +45,7 @@ try {
     Write-Host "   Esto es normal si hay firewall. Continuando...`n" -ForegroundColor Gray
 }
 
-Write-Host "?? Verificando estado de la aplicación en Azure..." -ForegroundColor Cyan
+Write-Host "?? Verificando estado de la aplicaciÃ³n en Azure..." -ForegroundColor Cyan
 
 $appState = az webapp show `
     --resource-group $ResourceGroup `
@@ -54,19 +54,19 @@ $appState = az webapp show `
     -o tsv 2>&1
 
 if ($appState -eq "Running") {
-    Write-Host "? Aplicación en estado: Running`n" -ForegroundColor Green
+    Write-Host "? AplicaciÃ³n en estado: Running`n" -ForegroundColor Green
 } else {
-    Write-Host "??  Aplicación en estado: $appState`n" -ForegroundColor Yellow
+    Write-Host "??  AplicaciÃ³n en estado: $appState`n" -ForegroundColor Yellow
 }
 
 # ========================================
-# PASO 2: CORRECCIÓN DE CONFIGURACIÓN
+# PASO 2: CORRECCIÃ“N DE CONFIGURACIÃ“N
 # ========================================
 Write-Host "========================================" -ForegroundColor Yellow
-Write-Host "2??  CORRECCIÓN DE CONFIGURACIÓN" -ForegroundColor Yellow
+Write-Host "2??  CORRECCIÃ“N DE CONFIGURACIÃ“N" -ForegroundColor Yellow
 Write-Host "========================================`n" -ForegroundColor Yellow
 
-$SupabaseConnectionString = "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true"
+$SupabaseConnectionString = "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=$($env:SUPABASE_DB_PASSWORD);Port=5432;SSL Mode=Require;Trust Server Certificate=true"
 
 Write-Host "?? Configurando Connection String en Azure..." -ForegroundColor Cyan
 
@@ -80,7 +80,7 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "? Connection String configurado correctamente`n" -ForegroundColor Green
 } else {
     Write-Host "? Error al configurar Connection String" -ForegroundColor Red
-    Write-Host "   Verifica que estés autenticado en Azure (az login)`n" -ForegroundColor Yellow
+    Write-Host "   Verifica que estÃ©s autenticado en Azure (az login)`n" -ForegroundColor Yellow
     exit 1
 }
 
@@ -103,18 +103,18 @@ if ($LASTEXITCODE -eq 0) {
 # PASO 3: RE-DESPLIEGUE
 # ========================================
 Write-Host "========================================" -ForegroundColor Yellow
-Write-Host "3??  RE-DESPLIEGUE DE LA APLICACIÓN" -ForegroundColor Yellow
+Write-Host "3??  RE-DESPLIEGUE DE LA APLICACIÃ“N" -ForegroundColor Yellow
 Write-Host "========================================`n" -ForegroundColor Yellow
 
-Write-Host "???  Compilando aplicación..." -ForegroundColor Cyan
+Write-Host "???  Compilando aplicaciÃ³n..." -ForegroundColor Cyan
 
 dotnet clean | Out-Null
 dotnet publish -c Release -o ./publish 2>&1 | Out-Null
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "? Compilación exitosa`n" -ForegroundColor Green
+    Write-Host "? CompilaciÃ³n exitosa`n" -ForegroundColor Green
 } else {
-    Write-Host "? Error en la compilación" -ForegroundColor Red
+    Write-Host "? Error en la compilaciÃ³n" -ForegroundColor Red
     Write-Host "   Ejecuta 'dotnet build' para ver los errores`n" -ForegroundColor Yellow
     exit 1
 }
@@ -142,24 +142,24 @@ if ($LASTEXITCODE -eq 0) {
     exit 1
 }
 
-Write-Host "?? Reiniciando aplicación..." -ForegroundColor Cyan
+Write-Host "?? Reiniciando aplicaciÃ³n..." -ForegroundColor Cyan
 
 az webapp restart --name $WebAppName --resource-group $ResourceGroup | Out-Null
 
-Write-Host "? Aplicación reiniciada`n" -ForegroundColor Green
+Write-Host "? AplicaciÃ³n reiniciada`n" -ForegroundColor Green
 
 # Cleanup
 Remove-Item -Path ./publish -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -Path ./app.zip -Force -ErrorAction SilentlyContinue
 
 # ========================================
-# PASO 4: VERIFICACIÓN
+# PASO 4: VERIFICACIÃ“N
 # ========================================
 Write-Host "========================================" -ForegroundColor Yellow
-Write-Host "4??  VERIFICACIÓN FINAL" -ForegroundColor Yellow
+Write-Host "4??  VERIFICACIÃ“N FINAL" -ForegroundColor Yellow
 Write-Host "========================================`n" -ForegroundColor Yellow
 
-Write-Host "? Esperando que la aplicación inicie (30 segundos)..." -ForegroundColor Cyan
+Write-Host "? Esperando que la aplicaciÃ³n inicie (30 segundos)..." -ForegroundColor Cyan
 Start-Sleep -Seconds 30
 
 Write-Host "?? Verificando estado..." -ForegroundColor Cyan
@@ -179,20 +179,20 @@ Write-Host "========================================" -ForegroundColor Green
 Write-Host "?? PROCESO COMPLETADO" -ForegroundColor Green
 Write-Host "========================================`n" -ForegroundColor Green
 
-Write-Host "? Configuración corregida" -ForegroundColor Green
-Write-Host "? Aplicación desplegada" -ForegroundColor Green
+Write-Host "? ConfiguraciÃ³n corregida" -ForegroundColor Green
+Write-Host "? AplicaciÃ³n desplegada" -ForegroundColor Green
 Write-Host "? Logs habilitados`n" -ForegroundColor Green
 
-Write-Host "?? URL de la aplicación:" -ForegroundColor Cyan
+Write-Host "?? URL de la aplicaciÃ³n:" -ForegroundColor Cyan
 Write-Host "   https://$WebAppName.azurewebsites.net`n" -ForegroundColor White
 
 Write-Host "?? Credenciales de Admin:" -ForegroundColor Cyan
 Write-Host "   Email: admin@computerhipermegared.com" -ForegroundColor White
-Write-Host "   Password: E_commerce123$`n" -ForegroundColor White
+Write-Host "   Password: (la que definiste en Admin__Password)`n" -ForegroundColor White
 
-Write-Host "?? Próximos pasos:`n" -ForegroundColor Yellow
+Write-Host "?? PrÃ³ximos pasos:`n" -ForegroundColor Yellow
 
-Write-Host "1??  Abre la aplicación en tu navegador:" -ForegroundColor Cyan
+Write-Host "1??  Abre la aplicaciÃ³n en tu navegador:" -ForegroundColor Cyan
 Write-Host "   start https://$WebAppName.azurewebsites.net`n" -ForegroundColor Gray
 
 Write-Host "2??  Si ves errores, descarga los logs:" -ForegroundColor Cyan
@@ -200,15 +200,15 @@ Write-Host "   az webapp log download --name $WebAppName --resource-group $Resou
 
 Write-Host "3??  Busca en los logs estos mensajes:" -ForegroundColor Cyan
 Write-Host "   ? 'Connection String encontrado'" -ForegroundColor Green
-Write-Host "   ? 'Conexión a base de datos exitosa'" -ForegroundColor Green
+Write-Host "   ? 'ConexiÃ³n a base de datos exitosa'" -ForegroundColor Green
 Write-Host "   ? 'Base de datos inicializada'" -ForegroundColor Green
-Write-Host "   ? 'Aplicación iniciada correctamente'`n" -ForegroundColor Green
+Write-Host "   ? 'AplicaciÃ³n iniciada correctamente'`n" -ForegroundColor Green
 
-Write-Host "4??  Si hay problemas, ejecuta el diagnóstico detallado:" -ForegroundColor Cyan
+Write-Host "4??  Si hay problemas, ejecuta el diagnÃ³stico detallado:" -ForegroundColor Cyan
 Write-Host "   .\diagnose-supabase.ps1`n" -ForegroundColor Gray
 
 # Preguntar si quiere abrir el navegador
-$openBrowser = Read-Host "¿Deseas abrir la aplicación en el navegador ahora? (S/N)"
+$openBrowser = Read-Host "Â¿Deseas abrir la aplicaciÃ³n en el navegador ahora? (S/N)"
 if ($openBrowser -eq "S" -or $openBrowser -eq "s") {
     Write-Host "`n?? Abriendo navegador..." -ForegroundColor Cyan
     start "https://$WebAppName.azurewebsites.net"
@@ -216,16 +216,16 @@ if ($openBrowser -eq "S" -or $openBrowser -eq "s") {
 
 # Preguntar si quiere ver logs en tiempo real
 Write-Host ""
-$showLogs = Read-Host "¿Deseas ver los logs en tiempo real? (S/N)"
+$showLogs = Read-Host "Â¿Deseas ver los logs en tiempo real? (S/N)"
 if ($showLogs -eq "S" -or $showLogs -eq "s") {
     Write-Host "`n?? Logs en tiempo real (Ctrl+C para salir):`n" -ForegroundColor Cyan
     Write-Host "Busca mensajes con:" -ForegroundColor Yellow
-  Write-Host "  ?? = Diagnóstico" -ForegroundColor Gray
- Write-Host "  ? = Éxito" -ForegroundColor Gray
+  Write-Host "  ?? = DiagnÃ³stico" -ForegroundColor Gray
+ Write-Host "  ? = Ã‰xito" -ForegroundColor Gray
     Write-Host "  ? = Error`n" -ForegroundColor Gray
     
     Start-Sleep -Seconds 2
     az webapp log tail --name $WebAppName --resource-group $ResourceGroup
 }
 
-Write-Host "`n? ¡Listo! Tu aplicación debería estar funcionando." -ForegroundColor Green
+Write-Host "`n? Â¡Listo! Tu aplicaciÃ³n deberÃ­a estar funcionando." -ForegroundColor Green

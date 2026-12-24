@@ -47,7 +47,7 @@ namespace ComputerStore.Data
                     entity.Property(e => e.PorcentajeGanancia).HasColumnType("decimal(5,2)");
                     entity.Property(e => e.PorcentajeDescuento).HasColumnType("decimal(5,2)");
                     entity.Property(e => e.DetailsJson).HasColumnType("text");
-                    // Õndice ˙nico con filtro para PostgreSQL
+                    // √çndice √∫nico con filtro para PostgreSQL
                     entity.HasIndex(e => e.SKU).IsUnique().HasFilter("\"SKU\" IS NOT NULL");
                 }
                 else if (isSQLite)
@@ -57,16 +57,16 @@ namespace ComputerStore.Data
                     entity.Property(e => e.PorcentajeGanancia).HasColumnType("REAL");
                     entity.Property(e => e.PorcentajeDescuento).HasColumnType("REAL");
                     entity.Property(e => e.DetailsJson).HasColumnType("TEXT");
-                    // Õndice ˙nico con filtro para SQLite
+                    // √çndice √∫nico con filtro para SQLite
                     entity.HasIndex(e => e.SKU).IsUnique().HasFilter("[SKU] IS NOT NULL");
                 }
                 else
                 {
-                    // ConfiguraciÛn genÈrica sin filtro
+                    // Configuraci√≥n gen√©rica sin filtro
                     entity.HasIndex(e => e.SKU).IsUnique();
                 }
     
-                // Õndices para b˙squedas y filtros
+                // √çndices para b√∫squedas y filtros
                 entity.HasIndex(e => e.Name);
                 entity.HasIndex(e => e.Category);
                 entity.HasIndex(e => e.Brand);
@@ -75,11 +75,11 @@ namespace ComputerStore.Data
                 entity.HasIndex(e => e.TieneDescuento);
                 entity.HasIndex(e => new { e.FechaInicioDescuento, e.FechaFinDescuento });
         
-                // Õndices compuestos para optimizar consultas comunes
+                // √çndices compuestos para optimizar consultas comunes
                 entity.HasIndex(e => new { e.IsActive, e.CreatedDate }); // Para GetAllProducts ordenado
-                entity.HasIndex(e => new { e.IsActive, e.Category }); // Para filtros por categorÌa
+                entity.HasIndex(e => new { e.IsActive, e.Category }); // Para filtros por categor√≠a
                 entity.HasIndex(e => new { e.IsActive, e.Price }); // Para productos destacados
-                entity.HasIndex(e => new { e.IsActive, e.Stock }); // Para m·s vendidos
+                entity.HasIndex(e => new { e.IsActive, e.Stock }); // Para m√°s vendidos
             });
 
             // ApplicationUser
@@ -268,7 +268,7 @@ namespace ComputerStore.Data
             builder.Entity<MarketingConfiguration>(entity =>
             {
                 entity.HasKey(e => e.Id);
-                entity.HasIndex(e => new { e.Canal, e.Plataforma }).IsUnique(); // Solo una configuraciÛn por canal/plataforma
+                entity.HasIndex(e => new { e.Canal, e.Plataforma }).IsUnique(); // Solo una configuraci√≥n por canal/plataforma
                 entity.HasIndex(e => e.Activo);
                 entity.HasIndex(e => e.Estado);
                 entity.HasIndex(e => e.FechaCreacion);

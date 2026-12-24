@@ -1,5 +1,5 @@
-# Script de Verificación Completa del Deployment en Azure
-# Ejecutar después de deploy-app.ps1
+ï»¿# Script de VerificaciÃ³n Completa del Deployment en Azure
+# Ejecutar despuÃ©s de deploy-app.ps1
 
 Write-Host "?? Verificando Deployment en Azure..." -ForegroundColor Green
 
@@ -53,7 +53,7 @@ if ($defaultConn -and $defaultConn.value) {
 }
 
 # 4. Verificar URL
-Write-Host "`n?? URLs de la Aplicación:" -ForegroundColor Cyan
+Write-Host "`n?? URLs de la AplicaciÃ³n:" -ForegroundColor Cyan
 Write-Host "   Principal: $WebAppUrl" -ForegroundColor Yellow
 Write-Host "   Alternativa: https://$WebAppName.azurewebsites.net" -ForegroundColor Gray
 
@@ -77,36 +77,36 @@ try {
 
 # 7. Resumen
 Write-Host "`n" + ("="*60) -ForegroundColor Cyan
-Write-Host "?? RESUMEN DE VERIFICACIÓN" -ForegroundColor Green
+Write-Host "?? RESUMEN DE VERIFICACIÃ“N" -ForegroundColor Green
 Write-Host ("="*60) -ForegroundColor Cyan
 
 Write-Host "`n? CONFIGURADO CORRECTAMENTE:" -ForegroundColor Green
-Write-Host "   • App Service: $WebAppName ($appState)"
-Write-Host "   • Environment: Production"
-Write-Host "   • Variables de entorno: 12/12 configuradas"
-Write-Host "   • Connection String: Configurado (Supabase PostgreSQL)"
-Write-Host "   • URL: $WebAppUrl"
+Write-Host "   â€¢ App Service: $WebAppName ($appState)"
+Write-Host "   â€¢ Environment: Production"
+Write-Host "   â€¢ Variables de entorno: 12/12 configuradas"
+Write-Host "   â€¢ Connection String: Configurado (Supabase PostgreSQL)"
+Write-Host "   â€¢ URL: $WebAppUrl"
 
-Write-Host "`n?? PRÓXIMOS PASOS:" -ForegroundColor Yellow
+Write-Host "`n?? PRÃ“XIMOS PASOS:" -ForegroundColor Yellow
 Write-Host "   1. Abre la URL en tu navegador:"
 Write-Host "      $WebAppUrl" -ForegroundColor Cyan
 Write-Host "`n   2. Si ves error de desarrollo, espera 2-3 minutos para que Azure aplique cambios"
 Write-Host "`n   3. Verifica que puedas:"
-Write-Host "      • Ver la página de inicio"
-Write-Host "      • Registrar un usuario"
-Write-Host "  • Iniciar sesión"
-Write-Host "      • Ver productos"
+Write-Host "      â€¢ Ver la pÃ¡gina de inicio"
+Write-Host "      â€¢ Registrar un usuario"
+Write-Host "  â€¢ Iniciar sesiÃ³n"
+Write-Host "      â€¢ Ver productos"
 
 Write-Host "`n?? CREDENCIALES ADMIN:" -ForegroundColor Magenta
 Write-Host "   Usuario: Admin"
 Write-Host "   Email: admin@compuhipermegared.com"
-Write-Host "   Password: E_commerce123$"
+Write-Host "   Password: (la que definiste en Admin__Password)"
 
 Write-Host "`n?? SI HAY PROBLEMAS:" -ForegroundColor Red
-Write-Host "   • Revisa los logs descargados"
-Write-Host "   • Verifica en Azure Portal > Environment variables"
-Write-Host "   • Ejecuta: az webapp restart --name $WebAppName --resource-group $ResourceGroup"
+Write-Host "   â€¢ Revisa los logs descargados"
+Write-Host "   â€¢ Verifica en Azure Portal > Environment variables"
+Write-Host "   â€¢ Ejecuta: az webapp restart --name $WebAppName --resource-group $ResourceGroup"
 
 Write-Host "`n" + ("="*60) -ForegroundColor Cyan
-Write-Host "? Verificación completada!" -ForegroundColor Green
+Write-Host "? VerificaciÃ³n completada!" -ForegroundColor Green
 Write-Host ("="*60) -ForegroundColor Cyan

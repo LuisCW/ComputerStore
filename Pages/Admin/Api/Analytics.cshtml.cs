@@ -110,7 +110,7 @@ namespace ComputerStore.Pages.Admin.Api
                 var res = await client.GetAsync(_analyticsUrl);
                 if (!res.IsSuccessStatusCode)
                 {
-                    _logger.LogWarning("Analytics API respondió {Status}", res.StatusCode);
+                    _logger.LogWarning("Analytics API respondiÃ³ {Status}", res.StatusCode);
                     return null;
                 }
                 return await res.Content.ReadAsStringAsync();
@@ -208,7 +208,7 @@ namespace ComputerStore.Pages.Admin.Api
             if (filters.Metodos.Count > 0)
                 transFiltered = transFiltered.Where(t => !string.IsNullOrEmpty((string)t.MetodoPago) && filters.Metodos.Contains(((string)t.MetodoPago).ToUpperInvariant())).ToList();
 
-            // Tráfico (sin filtros de ventas)
+            // TrÃ¡fico (sin filtros de ventas)
             var visitasPorDia = Enumerable.Range(0, 30)
                 .Select(i => { var fecha = now.AddDays(-29 + i).Date; return trafficEvents30.Count(t => t.Fecha == fecha); }).ToList();
             var usuariosUnicos30 = trafficEvents30.Where(t => !string.IsNullOrEmpty(t.SessionId)).Select(t => t.SessionId).Distinct().Count();

@@ -24,7 +24,7 @@ public class EmailService
             var smtpClient = new SmtpClient("smtp.gmail.com")
             {
                 Port = 587,
-                Credentials = new NetworkCredential("lugapemu98@gmail.com", "cqlnnaavreoahunu"), // App password
+                Credentials = new NetworkCredential("lugapemu98@gmail.com", _configuration["EmailSettings:Password"]),
                 EnableSsl = true,
                 Timeout = 30000
             };
@@ -140,7 +140,7 @@ body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
             var smtpClient = new SmtpClient("smtp.gmail.com")
             {
                 Port = 587,
-                Credentials = new NetworkCredential("lugapemu98@gmail.com", "cqlnnaavreoahunu"),
+                Credentials = new NetworkCredential("lugapemu98@gmail.com", _configuration["EmailSettings:Password"]),
                 EnableSsl = true,
                 Timeout = 60000 // Mayor timeout para archivos adjuntos
             };

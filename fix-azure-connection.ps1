@@ -1,22 +1,22 @@
-# Script para Corregir Configuración de Connection String en Azure
-# Este script asegura que el connection string esté configurado correctamente
+ï»¿# Script para Corregir ConfiguraciÃ³n de Connection String en Azure
+# Este script asegura que el connection string estÃ© configurado correctamente
 
-Write-Host "?? CORRIGIENDO CONFIGURACIÓN DE AZURE" -ForegroundColor Green
+Write-Host "?? CORRIGIENDO CONFIGURACIÃ“N DE AZURE" -ForegroundColor Green
 Write-Host "======================================`n" -ForegroundColor Green
 
 $ResourceGroup = "CompuHiperMegaRed"
 $WebAppName = "compuhipermegared"
 
 # Supabase Connection String
-$SupabaseConnectionString = "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true"
+$SupabaseConnectionString = "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=$($env:SUPABASE_DB_PASSWORD);Port=5432;SSL Mode=Require;Trust Server Certificate=true"
 
-Write-Host "?? Configuración:" -ForegroundColor Cyan
+Write-Host "?? ConfiguraciÃ³n:" -ForegroundColor Cyan
 Write-Host "   Resource Group: $ResourceGroup"
 Write-Host "   Web App: $WebAppName"
 Write-Host "   Base de Datos: Supabase PostgreSQL`n"
 
 # 1. Verificar estado actual
-Write-Host "?? Verificando configuración actual..." -ForegroundColor Yellow
+Write-Host "?? Verificando configuraciÃ³n actual..." -ForegroundColor Yellow
 
 $currentConnString = az webapp config connection-string list `
     --resource-group $ResourceGroup `
@@ -48,7 +48,7 @@ if ($LASTEXITCODE -eq 0) {
     exit 1
 }
 
-# 3. Verificar otras variables críticas
+# 3. Verificar otras variables crÃ­ticas
 Write-Host "?? Verificando otras variables de entorno..." -ForegroundColor Yellow
 
 $criticalSettings = @(
@@ -91,22 +91,22 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "??  Advertencia al configurar logging`n" -ForegroundColor Yellow
 }
 
-# 5. Reiniciar aplicación para aplicar cambios
-Write-Host "?? Reiniciando aplicación..." -ForegroundColor Cyan
+# 5. Reiniciar aplicaciÃ³n para aplicar cambios
+Write-Host "?? Reiniciando aplicaciÃ³n..." -ForegroundColor Cyan
 
 az webapp restart `
   --resource-group $ResourceGroup `
     --name $WebAppName | Out-Null
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "? Aplicación reiniciada`n" -ForegroundColor Green
+    Write-Host "? AplicaciÃ³n reiniciada`n" -ForegroundColor Green
 } else {
-    Write-Host "? Error al reiniciar aplicación`n" -ForegroundColor Red
+    Write-Host "? Error al reiniciar aplicaciÃ³n`n" -ForegroundColor Red
     exit 1
 }
 
 # 6. Esperar y verificar estado
-Write-Host "? Esperando que la aplicación inicie (30 segundos)..." -ForegroundColor Yellow
+Write-Host "? Esperando que la aplicaciÃ³n inicie (30 segundos)..." -ForegroundColor Yellow
 Start-Sleep -Seconds 30
 
 $state = az webapp show `
@@ -115,16 +115,16 @@ $state = az webapp show `
     --query state `
     -o tsv
 
-Write-Host "?? Estado de la aplicación: $state`n" -ForegroundColor $(if ($state -eq "Running") { "Green" } else { "Red" })
+Write-Host "?? Estado de la aplicaciÃ³n: $state`n" -ForegroundColor $(if ($state -eq "Running") { "Green" } else { "Red" })
 
 # 7. Mostrar instrucciones para ver logs
 Write-Host "======================================" -ForegroundColor Green
-Write-Host "? CONFIGURACIÓN COMPLETADA" -ForegroundColor Green
+Write-Host "? CONFIGURACIÃ“N COMPLETADA" -ForegroundColor Green
 Write-Host "======================================`n" -ForegroundColor Green
 
-Write-Host "?? Próximos pasos:`n" -ForegroundColor Cyan
+Write-Host "?? PrÃ³ximos pasos:`n" -ForegroundColor Cyan
 
-Write-Host "1??  Verificar la aplicación:" -ForegroundColor Yellow
+Write-Host "1??  Verificar la aplicaciÃ³n:" -ForegroundColor Yellow
 Write-Host "   https://$WebAppName.azurewebsites.net`n" -ForegroundColor Gray
 
 Write-Host "2??  Ver logs en tiempo real:" -ForegroundColor Yellow
@@ -140,7 +140,7 @@ Write-Host "?? Esperando logs de inicio..." -ForegroundColor Cyan
 Write-Host "Presiona Ctrl+C para salir cuando veas 'Application started'`n" -ForegroundColor Gray
 
 # Opcional: Mostrar logs en tiempo real
-$showLogs = Read-Host "¿Deseas ver los logs en tiempo real? (S/N)"
+$showLogs = Read-Host "Â¿Deseas ver los logs en tiempo real? (S/N)"
 if ($showLogs -eq "S" -or $showLogs -eq "s") {
     Write-Host "`n?? Logs en tiempo real (Ctrl+C para salir):`n" -ForegroundColor Cyan
     az webapp log tail --name $WebAppName --resource-group $ResourceGroup

@@ -26,24 +26,24 @@ namespace ComputerStore.Models.ViewModels
         [Display(Name = "Tipo de Documento")]
         public string TipoDocumento { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El n˙mero de documento es obligatorio")]
-        [StringLength(20, ErrorMessage = "El n˙mero de documento no puede exceder 20 caracteres")]
-        [Display(Name = "N˙mero de Documento")]
+        [Required(ErrorMessage = "El n√∫mero de documento es obligatorio")]
+        [StringLength(20, ErrorMessage = "El n√∫mero de documento no puede exceder 20 caracteres")]
+        [Display(Name = "N√∫mero de Documento")]
         public string NumeroDocumento { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "El formato del email no es v·lido")]
-        [Display(Name = "Correo ElectrÛnico")]
+        [EmailAddress(ErrorMessage = "El formato del email no es v√°lido")]
+        [Display(Name = "Correo Electr√≥nico")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El telÈfono es obligatorio")]
-        [Phone(ErrorMessage = "El formato del telÈfono no es v·lido")]
-        [Display(Name = "TelÈfono")]
+        [Required(ErrorMessage = "El tel√©fono es obligatorio")]
+        [Phone(ErrorMessage = "El formato del tel√©fono no es v√°lido")]
+        [Display(Name = "Tel√©fono")]
         public string PhoneNumber { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La direcciÛn es obligatoria")]
-        [StringLength(200, ErrorMessage = "La direcciÛn no puede exceder 200 caracteres")]
-        [Display(Name = "DirecciÛn")]
+        [Required(ErrorMessage = "La direcci√≥n es obligatoria")]
+        [StringLength(200, ErrorMessage = "La direcci√≥n no puede exceder 200 caracteres")]
+        [Display(Name = "Direcci√≥n")]
         public string Direccion { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "La ciudad es obligatoria")]
@@ -56,45 +56,45 @@ namespace ComputerStore.Models.ViewModels
         [Display(Name = "Departamento")]
         public string Departamento { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El cÛdigo postal es obligatorio")]
-        [StringLength(10, ErrorMessage = "El cÛdigo postal no puede exceder 10 caracteres")]
-        [Display(Name = "CÛdigo Postal")]
+        [Required(ErrorMessage = "El c√≥digo postal es obligatorio")]
+        [StringLength(10, ErrorMessage = "El c√≥digo postal no puede exceder 10 caracteres")]
+        [Display(Name = "C√≥digo Postal")]
         public string CodigoPostal { get; set; } = string.Empty;
 
-        [StringLength(200, ErrorMessage = "La direcciÛn secundaria no puede exceder 200 caracteres")]
-        [Display(Name = "DirecciÛn Secundaria (Opcional)")]
+        [StringLength(200, ErrorMessage = "La direcci√≥n secundaria no puede exceder 200 caracteres")]
+        [Display(Name = "Direcci√≥n Secundaria (Opcional)")]
         public string? DireccionSecundaria { get; set; }
 
         [StringLength(500, ErrorMessage = "Las notas de entrega no pueden exceder 500 caracteres")]
         [Display(Name = "Notas de Entrega (Opcional)")]
         public string? NotasEntrega { get; set; }
 
-        [Required(ErrorMessage = "La contraseÒa es obligatoria")]
-        [StringLength(100, ErrorMessage = "La {0} debe tener al menos {2} y m·ximo {1} caracteres.", MinimumLength = 6)]
+        [Required(ErrorMessage = "La contrase√±a es obligatoria")]
+        [StringLength(100, ErrorMessage = "La {0} debe tener al menos {2} y m√°ximo {1} caracteres.", MinimumLength = 6)]
         [DataType(DataType.Password)]
-        [Display(Name = "ContraseÒa")]
+        [Display(Name = "Contrase√±a")]
         public string Password { get; set; } = string.Empty;
 
         [DataType(DataType.Password)]
-        [Display(Name = "Confirmar ContraseÒa")]
-        [Compare("Password", ErrorMessage = "La contraseÒa y la confirmaciÛn no coinciden.")]
+        [Display(Name = "Confirmar Contrase√±a")]
+        [Compare("Password", ErrorMessage = "La contrase√±a y la confirmaci√≥n no coinciden.")]
         public string ConfirmPassword { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Debe aceptar los tÈrminos y condiciones")]
-        [Display(Name = "Acepto los tÈrminos y condiciones")]
+        [Required(ErrorMessage = "Debe aceptar los t√©rminos y condiciones")]
+        [Display(Name = "Acepto los t√©rminos y condiciones")]
         public bool AceptaTerminos { get; set; }
     }
 
     public class LoginViewModel
     {
         [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "El formato del email no es v·lido")]
-        [Display(Name = "Correo ElectrÛnico")]
+        [EmailAddress(ErrorMessage = "El formato del email no es v√°lido")]
+        [Display(Name = "Correo Electr√≥nico")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La contraseÒa es obligatoria")]
+        [Required(ErrorMessage = "La contrase√±a es obligatoria")]
         [DataType(DataType.Password)]
-        [Display(Name = "ContraseÒa")]
+        [Display(Name = "Contrase√±a")]
         public string Password { get; set; } = string.Empty;
 
         [Display(Name = "Recordarme")]
@@ -111,50 +111,50 @@ namespace ComputerStore.Models.ViewModels
         public string NombreCompleto { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "El formato del email no es v·lido")]
-        [Display(Name = "Correo ElectrÛnico")]
+        [EmailAddress(ErrorMessage = "El formato del email no es v√°lido")]
+        [Display(Name = "Correo Electr√≥nico")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La contraseÒa es obligatoria")]
-        [StringLength(100, ErrorMessage = "La {0} debe tener al menos {2} y m·ximo {1} caracteres.", MinimumLength = 8)]
+        [Required(ErrorMessage = "La contrase√±a es obligatoria")]
+        [StringLength(100, ErrorMessage = "La {0} debe tener al menos {2} y m√°ximo {1} caracteres.", MinimumLength = 8)]
         [DataType(DataType.Password)]
-        [Display(Name = "ContraseÒa")]
+        [Display(Name = "Contrase√±a")]
         public string Password { get; set; } = string.Empty;
 
         [DataType(DataType.Password)]
-        [Display(Name = "Confirmar ContraseÒa")]
-        [Compare("Password", ErrorMessage = "La contraseÒa y la confirmaciÛn no coinciden.")]
+        [Display(Name = "Confirmar Contrase√±a")]
+        [Compare("Password", ErrorMessage = "La contrase√±a y la confirmaci√≥n no coinciden.")]
         public string ConfirmPassword { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El cÛdigo de acceso de administrador es obligatorio")]
-        [Display(Name = "CÛdigo de Acceso de Administrador")]
+        [Required(ErrorMessage = "El c√≥digo de acceso de administrador es obligatorio")]
+        [Display(Name = "C√≥digo de Acceso de Administrador")]
         public string CodigoAdmin { get; set; } = string.Empty;
     }
 
     public class ForgotPasswordViewModel
     {
         [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "El formato del email no es v·lido")]
-        [Display(Name = "Correo ElectrÛnico")]
+        [EmailAddress(ErrorMessage = "El formato del email no es v√°lido")]
+        [Display(Name = "Correo Electr√≥nico")]
         public string Email { get; set; } = string.Empty;
     }
 
     public class ResetPasswordViewModel
     {
         [Required(ErrorMessage = "El email es obligatorio")]
-        [EmailAddress(ErrorMessage = "El formato del email no es v·lido")]
-        [Display(Name = "Correo ElectrÛnico")]
+        [EmailAddress(ErrorMessage = "El formato del email no es v√°lido")]
+        [Display(Name = "Correo Electr√≥nico")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La contraseÒa es obligatoria")]
-        [StringLength(100, ErrorMessage = "La {0} debe tener al menos {2} y m·ximo {1} caracteres.", MinimumLength = 6)]
+        [Required(ErrorMessage = "La contrase√±a es obligatoria")]
+        [StringLength(100, ErrorMessage = "La {0} debe tener al menos {2} y m√°ximo {1} caracteres.", MinimumLength = 6)]
         [DataType(DataType.Password)]
-        [Display(Name = "Nueva ContraseÒa")]
+        [Display(Name = "Nueva Contrase√±a")]
         public string Password { get; set; } = string.Empty;
 
         [DataType(DataType.Password)]
-        [Display(Name = "Confirmar Nueva ContraseÒa")]
-        [Compare("Password", ErrorMessage = "La contraseÒa y la confirmaciÛn no coinciden.")]
+        [Display(Name = "Confirmar Nueva Contrase√±a")]
+        [Compare("Password", ErrorMessage = "La contrase√±a y la confirmaci√≥n no coinciden.")]
         public string ConfirmPassword { get; set; } = string.Empty;
 
         public string Token { get; set; } = string.Empty;

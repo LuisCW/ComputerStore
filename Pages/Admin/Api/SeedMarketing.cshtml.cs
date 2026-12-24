@@ -31,7 +31,7 @@ namespace ComputerStore.Pages.Admin.Api
                 var marketingCosts = new List<MarketingCost>();
                 var fechaBase = DateTime.UtcNow.Date;
 
-                // Generar datos para los últimos 30 días
+                // Generar datos para los Ãºltimos 30 dÃ­as
                 for (int dia = -29; dia <= 0; dia++)
                 {
                     var fecha = fechaBase.AddDays(dia);
@@ -69,7 +69,7 @@ namespace ComputerStore.Pages.Admin.Api
                     {
                         Fecha = fecha,
                         Canal = "SEO",
-                        Campana = "Optimización Orgánica",
+                        Campana = "OptimizaciÃ³n OrgÃ¡nica",
                         CostoTotal = 50000, // 50k diarios = 1.5M mensual
                         TipoCampana = "Organic",
                         Notas = "Herramientas SEO y mantenimiento"
@@ -85,7 +85,7 @@ namespace ComputerStore.Pages.Admin.Api
                             Campana = "Newsletter y Promociones",
                             CostoTotal = random.Next(25000, 40000),
                             TipoCampana = "Email",
-                            Notas = "Plataforma email + diseño"
+                            Notas = "Plataforma email + diseÃ±o"
                         });
                     }
 

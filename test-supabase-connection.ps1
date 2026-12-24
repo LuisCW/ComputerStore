@@ -1,10 +1,10 @@
-# Script para diagnosticar conexión a Supabase
-Write-Host "?? DIAGNÓSTICO DE CONEXIÓN A SUPABASE" -ForegroundColor Cyan
+ï»¿# Script para diagnosticar conexiÃ³n a Supabase
+Write-Host "?? DIAGNÃ“STICO DE CONEXIÃ“N A SUPABASE" -ForegroundColor Cyan
 
 $SupabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $SupabaseDB = "postgres"
 $SupabaseUser = "postgres"
-$SupabasePassword = "CwJ4jyBHT2FBX_x"
+$SupabasePassword = $env:SUPABASE_DB_PASSWORD
 $SupabasePort = "5432"
 
 # Verificar si psql existe
@@ -57,13 +57,13 @@ Write-Host "`n?? Conectando a Supabase..." -ForegroundColor Yellow
 $queries | psql -h $SupabaseHost -U $SupabaseUser -d $SupabaseDB -p $SupabasePort
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "`n? Conexión exitosa a Supabase" -ForegroundColor Green
+    Write-Host "`n? ConexiÃ³n exitosa a Supabase" -ForegroundColor Green
 } else {
-    Write-Host "`n? Error de conexión a Supabase" -ForegroundColor Red
+    Write-Host "`n? Error de conexiÃ³n a Supabase" -ForegroundColor Red
 }
 
 # Cleanup
 $env:PGPASSWORD = $null
 
 Write-Host "`n?? Connection String usado en Azure:" -ForegroundColor Cyan
-Write-Host "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true" -ForegroundColor Yellow
+Write-Host "Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=$($env:SUPABASE_DB_PASSWORD);Port=5432;SSL Mode=Require;Trust Server Certificate=true" -ForegroundColor Yellow

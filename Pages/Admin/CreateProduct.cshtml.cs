@@ -48,7 +48,7 @@ namespace ComputerStore.Pages.Admin
                     return Page();
                 }
 
-                // Validaciones b·sicas
+                // Validaciones b√°sicas
                 if (string.IsNullOrWhiteSpace(Product.Name))
                 {
                     TempData["ErrorMessage"] = "El nombre del producto es requerido";
@@ -63,7 +63,7 @@ namespace ComputerStore.Pages.Admin
 
                 if (string.IsNullOrWhiteSpace(Product.Category))
                 {
-                    TempData["ErrorMessage"] = "La categorÌa es requerida";
+                    TempData["ErrorMessage"] = "La categor√≠a es requerida";
                     return Page();
                 }
 
@@ -84,7 +84,7 @@ namespace ComputerStore.Pages.Admin
                     Price = Product.Price,
                     PrecioCompra = Product.PrecioCompra ?? 0,
                     OriginalPrice = Product.OriginalPrice ?? Product.Price,
-                    ImageUrl = "", // Se actualizar· con la primera imagen subida si existe
+                    ImageUrl = "", // Se actualizar√° con la primera imagen subida si existe
                     Description = Product.Description ?? "",
                     Brand = Product.Brand,
                     Component = Product.Component ?? "",
@@ -108,7 +108,7 @@ namespace ComputerStore.Pages.Admin
                         ? DateTime.SpecifyKind(Product.FechaFinDescuento.Value, DateTimeKind.Utc) 
                         : null,
 
-                    // Especificaciones tÈcnicas
+                    // Especificaciones t√©cnicas
                     Procesador = Product.Procesador ?? "",
                     RAM = Product.RAM ?? "",
                     Almacenamiento = Product.Almacenamiento ?? "",
@@ -135,7 +135,7 @@ namespace ComputerStore.Pages.Admin
 
                 _logger.LogInformation("PRODUCTO CREADO ID: {Id}", productEntity.Id);
 
-                // Subir im·genes si existen
+                // Subir im√°genes si existen
                 if (Product.ImageFiles != null && Product.ImageFiles.Count > 0)
                 {
                     try
@@ -144,7 +144,7 @@ namespace ComputerStore.Pages.Admin
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogWarning(ex, "Error subiendo im·genes");
+                        _logger.LogWarning(ex, "Error subiendo im√°genes");
                     }
                 }
 
@@ -163,7 +163,7 @@ namespace ComputerStore.Pages.Admin
         {
             try
             {
-                // Prefijo basado en categorÌa
+                // Prefijo basado en categor√≠a
                 var prefijo = categoria.ToUpper() switch
                 {
                     string s when s.Contains("LAPTOP") => "LAP",
@@ -181,11 +181,11 @@ namespace ComputerStore.Pages.Admin
                     _ => "GEN"
                 };
 
-                // CÛdigo de marca (3 letras)
+                // C√≥digo de marca (3 letras)
                 var codigoMarca = string.IsNullOrWhiteSpace(marca) ? "GEN" :
                     (marca.Length >= 3 ? marca.Substring(0, 3).ToUpper() : marca.ToUpper().PadRight(3, 'X'));
 
-                // N˙mero secuencial
+                // N√∫mero secuencial
                 var ultimoNumero = await _context.Productos
                     .Where(p => p.SKU != null && p.SKU.StartsWith($"{prefijo}-{codigoMarca}-"))
                     .CountAsync();
@@ -196,7 +196,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error generando SKU autom·tico");
+                _logger.LogError(ex, "Error generando SKU autom√°tico");
                 return $"GEN-{Guid.NewGuid().ToString("N")[..8].ToUpper()}";
             }
         }
@@ -207,7 +207,7 @@ namespace ComputerStore.Pages.Admin
         [Required(ErrorMessage = "El nombre del producto es requerido")]
         public string Name { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La categorÌa es requerida")]
+        [Required(ErrorMessage = "La categor√≠a es requerida")]
         public string Category { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "El precio es requerido")]
@@ -231,7 +231,7 @@ namespace ComputerStore.Pages.Admin
         [Range(0, int.MaxValue, ErrorMessage = "El stock no puede ser negativo")]
         public int Stock { get; set; } = 10;
 
-        [Range(0, int.MaxValue, ErrorMessage = "El stock mÌnimo no puede ser negativo")]
+        [Range(0, int.MaxValue, ErrorMessage = "El stock m√≠nimo no puede ser negativo")]
         public int StockMinimo { get; set; } = 5;
 
         // ?? CAMPOS DE DESCUENTO
@@ -244,7 +244,7 @@ namespace ComputerStore.Pages.Admin
 
         public DateTime? FechaFinDescuento { get; set; }
 
-        // Especificaciones tÈcnicas OPCIONALES
+        // Especificaciones t√©cnicas OPCIONALES
         public string Procesador { get; set; } = string.Empty;
         public string RAM { get; set; } = string.Empty;
         public string Almacenamiento { get; set; } = string.Empty;

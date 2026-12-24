@@ -46,7 +46,7 @@ namespace ComputerStore.Models
         [StringLength(500)]
         public string? NotasEntrega { get; set; }
 
-        // Fechas del proceso de envÌo
+        // Fechas del proceso de env√≠o
         public DateTime FechaCreacion { get; set; } = DateTime.UtcNow; // UTC
         public DateTime? FechaRecoleccion { get; set; }
         public DateTime? FechaLlegadaCentroDistribucion { get; set; }
@@ -56,7 +56,7 @@ namespace ComputerStore.Models
         public DateTime? FechaEntrega { get; set; }
         public DateTime FechaEstimadaEntrega { get; set; } = DateTime.UtcNow.AddDays(3); // UTC
 
-        // InformaciÛn adicional del envÌo
+        // Informaci√≥n adicional del env√≠o
         [StringLength(500)]
         public string? Observaciones { get; set; }
 
@@ -79,7 +79,7 @@ namespace ComputerStore.Models
         [ForeignKey("PedidoId")]
         public virtual PedidoEntity Pedido { get; set; } = null!;
 
-        // MÈtodo para convertir a EnvioInfo (modelo existente)
+        // M√©todo para convertir a EnvioInfo (modelo existente)
         public EnvioInfo ToEnvioInfo()
         {
             var productos = this.Pedido?.Detalles?.Select(d => new ProductoEnvio
@@ -94,7 +94,7 @@ namespace ComputerStore.Models
             {
                 0 => "Compra procesada",
                 1 => productos.First().Nombre,
-                _ => $"Compra m˙ltiple ({productos.Count} productos)"
+                _ => $"Compra m√∫ltiple ({productos.Count} productos)"
             };
 
             return new EnvioInfo
@@ -117,15 +117,15 @@ namespace ComputerStore.Models
             };
         }
 
-        // MÈtodos auxiliares UI
+        // M√©todos auxiliares UI
         public string GetEstadoDescripcion()
         {
             return Estado switch
             {
                 "PREPARANDO" => "Preparando el pedido",
                 "RECOLECTADO" => "Recolectado por la transportadora",
-                "EN_CENTRO_DISTRIBUCION" => "En centro de distribuciÛn",
-                "EN_TRANSITO_A_DESTINO" => "En tr·nsito hacia destino",
+                "EN_CENTRO_DISTRIBUCION" => "En centro de distribuci√≥n",
+                "EN_TRANSITO_A_DESTINO" => "En tr√°nsito hacia destino",
                 "EN_RUTA_ENTREGA" => "En ruta de entrega a domicilio",
                 "ENTREGADO" => "Entregado exitosamente",
                 "FALLIDO" => "Intento de entrega fallido",
@@ -182,14 +182,14 @@ namespace ComputerStore.Models
         {
             return Estado switch
             {
-                "PREPARANDO" => "El pedido ser· recolectado por la transportadora",
-                "RECOLECTADO" => "El pedido se dirigir· al centro de distribuciÛn",
-                "EN_CENTRO_DISTRIBUCION" => "El pedido ser· enviado hacia tu ciudad",
-                "EN_TRANSITO_A_DESTINO" => "El pedido llegar· a tu ciudad y ser· asignado para entrega",
-                "EN_RUTA_ENTREGA" => "El repartidor se dirigir· a tu domicilio",
-                "ENTREGADO" => "°Pedido entregado! Gracias por tu compra",
-                "FALLIDO" => "Se programar· un nuevo intento de entrega",
-                _ => "InformaciÛn no disponible"
+                "PREPARANDO" => "El pedido ser√° recolectado por la transportadora",
+                "RECOLECTADO" => "El pedido se dirigir√° al centro de distribuci√≥n",
+                "EN_CENTRO_DISTRIBUCION" => "El pedido ser√° enviado hacia tu ciudad",
+                "EN_TRANSITO_A_DESTINO" => "El pedido llegar√° a tu ciudad y ser√° asignado para entrega",
+                "EN_RUTA_ENTREGA" => "El repartidor se dirigir√° a tu domicilio",
+                "ENTREGADO" => "¬°Pedido entregado! Gracias por tu compra",
+                "FALLIDO" => "Se programar√° un nuevo intento de entrega",
+                _ => "Informaci√≥n no disponible"
             };
         }
     }

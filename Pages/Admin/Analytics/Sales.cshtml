@@ -19,7 +19,7 @@
         gap: 5px
     }
     
-    /* Estilos modernos para las cards de gr·ficos */
+    /* Estilos modernos para las cards de gr√°ficos */
     .card.shadow {
         border: none;
         border-radius: 12px;
@@ -40,7 +40,7 @@
         color: #1e293b;
     }
     
-    /* KPI Cards m·s atractivas */
+    /* KPI Cards m√°s atractivas */
     .card.border-start-primary {
         border-left: 4px solid #3b82f6 !important;
         background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
@@ -102,24 +102,24 @@
     </div>
   </div>
   <div class="card-body">
-    <div class="small text-muted mb-3">Fuente: <span id="src">-</span> | Click en cualquier gr·fico para filtrar</div>
+    <div class="small text-muted mb-3">Fuente: <span id="src">-</span> | Click en cualquier gr√°fico para filtrar</div>
     
     <!-- KPIs -->
     <div class="row mb-4" id="kpiRow">
-      <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card h-100 border-start-primary shadow"><div class="card-body"><div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Ventas del Mes</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiVentasMes">$0</div><div class="small text-muted">Total HistÛrico: <span id="kpiVentasTotales">$0</span></div></div></div></div>
+      <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card h-100 border-start-primary shadow"><div class="card-body"><div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Ventas del Mes</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiVentasMes">$0</div><div class="small text-muted">Total Hist√≥rico: <span id="kpiVentasTotales">$0</span></div></div></div></div>
       <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card h-100 border-start-success shadow"><div class="card-body"><div class="text-xs font-weight-bold text-success text-uppercase mb-1">Pedidos</div><div class="h5 mb-0 font-weight-bold text-gray-800"><span id="kpiPedidosCompletados">0</span> Completados</div><div class="small text-muted">Pendientes: <span id="kpiPedidosPendientes">0</span></div></div></div></div>
-      <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card h-100 border-start-info shadow"><div class="card-body"><div class="text-xs font-weight-bold text-info text-uppercase mb-1">Transacciones</div><div class="h5 mb-0 font-weight-bold text-gray-800"><span id="kpiTxAprobadas">0</span> Aprobadas</div><div class="small text-muted">Pend: <span id="kpiTxPendientes">0</span> ï Rech: <span id="kpiTxRechazadas">0</span></div></div></div></div>
+      <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card h-100 border-start-info shadow"><div class="card-body"><div class="text-xs font-weight-bold text-info text-uppercase mb-1">Transacciones</div><div class="h5 mb-0 font-weight-bold text-gray-800"><span id="kpiTxAprobadas">0</span> Aprobadas</div><div class="small text-muted">Pend: <span id="kpiTxPendientes">0</span> ‚Ä¢ Rech: <span id="kpiTxRechazadas">0</span></div></div></div></div>
       <div class="col-12 col-md-6 col-xl-3 mb-3"><div class="card h-100 border-start-warning shadow"><div class="card-body"><div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Monto Tx Aprobadas</div><div class="h5 mb-0 font-weight-bold text-gray-800" id="kpiMontoTx">$0</div><div class="small text-muted">&nbsp;</div></div></div></div>
     </div>
 
-    <!-- Gr·ficos -->
+    <!-- Gr√°ficos -->
     <div class="row mb-4">
       <div class="col-xl-8 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ventas Mensuales (Click para filtrar)</strong></div><div class="card-body"><div style="height:320px"><canvas id="ventas"></canvas></div></div></div></div>
-      <div class="col-xl-4 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ingresos 30 dÌas (·rea)</strong></div><div class="card-body"><div style="height:320px"><canvas id="ingresos30"></canvas></div></div></div></div>
+      <div class="col-xl-4 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ingresos 30 d√≠as (√°rea)</strong></div><div class="card-body"><div style="height:320px"><canvas id="ingresos30"></canvas></div></div></div></div>
     </div>
     <div class="row mb-4">
       <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ticket Promedio (Click para filtrar)</strong></div><div class="card-body"><div style="height:320px"><canvas id="ticket"></canvas></div></div></div></div>
-      <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ventas por CategorÌa (Click para filtrar)</strong></div><div class="card-body"><div style="height:320px"><canvas id="stackCat"></canvas></div></div></div></div>
+      <div class="col-xl-6 mb-4"><div class="card shadow h-100"><div class="card-header py-2"><strong>Ventas por Categor√≠a (Click para filtrar)</strong></div><div class="card-body"><div style="height:320px"><canvas id="stackCat"></canvas></div></div></div></div>
     </div>
   </div>
 </div>
@@ -162,7 +162,7 @@ function refreshSalesBadges(){
         c.appendChild(badge('Estado: '+v,'estado',v)); 
     }); 
     sales_state.filtros.metodo.forEach(function(v){ 
-        c.appendChild(badge('MÈtodo: '+v,'metodo',v)); 
+        c.appendChild(badge('M√©todo: '+v,'metodo',v)); 
     });
 }
 
@@ -268,7 +268,7 @@ function renderAllSalesCharts() {
         comboVentas('ventas', data.ventas_mensuales.labels, data.ventas_mensuales.values);
     }
     if(data.ingresos_diarios_30) {
-        line('ingresos30', data.ingresos_diarios_30.labels, data.ingresos_diarios_30.values, 'Ingresos 30 dÌas');
+        line('ingresos30', data.ingresos_diarios_30.labels, data.ingresos_diarios_30.values, 'Ingresos 30 d√≠as');
     }
     if(data.ticket_promedio_mensual) {
         line('ticket', data.ticket_promedio_mensual.labels, data.ticket_promedio_mensual.values, 'Ticket Promedio');
@@ -293,7 +293,7 @@ function comboVentas(id,labels,values){
             labels,
             datasets:[
                 {
-                    label:'?? Ventas Mensuales',
+                    label:'Ventas Mensuales',
                     data:values,
                     backgroundColor: labels.map(function(lbl) {
                         var isFiltered = sales_state.filtros.mes.indexOf(lbl) !== -1 || sales_state.filtros.mes.indexOf(lbl.toUpperCase()) !== -1;
@@ -328,7 +328,7 @@ function comboVentas(id,labels,values){
             },
             plugins: {
                 legend: { position: 'top', labels: { usePointStyle: true, padding: 20, font: { size: 12, family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" } } },
-                tooltip: { backgroundColor: 'rgba(0, 0, 0, 0.8)', titleColor: '#ffffff', bodyColor: '#ffffff', borderColor: '#3b82f6', borderWidth: 1, cornerRadius: 12, displayColors: true, callbacks: { title: function(context){ return '?? ' + context[0].label; }, label: function(context){ return '?? Ventas: ' + fmtCur.format(context.raw); }, afterLabel: function(){ return '?? Click para filtrar por este mes'; } } }
+                tooltip: { backgroundColor: 'rgba(0, 0, 0, 0.8)', titleColor: '#ffffff', bodyColor: '#ffffff', borderColor: '#3b82f6', borderWidth: 1, cornerRadius: 12, displayColors: true, callbacks: { title: function(context){ return '?? ' + context[0].label; }, label: function(context){ return 'Ventas: ' + fmtCur.format(context.raw); }, afterLabel: function(){ return 'Click para filtrar por este mes'; } } }
             },
             scales:{
                 y:{ beginAtZero:true, grid: { color: 'rgba(0, 0, 0, 0.05)', drawBorder: false }, ticks:{ color: '#6b7280', font: { size: 11 }, callback:(v)=>fmtCur.format(v) } },
@@ -398,7 +398,7 @@ function stacked(id,labels,series){
             },
             plugins: {
                 legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rect', padding: 15, font: { size: 11, family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", weight: '500' } } },
-                tooltip: { backgroundColor: 'rgba(0, 0, 0, 0.85)', titleColor: '#ffffff', bodyColor: '#ffffff', borderColor: '#374151', borderWidth: 2, cornerRadius: 12, displayColors: true, padding: 12, callbacks: { title: function(context){ return '?? ' + context[0].label; }, label: function(context){ const categoria = context.dataset.label.replace('??? ', ''); const isFiltered = sales_state.filtros.categoria.indexOf(categoria.toUpperCase()) !== -1; return categoria + ': ' + fmtCur.format(context.raw) + (isFiltered ? ' ? (Filtrado)' : ''); }, afterTitle: function(){ return '?? Click para filtrar por categorÌa'; }, footer: function(tooltipItems){ let sum = 0; tooltipItems.forEach(function(t){ sum += t.raw; }); return '?? Total: ' + fmtCur.format(sum); } } }
+                tooltip: { backgroundColor: 'rgba(0, 0, 0, 0.85)', titleColor: '#ffffff', bodyColor: '#ffffff', borderColor: '#374151', borderWidth: 2, cornerRadius: 12, displayColors: true, padding: 12, callbacks: { title: function(context){ return '?? ' + context[0].label; }, label: function(context){ const categoria = context.dataset.label.replace('??? ', ''); const isFiltered = sales_state.filtros.categoria.indexOf(categoria.toUpperCase()) !== -1; return categoria + ': ' + fmtCur.format(context.raw) + (isFiltered ? ' ? (Filtrado)' : ''); }, afterTitle: function(){ return 'Click para filtrar por categor√≠a'; }, footer: function(tooltipItems){ let sum = 0; tooltipItems.forEach(function(t){ sum += t.raw; }); return 'Total: ' + fmtCur.format(sum); } } }
             },
             scales:{
                 x:{ stacked:true, grid: { display: false }, ticks: { color: '#6b7280', font: { size: 11, weight: '500' } } },
@@ -431,7 +431,7 @@ async function loadSales(){
     } 
 }
 
-// Crear botÛn limpiar filtros
+// Crear bot√≥n limpiar filtros
 document.addEventListener('DOMContentLoaded', function() {
     loadSales();
     
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function() {
         clearButton.id = 'clearSalesFilters';
         statusElement.parentNode.appendChild(clearButton);
         
-        // Mostrar/ocultar botÛn seg˙n haya filtros
+        // Mostrar/ocultar bot√≥n seg√∫n haya filtros
         const originalRefreshBadges = refreshSalesBadges;
         refreshSalesBadges = function() {
             originalRefreshBadges();

@@ -401,14 +401,14 @@ FodyWeavers.xsd
 # CUSTOM IGNORES FOR COMPUTERSTORE PROJECT
 # ============================================
 
-# Archivos de configuraciÛn con contraseÒas/secrets
+# Archivos de configuraci√≥n con contrase√±as/secrets
 appsettings.json
 appsettings.Development.json
 appsettings.Production.json
 appsettings.Staging.json
 appsettings.*.json
 
-# EXCEPTO el archivo de ejemplo (sin contraseÒas)
+# EXCEPTO el archivo de ejemplo (sin contrase√±as)
 !appsettings.json.example
 
 # User Secrets (ya ignorado por defecto en .NET, pero por seguridad)
@@ -424,7 +424,7 @@ secrets.json
 logs/
 *.log
 
-# Archivos temporales de migraciÛn
+# Archivos temporales de migraci√≥n
 Migrations/Temp/
 Scripts/Temp/
 
@@ -434,12 +434,12 @@ exports/
 *.xls
 *.csv
 
-# Im·genes subidas por usuarios (pueden ser grandes)
+# Im√°genes subidas por usuarios (pueden ser grandes)
 wwwroot/uploads/
-wwwroot/images/products/
+# Las fotos del cat√°logo (wwwroot/images/products) s√≠ se versionan.
 wwwroot/images/users/
 
-# EXCEPTO im·genes de ejemplo/plantilla
+# EXCEPTO im√°genes de ejemplo/plantilla
 !wwwroot/images/sample/
 !wwwroot/images/placeholder.png
 
@@ -460,15 +460,15 @@ wwwroot/images/users/
 docker-compose.override.yml
 .dockerignore
 
-# Archivos de configuraciÛn local
+# Archivos de configuraci√≥n local
 launchSettings.json
 
-# DocumentaciÛn privada con credenciales
+# Documentaci√≥n privada con credenciales
 CREDENCIALES_PRIVADAS.md
 PASSWORDS.md
 SECRETS.md
 
-# Backups autom·ticos
+# Backups autom√°ticos
 *_backup_*
 *.backup
 
@@ -493,9 +493,9 @@ yarn.lock
 *~
 
 # ============================================
-# ARCHIVOS QUE SÕ DEBEN SUBIRSE
+# ARCHIVOS QUE S√ç DEBEN SUBIRSE
 # ============================================
-# !appsettings.json.example     ? Ya est· incluido arriba
+# !appsettings.json.example     ? Ya est√° incluido arriba
 # !README.md
 # !GUIA_*.md
 # !DOCUMENTACION_*.md

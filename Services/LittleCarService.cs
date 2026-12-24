@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using ComputerStore.Models;
 using System.Collections.Concurrent;
@@ -37,49 +37,16 @@ namespace ComputerStore.Services
         // Método para obtener el carrito actual de la sesión
         public List<Products> ObtenerCarrito()
         {
+            var json = _httpContextAccessor.HttpContext?.Session.GetString(CarritoKey);
+            if (string.IsNullOrEmpty(json)) return new List<Products>();
             try
             {
-                var session = _httpContextAccessor.HttpContext?.Session;
-                if (session == null) 
-                {
-                    _logger.LogError("❌ No se pudo obtener la sesión HTTP");
-                    return new List<Products>();
-                }
-
-                var carritoJson = session.GetString(CarritoKey);
-                _logger.LogInformation("🔍 Carrito JSON de sesión: {CarritoJson}", carritoJson ?? "NULL");
-                
-                if (string.IsNullOrEmpty(carritoJson))
-                {
-                    _logger.LogInformation("📦 Carrito vacío - creando nuevo");
-                    return new List<Products>();
-                }
-
-                var carrito = JsonSerializer.Deserialize<List<Products>>(carritoJson, JsonOptions);
-                
-                if (carrito == null)
-                {
-                    _logger.LogError("❌ Error al deserializar carrito - resultado nulo");
-                    return new List<Products>();
-                }
-                
-                // Validar integridad del carrito
-                carrito = carrito.Where(p => p != null && p.Id > 0).ToList();
-                
-                _logger.LogInformation("✅ Carrito deserializado correctamente con {Count} productos", carrito.Count);
-                
-                // Log detallado de cada producto
-                foreach (var producto in carrito)
-                {
-                    _logger.LogInformation("📱 Producto deserializado: ID={Id}, Nombre={Name}, Precio={Price}", 
-      producto.Id, producto.Name, producto.Price);
-                }
-                
-                return carrito;
+                var carrito = JsonSerializer.Deserialize<List<Products>>(json, JsonOptions) ?? new List<Products>();
+                return carrito.Where(p => p != null && p.Id > 0).ToList();
             }
-            catch (Exception ex)
+            catch (JsonException ex)
             {
-                _logger.LogError(ex, "💥 Error crítico al obtener/deserializar el carrito");
+                _logger.LogError(ex, "El carrito guardado en la sesión no se pudo leer");
                 return new List<Products>();
             }
         }
@@ -101,184 +68,42 @@ namespace ComputerStore.Services
             }
         }
 
-        // Método mejorado para agregar un producto al carrito
+        // Agrega una unidad del producto; si ya estaba, el carrito no cambia.
         public int AgregarAlCarrito(Products producto)
         {
-       try
-     {
-  if (producto == null)
-      {
-     _logger.LogWarning("⚠️ Intento de agregar producto nulo");
-    throw new ArgumentNullException(nameof(producto), "El producto no puede ser nulo");
-  }
+            ArgumentNullException.ThrowIfNull(producto);
 
-  _logger.LogInformation("🛒 Agregando producto: ID={Id}, Nombre={Name}, Precio={Price}", 
-          producto.Id, producto.Name, producto.Price);
+            var carrito = ObtenerCarrito();
+            if (carrito.Any(p => p.Id == producto.Id)) return carrito.Count;
 
-     var carrito = ObtenerCarrito();
-    _logger.LogInformation("📦 Carrito actual tiene {Count} productos", carrito.Count);
-      
-    // Verificar si el producto ya está en el carrito
-      var productoExistente = carrito.FirstOrDefault(p => p.Id == producto.Id);
-  if (productoExistente != null)
-    {
-      _logger.LogInformation("⚠️ Producto {Id} ya existe en el carrito", producto.Id);
-return carrito.Count;
-  }
+            // Copia sin las imágenes secundarias, que no hacen falta en la sesión.
+            carrito.Add(new Products
+            {
+                Id = producto.Id,
+                Name = producto.Name,
+                Category = producto.Category,
+                Price = producto.Price,
+                OriginalPrice = producto.OriginalPrice,
+                ImageUrl = producto.ImageUrl,
+                Description = producto.Description,
+                Brand = producto.Brand,
+                Component = producto.Component,
+                Color = producto.Color,
+                Availability = producto.Availability,
+                Stock = producto.Stock,
+                Details = producto.Details != null ? new Dictionary<string, string>(producto.Details) : new Dictionary<string, string>()
+            });
+            GuardarCarrito(carrito);
+            _logger.LogInformation("Producto {Id} agregado al carrito ({Count} en total)", producto.Id, carrito.Count);
+            return carrito.Count;
+        }
 
-  // Crear una copia del producto para evitar referencias
-          var productoCarrito = new Products
-     {
-  Id = producto.Id,
-   Name = producto.Name,
-  Category = producto.Category,
-       Price = producto.Price,
- ImageUrl = producto.ImageUrl,
-   Description = producto.Description,
-  Brand = producto.Brand,
-  Component = producto.Component,
-     Color = producto.Color,
-    Availability = producto.Availability,
- Stock = producto.Stock,
-     OriginalPrice = producto.OriginalPrice,
-    Details = producto.Details != null ? new Dictionary<string, string>(producto.Details) : new Dictionary<string, string>()
-      };
-
-           carrito.Add(productoCarrito);
-      
-    // Intentar guardar el carrito
-    try
-     {
-      GuardarCarrito(carrito);
-    _logger.LogInformation("✅ Producto {Id} agregado exitosamente. Total: {Count}", producto.Id, carrito.Count);
-   }
-   catch (Exception exGuardar)
-          {
-     _logger.LogError(exGuardar, "❌ Error al guardar carrito después de agregar producto");
-    // Intentamos una vez más con un pequeño delay
-      Thread.Sleep(100); // Delay síncrono
-         try
-           {
-     GuardarCarrito(carrito);
-       _logger.LogInformation("✅ Carrito guardado en segundo intento");
-   }
-     catch
-     {
-       // Si falla de nuevo, removemos el producto que acabamos de agregar
-        carrito.Remove(productoCarrito);
-     throw new InvalidOperationException("No se pudo guardar el carrito. Por favor intenta de nuevo.");
-   }
-    }
-      
-    // Verificación final
-    var verificacion = ObtenerCarrito();
-_logger.LogInformation("🔍 Verificación post-guardado: {Count} productos en carrito", verificacion.Count);
-      
-  return verificacion.Count;
-     }
-   catch (Exception ex)
-   {
-    _logger.LogError(ex, "💥 Error al agregar producto {Id}", producto?.Id);
-   throw;
-  }
- }
-
-        // Método privado mejorado para guardar el carrito en la sesión
         private void GuardarCarrito(List<Products> carrito)
-  {
-     try
-      {
-    Console.WriteLine($"💾 [GuardarCarrito] INICIO");
-   
-    var httpContext = _httpContextAccessor.HttpContext;
-   if (httpContext == null)
-          {
-       Console.WriteLine($"❌ [GuardarCarrito] HttpContext es NULO");
-        _logger.LogError("❌ HttpContext es nulo");
-    throw new InvalidOperationException("No se pudo obtener el contexto HTTP");
-       }
-    
-    Console.WriteLine($"✅ [GuardarCarrito] HttpContext existe");
-
-        var session = httpContext.Session;
-    if (session == null)
-                {
-          Console.WriteLine($"❌ [GuardarCarrito] Session es NULO");
-        _logger.LogError("❌ Session es nulo");
-            throw new InvalidOperationException("No se pudo obtener la sesión HTTP");
-    }
-    
-    Console.WriteLine($"✅ [GuardarCarrito] Session existe - ID: {session.Id}");
-
-     // Forzar que la sesión se cargue si aún no lo está
-     try
-      {
-    _ = session.Id; // Esto fuerza la inicialización de la sesión
-       Console.WriteLine($"✅ [GuardarCarrito] Sesión inicializada");
-   }
-     catch (Exception ex)
         {
-            Console.WriteLine($"❌ [GuardarCarrito] Error al inicializar sesión: {ex.Message}");
-    _logger.LogError(ex, "❌ Error al inicializar sesión");
-      }
-
-// Validar carrito antes de guardar
-        var carritoLimpio = carrito.Where(p => p != null && p.Id > 0).ToList();
-      Console.WriteLine($"✅ [GuardarCarrito] Carrito limpio: {carritoLimpio.Count} productos");
-    
-  var carritoJson = JsonSerializer.Serialize(carritoLimpio, JsonOptions);
-    Console.WriteLine($"✅ [GuardarCarrito] JSON serializado - Length: {carritoJson.Length}");
-
-  _logger.LogInformation("💾 Guardando carrito: {Count} productos", carritoLimpio.Count);
-         _logger.LogInformation("📝 JSON a guardar (primeros 200 chars): {Json}", 
-      carritoJson.Length > 200 ? carritoJson.Substring(0, 200) + "..." : carritoJson);
-
-       // Guardar en sesión
-   Console.WriteLine($"💾 [GuardarCarrito] Llamando a session.SetString...");
-      session.SetString(CarritoKey, carritoJson);
-   Console.WriteLine($"✅ [GuardarCarrito] session.SetString completado");
-    
-      _logger.LogInformation("✅ Carrito guardado en sesión");
-       
-   // Verificación más tolerante
-          try
-    {
-   Console.WriteLine($"🔍 [GuardarCarrito] Verificando con session.GetString...");
-    var verificacion = session.GetString(CarritoKey);
-      Console.WriteLine($"🔍 [GuardarCarrito] Verificación retornó: {(verificacion != null ? verificacion.Length + " chars" : "NULL")}");
-  
-      if (string.IsNullOrEmpty(verificacion))
-  {
-        Console.WriteLine($"⚠️ [GuardarCarrito] Verificación vacía");
-      _logger.LogWarning("⚠️ Verificación retornó vacío, pero el guardado puede haber sido exitoso");
-   }
-         else
-        {
-    Console.WriteLine($"✅ [GuardarCarrito] Verificación exitosa");
-    _logger.LogInformation("🔍 Verificación exitosa - {Length} caracteres guardados", verificacion.Length);
-    
-    // Prueba de deserialización
-     var prueba = JsonSerializer.Deserialize<List<Products>>(verificacion, JsonOptions);
-              Console.WriteLine($"🧪 [GuardarCarrito] Deserialización: {prueba?.Count ?? 0} productos");
-        _logger.LogInformation("🧪 Prueba deserialización: {Count} productos", prueba?.Count ?? 0);
-    }
-  }
-     catch (Exception ex)
-     {
-     Console.WriteLine($"⚠️ [GuardarCarrito] Error en verificación: {ex.Message}");
-       _logger.LogWarning(ex, "⚠️ Error en verificación post-guardado, pero puede ser temporal");
-    }
-    
-    Console.WriteLine($"✅ [GuardarCarrito] FIN");
-       }
-   catch (Exception ex)
-   {
-    Console.WriteLine($"💥 [GuardarCarrito] ERROR CRÍTICO: {ex.Message}");
-    Console.WriteLine($"💥 [GuardarCarrito] Stack Trace: {ex.StackTrace}");
-    _logger.LogError(ex, "💥 Error crítico al guardar el carrito");
-  throw;
-          }
-}
+            var session = _httpContextAccessor.HttpContext?.Session
+                ?? throw new InvalidOperationException("No hay una sesión HTTP disponible");
+            session.SetString(CarritoKey, JsonSerializer.Serialize(carrito, JsonOptions));
+        }
 
         // Método mejorado para eliminar un producto del carrito
         public int EliminarDelCarrito(int id)

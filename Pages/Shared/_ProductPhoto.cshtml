@@ -1,0 +1,17 @@
+@model ComputerStore.Models.Products
+@{
+    var foto = !string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : Model.Imagenes?.OrderBy(i => i.Orden).FirstOrDefault()?.ImagenUrl;
+    var icono = Model.Category switch
+    {
+        "Laptops" => "fa-laptop", "Computadores" => "fa-desktop", "Monitores" => "fa-tv", "Periféricos" => "fa-keyboard", "Accesorios" => "fa-plug",
+        _ => Model.Component == "Memoria RAM" ? "fa-memory" : "fa-microchip"
+    };
+}
+@if (string.IsNullOrEmpty(foto))
+{
+    <div class="photo none"><i class="fas @icono"></i><span>Foto pendiente</span></div>
+}
+else
+{
+    <div class="photo"><img src="@foto" alt="@Model.Name" width="800" height="800" loading="lazy" /></div>
+}

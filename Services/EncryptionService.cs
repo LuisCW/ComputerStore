@@ -23,7 +23,7 @@ namespace ComputerStore.Services
             _configuration = configuration;
             _logger = logger;
             
-            // Usar una clave basada en el connection string para que sea única por instalación
+            // Usar una clave basada en el connection string para que sea Ãºnica por instalaciÃ³n
             var connectionString = _configuration.GetConnectionString("DefaultConnection") ?? "default";
             var keySource = $"ComputerStore_Marketing_{connectionString}";
             

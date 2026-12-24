@@ -18,7 +18,7 @@ namespace ComputerStore.Services
 
  public async Task GenerateProductsJsonAsync()
  {
- // Reestructurar la consulta para evitar el operador de propagaciÛn nula en la proyecciÛn
+ // Reestructurar la consulta para evitar el operador de propagaci√≥n nula en la proyecci√≥n
  var products = await _context.Productos
  .AsNoTracking()
  .Include(p => p.Imagenes.Where(i => i.EsPrincipal))
@@ -32,7 +32,7 @@ namespace ComputerStore.Services
  p.Brand,
  p.Description,
  p.Stock,
- ImageUrl = p.Imagenes.FirstOrDefault(i => i.EsPrincipal).ImagenUrl // Evitar el uso de ?. en la proyecciÛn
+ ImageUrl = p.Imagenes.FirstOrDefault(i => i.EsPrincipal).ImagenUrl // Evitar el uso de ?. en la proyecci√≥n
  })
  .ToListAsync();
 

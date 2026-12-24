@@ -5,6 +5,7 @@ using System.Text;
 
 namespace ComputerStore.Pages
 {
+    [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
     public class DiagnosticProductsModel : PageModel
     {
  private readonly ApplicationDbContext _context;

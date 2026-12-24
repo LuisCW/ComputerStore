@@ -1,5 +1,5 @@
-# Script de Acceso Rápido - CompuHiperMegaRed
-# Menú interactivo para gestionar tu deployment en Azure
+ï»¿# Script de Acceso RÃ¡pido - CompuHiperMegaRed
+# MenÃº interactivo para gestionar tu deployment en Azure
 
 $ResourceGroup = "CompuHiperMegaRed"
 $WebAppName = "compuhipermegared"
@@ -15,11 +15,11 @@ function Show-Menu {
     Write-Host ""
     Write-Host "1??  Abrir Sitio Web" -ForegroundColor Green
     Write-Host "2??  Ver Estado del App Service" -ForegroundColor Green
-    Write-Host "3??  Desplegar Nueva Versión" -ForegroundColor Green
-    Write-Host "4??  Reiniciar Aplicación" -ForegroundColor Green
+    Write-Host "3??  Desplegar Nueva VersiÃ³n" -ForegroundColor Green
+    Write-Host "4??  Reiniciar AplicaciÃ³n" -ForegroundColor Green
     Write-Host "5??  Ver Logs en Tiempo Real" -ForegroundColor Green
     Write-Host "6??  Descargar Logs" -ForegroundColor Green
-    Write-Host "7??  Verificar Configuración" -ForegroundColor Green
+    Write-Host "7??  Verificar ConfiguraciÃ³n" -ForegroundColor Green
     Write-Host "8??  Ver Variables de Entorno" -ForegroundColor Green
     Write-Host "9??  Abrir Azure Portal" -ForegroundColor Green
     Write-Host "0??  Salir" -ForegroundColor Red
@@ -42,7 +42,7 @@ function Show-AppStatus {
   Write-Host ""
     Write-Host "???????????????????????????????????????" -ForegroundColor Cyan
     Write-Host "Estado: $state" -ForegroundColor $(if ($state -eq "Running") { "Green" } else { "Red" })
-  Write-Host "Ubicación: $location" -ForegroundColor Yellow
+  Write-Host "UbicaciÃ³n: $location" -ForegroundColor Yellow
     Write-Host "SKU: $sku" -ForegroundColor Yellow
     Write-Host "???????????????????????????????????????" -ForegroundColor Cyan
     Write-Host ""
@@ -56,9 +56,9 @@ function Deploy-App {
 }
 
 function Restart-App {
-    Write-Host "?? Reiniciando aplicación..." -ForegroundColor Cyan
+    Write-Host "?? Reiniciando aplicaciÃ³n..." -ForegroundColor Cyan
     az webapp restart --resource-group $ResourceGroup --name $WebAppName
-    Write-Host "? Aplicación reiniciada" -ForegroundColor Green
+    Write-Host "? AplicaciÃ³n reiniciada" -ForegroundColor Green
     Start-Sleep -Seconds 2
 }
 
@@ -78,7 +78,7 @@ function Download-Logs {
 }
 
 function Verify-Config {
-  Write-Host "?? Verificando configuración..." -ForegroundColor Cyan
+  Write-Host "?? Verificando configuraciÃ³n..." -ForegroundColor Cyan
     .\verify-deployment.ps1
     Read-Host "Presiona Enter para continuar"
 }
@@ -103,10 +103,10 @@ function Open-AzurePortal {
     Start-Sleep -Seconds 2
 }
 
-# Menú Principal
+# MenÃº Principal
 do {
     Show-Menu
-    $choice = Read-Host "Selecciona una opción"
+    $choice = Read-Host "Selecciona una opciÃ³n"
     
     switch ($choice) {
         '1' { Open-Website }
@@ -120,12 +120,12 @@ do {
     '9' { Open-AzurePortal }
    '0' { 
 Write-Host ""
-    Write-Host "?? ¡Hasta luego!" -ForegroundColor Cyan
+    Write-Host "?? Â¡Hasta luego!" -ForegroundColor Cyan
             Write-Host ""
       exit
   }
  default {
-            Write-Host "? Opción inválida" -ForegroundColor Red
+            Write-Host "? OpciÃ³n invÃ¡lida" -ForegroundColor Red
    Start-Sleep -Seconds 1
         }
     }

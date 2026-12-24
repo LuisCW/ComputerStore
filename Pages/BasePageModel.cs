@@ -32,7 +32,7 @@ namespace ComputerStore.Pages
                 await _signInManager.SignOutAsync();
                 HttpContext.Session.Clear();
                 
-                // Limpiar cookies de autenticaciÛn
+                // Limpiar cookies de autenticaci√≥n
                 foreach (var cookieName in Request.Cookies.Keys)
                 {
                     if (cookieName.StartsWith("AspNetCore.Identity") || 
@@ -44,12 +44,12 @@ namespace ComputerStore.Pages
                 }
             }
             
-            // Determinar dÛnde redirigir
+            // Determinar d√≥nde redirigir
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
                 var normalizedUrl = returnUrl.ToLowerInvariant();
                 
-                // Si la p·gina requiere autenticaciÛn, ir al inicio
+                // Si la p√°gina requiere autenticaci√≥n, ir al inicio
                 if (normalizedUrl.Contains("/account/") || 
                     normalizedUrl.Contains("/littlecar") || 
                     normalizedUrl.Contains("/envios") ||
@@ -58,7 +58,7 @@ namespace ComputerStore.Pages
                     return Redirect("/");
                 }
                 
-                // Si es p·gina p˙blica, regresar ahÌ
+                // Si es p√°gina p√∫blica, regresar ah√≠
                 return Redirect(returnUrl);
             }
             

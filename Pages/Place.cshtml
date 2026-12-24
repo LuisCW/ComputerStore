@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model ComputerStore.Pages.PlaceModel
 @{
     ViewBag.Title = "Nuestra Ubicación";
@@ -161,7 +161,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Google Maps JavaScript -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBMTvHc9OcxTmJHJ5_h3d85ugdArZQdRTw&callback=initMap"></script>
     <script>
         function initMap() {
             // Coordenadas exactas de tu tienda en Chapinero, Bogotá
@@ -231,9 +230,8 @@
             });
         }
 
-        // Inicializar el mapa cuando se carga la página
-        window.onload = initMap;
     </script>
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBMTvHc9OcxTmJHJ5_h3d85ugdArZQdRTw&callback=initMap"></script>
 
     <style>
         /* Estilos adicionales para el mapa */

@@ -52,7 +52,7 @@ namespace ComputerStore.Pages.Admin
             }
         }
 
-        // ?? NUEVO: Exportar an·lisis de usuarios a Excel
+        // ?? NUEVO: Exportar an√°lisis de usuarios a Excel
         public async Task<IActionResult> OnGetExportUsersAnalysisAsync()
         {
             try
@@ -67,7 +67,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Error al exportar an·lisis de usuarios: {ex.Message}";
+                TempData["ErrorMessage"] = $"Error al exportar an√°lisis de usuarios: {ex.Message}";
                 return RedirectToPage();
             }
         }
@@ -112,7 +112,7 @@ namespace ComputerStore.Pages.Admin
                     TipoDocumento = NewAdmin.TipoDocumento,
                     NumeroDocumento = NewAdmin.NumeroDocumento,
                     Direccion = NewAdmin.Direccion ?? "",
-                    Ciudad = NewAdmin.Ciudad ?? "Bogot·",
+                    Ciudad = NewAdmin.Ciudad ?? "Bogot√°",
                     Departamento = NewAdmin.Departamento ?? "Cundinamarca",
                     CodigoPostal = NewAdmin.CodigoPostal ?? "111071",
                     PhoneNumber = NewAdmin.PhoneNumber ?? "",
@@ -167,12 +167,12 @@ namespace ComputerStore.Pages.Admin
                     {
                         await _userManager.AddToRoleAsync(user, "User");
                     }
-                    TempData["SuccessMessage"] = $"Se removiÛ el rol de administrador a {user.UserName}.";
+                    TempData["SuccessMessage"] = $"Se removi√≥ el rol de administrador a {user.UserName}.";
                 }
                 else
                 {
                     await _userManager.AddToRoleAsync(user, "Admin");
-                    TempData["SuccessMessage"] = $"Se asignÛ el rol de administrador a {user.UserName}.";
+                    TempData["SuccessMessage"] = $"Se asign√≥ el rol de administrador a {user.UserName}.";
                 }
             }
             catch (Exception ex)

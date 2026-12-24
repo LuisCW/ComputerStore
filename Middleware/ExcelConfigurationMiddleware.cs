@@ -27,7 +27,7 @@ namespace ComputerStore.Middleware
                             // Configurar EPPlus 5.x
                             ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
                             
-                            // Test b·sico
+                            // Test b√°sico
                             using (var testPackage = new ExcelPackage())
                             {
                                 var testWorksheet = testPackage.Workbook.Worksheets.Add("Test");
@@ -40,7 +40,7 @@ namespace ComputerStore.Middleware
                                 }
                                 else
                                 {
-                                    Console.WriteLine("?? EPPlus configurado pero con problemas de generaciÛn");
+                                    Console.WriteLine("?? EPPlus configurado pero con problemas de generaci√≥n");
                                 }
                             }
                             

@@ -27,7 +27,7 @@ namespace ComputerStore.Pages.Admin.Analytics
         public double ROI { get; set; }
         public double RetentionRate { get; set; }
 
-        // Datos específicos para marketing analytics - USANDO DATOS REALES
+        // Datos especÃ­ficos para marketing analytics - USANDO DATOS REALES
         public List<CanalROIData> ROIPorCanal { get; set; } = new();
         public decimal PresupuestoTotalMarketing => ROIPorCanal.Sum(r => r.Costo);
         public decimal IngresosTotalMarketing => ROIPorCanal.Sum(r => r.Ingresos);
@@ -38,7 +38,7 @@ namespace ComputerStore.Pages.Admin.Analytics
         public string PeorCanal => ROIPorCanal.OrderBy(c => c.ROI).FirstOrDefault()?.Canal ?? "N/A";
         public int TotalConversiones => ROIPorCanal.Sum(r => r.Conversiones);
 
-        // Datos históricos del CAC
+        // Datos histÃ³ricos del CAC
         public List<CACEvolutionData> CACEvolution { get; set; } = new();
 
         public async Task OnGetAsync()
@@ -64,7 +64,7 @@ namespace ComputerStore.Pages.Admin.Analytics
                 .Where(p => p.FechaCreacion >= inicioMes)
                 .Sum(p => p.Total);
 
-            // Clientes únicos
+            // Clientes Ãºnicos
             ClientesUnicos = pedidosCompletados
                 .Where(p => !string.IsNullOrEmpty(p.UserId))
                 .Select(p => p.UserId)
@@ -82,11 +82,11 @@ namespace ComputerStore.Pages.Admin.Analytics
             // CAC REAL basado en costos reales de marketing
             CAC = ClientesUnicos > 0 && costosMarketing > 0 ? costosMarketing / ClientesUnicos : AOV * 0.15m;
 
-            // Tráfico estimado
+            // TrÃ¡fico estimado
             var trafficoEstimado = Math.Max(PedidosCompletados * 75, 1000);
             ConversionRate = trafficoEstimado > 0 ? (double)PedidosCompletados / trafficoEstimado * 100 : 0;
 
-            // Análisis de retención
+            // AnÃ¡lisis de retenciÃ³n
             var comprasPorCliente = pedidosCompletados
                 .Where(p => !string.IsNullOrEmpty(p.UserId))
                 .GroupBy(p => p.UserId)
@@ -114,7 +114,7 @@ namespace ComputerStore.Pages.Admin.Analytics
         {
             try
             {
-                // Obtener datos REALES de MarketingCosts de los últimos 30 días
+                // Obtener datos REALES de MarketingCosts de los Ãºltimos 30 dÃ­as
                 var hace30Dias = DateTime.UtcNow.AddDays(-30);
                 
                 var costosMarketing = await _context.MarketingCosts
@@ -133,7 +133,7 @@ namespace ComputerStore.Pages.Admin.Analytics
 
                 if (costosMarketing.Any())
                 {
-                    // Obtener ingresos por canal basados en el método de atribución
+                    // Obtener ingresos por canal basados en el mÃ©todo de atribuciÃ³n
                     var ingresosPorCanal = await CalcularIngresosPorCanal(hace30Dias);
 
                     foreach (var costoCanal in costosMarketing)
@@ -176,7 +176,7 @@ namespace ComputerStore.Pages.Admin.Analytics
         {
             try
             {
-                // Método de atribución: dividir ingresos proporcionalmente según el gasto por canal
+                // MÃ©todo de atribuciÃ³n: dividir ingresos proporcionalmente segÃºn el gasto por canal
                 var totalCostos = await _context.MarketingCosts
                     .Where(m => m.Fecha >= desde)
                     .SumAsync(m => m.CostoTotal);
@@ -200,7 +200,7 @@ namespace ComputerStore.Pages.Admin.Analytics
                     // Aplicar multiplicador basado en el tipo de canal
                     var multiplicador = canal.Canal switch
                     {
-                        "SEO" => 2.5m,      // SEO tiene mejor ROI orgánico
+                        "SEO" => 2.5m,      // SEO tiene mejor ROI orgÃ¡nico
                         "Referrals" => 3.0m, // Referrals son muy efectivos
                         "Email" => 4.0m,    // Email marketing tiene excelente ROI
                         "Google Ads" => 1.2m, // PPC tiene ROI moderado
@@ -226,7 +226,7 @@ namespace ComputerStore.Pages.Admin.Analytics
                 var evolution = new List<CACEvolutionData>();
                 var now = DateTime.UtcNow;
 
-                // Calcular CAC de los últimos 6 meses usando datos reales
+                // Calcular CAC de los Ãºltimos 6 meses usando datos reales
                 for (int i = 5; i >= 0; i--)
                 {
                     var mesInicio = now.AddMonths(-i).AddDays(-now.Day + 1);
@@ -277,8 +277,8 @@ namespace ComputerStore.Pages.Admin.Analytics
             {
                 new() { Canal = "Google Ads", Ingresos = 8500000, Costo = 1800000, ROI = 4.7, Conversiones = 15, Descripcion = "Anuncios pagados en Google", Clicks = 280, Impresiones = 12000 },
                 new() { Canal = "Facebook Ads", Ingresos = 6200000, Costo = 1200000, ROI = 5.2, Conversiones = 12, Descripcion = "Publicidad en redes sociales", Clicks = 350, Impresiones = 20000 },
-                new() { Canal = "SEO", Ingresos = 4800000, Costo = 400000, ROI = 12.0, Conversiones = 18, Descripcion = "Búsquedas orgánicas y contenido", Clicks = 0, Impresiones = 0 },
-                new() { Canal = "Email", Ingresos = 3200000, Costo = 180000, ROI = 17.8, Conversiones = 8, Descripcion = "Campañas de email", Clicks = 0, Impresiones = 0 },
+                new() { Canal = "SEO", Ingresos = 4800000, Costo = 400000, ROI = 12.0, Conversiones = 18, Descripcion = "BÃºsquedas orgÃ¡nicas y contenido", Clicks = 0, Impresiones = 0 },
+                new() { Canal = "Email", Ingresos = 3200000, Costo = 180000, ROI = 17.8, Conversiones = 8, Descripcion = "CampaÃ±as de email", Clicks = 0, Impresiones = 0 },
                 new() { Canal = "Referrals", Ingresos = 2100000, Costo = 350000, ROI = 6.0, Conversiones = 6, Descripcion = "Programa de referidos", Clicks = 0, Impresiones = 0 }
             };
         }
@@ -289,8 +289,8 @@ namespace ComputerStore.Pages.Admin.Analytics
             {
                 "Google Ads" => "Anuncios pagados en Google Search y Display",
                 "Facebook Ads" => "Publicidad en Facebook e Instagram",
-                "SEO" => "Posicionamiento orgánico en buscadores",
-                "Email" => "Marketing por correo electrónico",
+                "SEO" => "Posicionamiento orgÃ¡nico en buscadores",
+                "Email" => "Marketing por correo electrÃ³nico",
                 "Referrals" => "Programa de referidos y afiliados",
                 _ => "Canal de marketing digital"
             };

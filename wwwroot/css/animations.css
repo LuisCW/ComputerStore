@@ -67,7 +67,7 @@
 }
 
 /* Responsive Media Queries */
-/* Responsive para mÛviles */
+/* Responsive para m√≥viles */
 @media (max-width: 768px) {
     .sidebar {
         position: fixed !important;
@@ -311,7 +311,7 @@
     background-color: #374151 !important;
 }
 
-/* Soporte para body.dark-mode (para p·ginas individuales como Index) */
+/* Soporte para body.dark-mode (para p√°ginas individuales como Index) */
 body.dark-mode {
     background: linear-gradient(135deg, #111827 0%, #1f2937 100%) !important;
     color: #f9fafb !important;
@@ -334,7 +334,7 @@ body.dark-mode .form-control {
     color: #f9fafb !important;
 }
 
-/* Estilos especÌficos para tÈrminos y condiciones */
+/* Estilos espec√≠ficos para t√©rminos y condiciones */
 [data-theme="dark"] .terms-header,
 [data-theme="dark"] .terms-footer,
 body.dark-mode .terms-header,

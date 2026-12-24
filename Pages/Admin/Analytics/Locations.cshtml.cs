@@ -25,7 +25,7 @@ namespace ComputerStore.Pages.Admin.Analytics
         public int ClientesTotales { get; set; }
         public int PedidosTotales { get; set; }
 
-        // Datos para los gr·ficos
+        // Datos para los gr√°ficos
         public List<UbicacionVentaData> VentasPorCiudad { get; set; } = new();
         public List<UbicacionVentaData> VentasPorDepartamento { get; set; } = new();
         public List<UbicacionClienteData> ClientesPorCiudad { get; set; } = new();
@@ -33,7 +33,7 @@ namespace ComputerStore.Pages.Admin.Analytics
         public List<MapaCiudadData> DatosMapaCiudades { get; set; } = new();
         public List<TreemapData> TreemapDepartamentos { get; set; } = new();
 
-        // Datos especÌficos para mapa de Colombia
+        // Datos espec√≠ficos para mapa de Colombia
         public List<MapaDepartamentoData> DatosMapaDepartamentos { get; set; } = new();
         public decimal VentasPromedioPorCiudad => VentasPorCiudad.Any() ? VentasPorCiudad.Average(v => v.TotalVentas) : 0;
 
@@ -85,7 +85,7 @@ namespace ComputerStore.Pages.Admin.Analytics
                 .Where(u => !string.IsNullOrEmpty(u.Ciudad) && !string.IsNullOrEmpty(u.Departamento))
                 .ToListAsync();
 
-            // KPIs b·sicos
+            // KPIs b√°sicos
             TotalCiudades = usuarios.Select(u => u.Ciudad.ToUpper()).Distinct().Count();
 
             // CORREGIR: Calcular departamentos con mapeo correcto
@@ -220,9 +220,9 @@ namespace ComputerStore.Pages.Admin.Analytics
             // Coordenadas de ciudades principales de Colombia
             var coordenadasCiudades = new Dictionary<string, (double lat, double lng)>
             {
-                ["BOGOT¡"] = (4.7110, -74.0721),
+                ["BOGOT√Å"] = (4.7110, -74.0721),
                 ["BOGOTA"] = (4.7110, -74.0721),
-                ["MEDELLÕN"] = (6.2476, -75.5658),
+                ["MEDELL√çN"] = (6.2476, -75.5658),
                 ["MEDELLIN"] = (6.2476, -75.5658),
                 ["CALI"] = (3.4516, -76.5320),
                 ["BARRANQUILLA"] = (10.9685, -74.7813),
@@ -230,38 +230,38 @@ namespace ComputerStore.Pages.Admin.Analytics
                 ["BUCARAMANGA"] = (7.1253, -73.1198),
                 ["PEREIRA"] = (4.8133, -75.6961),
                 ["SANTA MARTA"] = (11.2408, -74.2099),
-                ["IBAGU…"] = (4.4389, -75.2322),
+                ["IBAGU√â"] = (4.4389, -75.2322),
                 ["IBAGUE"] = (4.4389, -75.2322),
-                ["C⁄CUTA"] = (7.8939, -72.5078),
+                ["C√öCUTA"] = (7.8939, -72.5078),
                 ["CUCUTA"] = (7.8939, -72.5078),
                 ["VILLAVICENCIO"] = (4.1420, -73.6266),
                 ["MANIZALES"] = (5.0670, -75.5174),
                 ["NEIVA"] = (2.9273, -75.2819),
                 ["ARMENIA"] = (4.5339, -75.6811),
-                ["MONTERÕA"] = (8.7479, -75.8814),
+                ["MONTER√çA"] = (8.7479, -75.8814),
                 ["MONTERIA"] = (8.7479, -75.8814),
                 ["VALLEDUPAR"] = (10.4631, -73.2532),
                 ["PASTO"] = (1.2136, -77.2811),
                 ["SINCELEJO"] = (9.3044, -75.3977),
                 ["FLORENCIA"] = (1.6144, -75.6062),
-                ["POPAY¡N"] = (2.4448, -76.6147),
+                ["POPAY√ÅN"] = (2.4448, -76.6147),
                 ["POPAYANRAIL"] = (2.4448, -76.6147),
                 ["TUNJA"] = (5.5353, -73.3678),
-                ["QUIBD”"] = (5.6947, -76.6611),
+                ["QUIBD√ì"] = (5.6947, -76.6611),
                 ["QUIBDO"] = (5.6947, -76.6611),
                 ["RIOHACHA"] = (11.5444, -72.9072),
                 ["YOPAL"] = (5.3375, -72.3958),
                 ["ARAUCA"] = (7.0903, -70.7619),
                 ["LETICIA"] = (-4.2153, -69.9406),
                 // AGREGAR: Ciudades de Cundinamarca
-                ["CHÕA"] = (4.8579, -74.0559),
+                ["CH√çA"] = (4.8579, -74.0559),
                 ["CHIA"] = (4.8579, -74.0559),
                 ["SOACHA"] = (4.5793, -74.2093),
-                ["FUSAGASUG¡"] = (4.3425, -74.3642),
+                ["FUSAGASUG√Å"] = (4.3425, -74.3642),
                 ["GIRARDOT"] = (4.3011, -74.8009),
-                ["ZIPAQUIR¡"] = (5.0220, -74.0039),
-                ["FACATATIV¡"] = (4.8144, -74.3555),
-                ["CAJIC¡"] = (4.9187, -74.0283),
+                ["ZIPAQUIR√Å"] = (5.0220, -74.0039),
+                ["FACATATIV√Å"] = (4.8144, -74.3555),
+                ["CAJIC√Å"] = (4.9187, -74.0283),
                 ["LA CALERA"] = (4.7219, -73.9678)
             };
 
@@ -325,21 +325,21 @@ namespace ComputerStore.Pages.Admin.Analytics
             TreemapDepartamentos = treemapData;
         }
 
-        // CORREGIR: FunciÛn clave para mapear departamentos correctamente
+        // CORREGIR: Funci√≥n clave para mapear departamentos correctamente
         private string MapearDepartamentoCorrectamente(string ciudad, string departamentoOriginal)
         {
             var ciudadUpper = ciudad.ToUpper();
 
-            // Bogot· siempre es Bogot· DC, independiente del departamento original
-            if (ciudadUpper == "BOGOT¡" || ciudadUpper == "BOGOTA")
+            // Bogot√° siempre es Bogot√° DC, independiente del departamento original
+            if (ciudadUpper == "BOGOT√Å" || ciudadUpper == "BOGOTA")
             {
-                return "BOGOT¡ DC";
+                return "BOGOT√Å DC";
             }
 
-            // Ciudades de Cundinamarca (excluyendo Bogot·)
+            // Ciudades de Cundinamarca (excluyendo Bogot√°)
             var ciudadesCundinamarca = new[] {
-                "CHÕA", "CHIA", "SOACHA", "FUSAGASUG¡", "GIRARDOT",
-                "ZIPAQUIR¡", "FACATATIV¡", "CAJIC¡", "LA CALERA"
+                "CH√çA", "CHIA", "SOACHA", "FUSAGASUG√Å", "GIRARDOT",
+                "ZIPAQUIR√Å", "FACATATIV√Å", "CAJIC√Å", "LA CALERA"
             };
 
             if (ciudadesCundinamarca.Contains(ciudadUpper))
@@ -353,20 +353,20 @@ namespace ComputerStore.Pages.Admin.Analytics
 
         private bool EsCiudadDelDepartamento(string ciudad, string departamento)
         {
-            // CORREGIR: Mapeo actualizado con separaciÛn Bogot·/Cundinamarca
+            // CORREGIR: Mapeo actualizado con separaci√≥n Bogot√°/Cundinamarca
             var mapeoDepto = new Dictionary<string, string[]>
             {
-                ["BOGOT¡ DC"] = new[] { "BOGOT¡", "BOGOTA" },
-                ["CUNDINAMARCA"] = new[] { "CHÕA", "CHIA", "SOACHA", "FUSAGASUG¡", "GIRARDOT", "ZIPAQUIR¡", "FACATATIV¡", "CAJIC¡", "LA CALERA" },
-                ["ANTIOQUIA"] = new[] { "MEDELLÕN", "MEDELLIN", "BELLO", "ITAG‹Õ", "ENVIGADO", "RIONEGRO", "SABANETA" },
-                ["VALLE DEL CAUCA"] = new[] { "CALI", "PALMIRA", "BUENAVENTURA", "TULU¡", "CARTAGO", "BUGA" },
-                ["ATL¡NTICO"] = new[] { "BARRANQUILLA", "SOLEDAD", "MALAMBO" },
-                ["BOLÕVAR"] = new[] { "CARTAGENA", "MAGANGU…", "TURBACO" },
-                ["SANTANDER"] = new[] { "BUCARAMANGA", "FLORIDABLANCA", "GIR”N", "PIEDECUESTA" },
+                ["BOGOT√Å DC"] = new[] { "BOGOT√Å", "BOGOTA" },
+                ["CUNDINAMARCA"] = new[] { "CH√çA", "CHIA", "SOACHA", "FUSAGASUG√Å", "GIRARDOT", "ZIPAQUIR√Å", "FACATATIV√Å", "CAJIC√Å", "LA CALERA" },
+                ["ANTIOQUIA"] = new[] { "MEDELL√çN", "MEDELLIN", "BELLO", "ITAG√ú√ç", "ENVIGADO", "RIONEGRO", "SABANETA" },
+                ["VALLE DEL CAUCA"] = new[] { "CALI", "PALMIRA", "BUENAVENTURA", "TULU√Å", "CARTAGO", "BUGA" },
+                ["ATL√ÅNTICO"] = new[] { "BARRANQUILLA", "SOLEDAD", "MALAMBO" },
+                ["BOL√çVAR"] = new[] { "CARTAGENA", "MAGANGU√â", "TURBACO" },
+                ["SANTANDER"] = new[] { "BUCARAMANGA", "FLORIDABLANCA", "GIR√ìN", "PIEDECUESTA" },
                 ["RISARALDA"] = new[] { "PEREIRA", "DOSQUEBRADAS", "LA VIRGINIA" },
-                ["MAGDALENA"] = new[] { "SANTA MARTA", "CI…NAGA", "FUNDACI”N" },
-                ["TOLIMA"] = new[] { "IBAGU…", "IBAGUE", "ESPINAL", "MELGAR" },
-                ["NORTE DE SANTANDER"] = new[] { "C⁄CUTA", "CUCUTA", "VILLA DEL ROSARIO", "LOS PATIOS" }
+                ["MAGDALENA"] = new[] { "SANTA MARTA", "CI√âNAGA", "FUNDACI√ìN" },
+                ["TOLIMA"] = new[] { "IBAGU√â", "IBAGUE", "ESPINAL", "MELGAR" },
+                ["NORTE DE SANTANDER"] = new[] { "C√öCUTA", "CUCUTA", "VILLA DEL ROSARIO", "LOS PATIOS" }
             };
 
             var deptoKey = departamento.ToUpper();
@@ -395,37 +395,37 @@ namespace ComputerStore.Pages.Admin.Analytics
         {
             VentasPorCiudad = new List<UbicacionVentaData>
             {
-                new() { Ubicacion = "BOGOT¡", TotalVentas = 35900000, CantidadPedidos = 15, TicketPromedio = 2393333 },
-                new() { Ubicacion = "CHÕA", TotalVentas = 6200000, CantidadPedidos = 1, TicketPromedio = 6200000 },
-                new() { Ubicacion = "MEDELLÕN", TotalVentas = 4700000, CantidadPedidos = 1, TicketPromedio = 4700000 }
+                new() { Ubicacion = "BOGOT√Å", TotalVentas = 35900000, CantidadPedidos = 15, TicketPromedio = 2393333 },
+                new() { Ubicacion = "CH√çA", TotalVentas = 6200000, CantidadPedidos = 1, TicketPromedio = 6200000 },
+                new() { Ubicacion = "MEDELL√çN", TotalVentas = 4700000, CantidadPedidos = 1, TicketPromedio = 4700000 }
             };
 
             VentasPorDepartamento = new List<UbicacionVentaData>
             {
-                new() { Ubicacion = "BOGOT¡ DC", TotalVentas = 35900000, CantidadPedidos = 15, TicketPromedio = 2393333 },
+                new() { Ubicacion = "BOGOT√Å DC", TotalVentas = 35900000, CantidadPedidos = 15, TicketPromedio = 2393333 },
                 new() { Ubicacion = "CUNDINAMARCA", TotalVentas = 6200000, CantidadPedidos = 1, TicketPromedio = 6200000 },
                 new() { Ubicacion = "ANTIOQUIA", TotalVentas = 4700000, CantidadPedidos = 1, TicketPromedio = 4700000 }
             };
 
             ClientesPorCiudad = new List<UbicacionClienteData>
             {
-                new() { Ubicacion = "BOGOT¡", TotalClientes = 5, ClientesActivos = 5 },
-                new() { Ubicacion = "CHÕA", TotalClientes = 1, ClientesActivos = 1 },
-                new() { Ubicacion = "MEDELLÕN", TotalClientes = 1, ClientesActivos = 1 }
+                new() { Ubicacion = "BOGOT√Å", TotalClientes = 5, ClientesActivos = 5 },
+                new() { Ubicacion = "CH√çA", TotalClientes = 1, ClientesActivos = 1 },
+                new() { Ubicacion = "MEDELL√çN", TotalClientes = 1, ClientesActivos = 1 }
             };
 
             ClientesPorDepartamento = new List<UbicacionClienteData>
             {
-                new() { Ubicacion = "BOGOT¡ DC", TotalClientes = 5, ClientesActivos = 5 },
+                new() { Ubicacion = "BOGOT√Å DC", TotalClientes = 5, ClientesActivos = 5 },
                 new() { Ubicacion = "CUNDINAMARCA", TotalClientes = 1, ClientesActivos = 1 },
                 new() { Ubicacion = "ANTIOQUIA", TotalClientes = 1, ClientesActivos = 1 }
             };
 
             TotalCiudades = 3;
             TotalDepartamentos = 3;
-            CiudadTopVentas = "BOGOT¡";
+            CiudadTopVentas = "BOGOT√Å";
             VentasCiudadTop = 35900000;
-            DepartamentoTopVentas = "BOGOT¡ DC";
+            DepartamentoTopVentas = "BOGOT√Å DC";
             VentasDepartamentoTop = 35900000;
             ClientesTotales = 7;
             PedidosTotales = 17;

@@ -39,7 +39,7 @@ namespace ComputerStore.Services
                 var uploadsPath = Path.Combine(_environment.WebRootPath, "uploads", "products", productoId.ToString());
                 Directory.CreateDirectory(uploadsPath);
 
-                // Obtener el orden m·ximo actual para este producto
+                // Obtener el orden m√°ximo actual para este producto
                 var maxOrden = await _context.ProductoImagenes
                     .Where(pi => pi.ProductoId == productoId)
                     .MaxAsync(pi => (int?)pi.Orden) ?? 0;
@@ -56,12 +56,12 @@ namespace ComputerStore.Services
                     }
                 }
 
-                _logger.LogInformation("Subidas {Count} im·genes para producto {ProductoId}", uploadedUrls.Count, productoId);
+                _logger.LogInformation("Subidas {Count} im√°genes para producto {ProductoId}", uploadedUrls.Count, productoId);
                 return uploadedUrls;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error subiendo im·genes para producto {ProductoId}", productoId);
+                _logger.LogError(ex, "Error subiendo im√°genes para producto {ProductoId}", productoId);
                 throw;
             }
         }
@@ -93,12 +93,12 @@ namespace ComputerStore.Services
         {
             try
             {
-                // Generar nombre ˙nico para el archivo
+                // Generar nombre √∫nico para el archivo
                 var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
                 var fileName = $"{Guid.NewGuid()}{fileExtension}";
                 var filePath = Path.Combine(uploadsPath, fileName);
 
-                // Guardar archivo fÌsico
+                // Guardar archivo f√≠sico
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     await file.CopyToAsync(stream);
@@ -107,7 +107,7 @@ namespace ComputerStore.Services
                 // Generar URL relativa
                 var imageUrl = $"/uploads/products/{productoId}/{fileName}";
 
-                // Verificar si es la primera imagen (ser· principal por defecto)
+                // Verificar si es la primera imagen (ser√° principal por defecto)
                 var esPrimeraImagen = !await _context.ProductoImagenes.AnyAsync(pi => pi.ProductoId == productoId);
 
                 // Guardar en base de datos
@@ -125,7 +125,7 @@ namespace ComputerStore.Services
                 _context.ProductoImagenes.Add(productoImagen);
                 await _context.SaveChangesAsync();
 
-                // Si es la primera imagen, actualizar tambiÈn el campo ImageUrl del producto para compatibilidad
+                // Si es la primera imagen, actualizar tambi√©n el campo ImageUrl del producto para compatibilidad
                 if (esPrimeraImagen)
                 {
                     var producto = await _context.Productos.FindAsync(productoId);
@@ -153,7 +153,7 @@ namespace ComputerStore.Services
                 if (imagen == null)
                     return false;
 
-                // Eliminar archivo fÌsico
+                // Eliminar archivo f√≠sico
                 var filePath = Path.Combine(_environment.WebRootPath, imageUrl.TrimStart('/'));
                 if (File.Exists(filePath))
                 {
@@ -175,7 +175,7 @@ namespace ComputerStore.Services
                     {
                         otraImagen.EsPrincipal = true;
                         
-                        // Actualizar tambiÈn el producto
+                        // Actualizar tambi√©n el producto
                         var producto = await _context.Productos.FindAsync(imagen.ProductoId);
                         if (producto != null)
                         {
@@ -184,7 +184,7 @@ namespace ComputerStore.Services
                     }
                     else
                     {
-                        // No quedan im·genes, limpiar el producto
+                        // No quedan im√°genes, limpiar el producto
                         var producto = await _context.Productos.FindAsync(imagen.ProductoId);
                         if (producto != null)
                         {
@@ -214,7 +214,7 @@ namespace ComputerStore.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error obteniendo im·genes para producto {ProductoId}", productoId);
+                _logger.LogError(ex, "Error obteniendo im√°genes para producto {ProductoId}", productoId);
                 return new List<ProductoImagen>();
             }
         }
@@ -223,7 +223,7 @@ namespace ComputerStore.Services
         {
             try
             {
-                // Quitar principal de todas las im·genes del producto
+                // Quitar principal de todas las im√°genes del producto
                 var imagenesProducto = await _context.ProductoImagenes
                     .Where(pi => pi.ProductoId == productoId)
                     .ToListAsync();
@@ -261,7 +261,7 @@ namespace ComputerStore.Services
             
             return allowedExtensions.Contains(extension) && 
                    file.Length > 0 && 
-                   file.Length <= 10 * 1024 * 1024; // 10MB m·ximo
+                   file.Length <= 10 * 1024 * 1024; // 10MB m√°ximo
         }
     }
 }

@@ -198,7 +198,7 @@
     }
 </style>
 
-<!-- Animaciones CSS en lÌnea para evitar problemas con Razor -->
+<!-- Animaciones CSS en l√≠nea para evitar problemas con Razor -->
 <style type="text/css">
     .loading-spinner {
         animation: spin 1s linear infinite;
@@ -257,9 +257,9 @@
     <div class="row mb-4">
         <div class="col-xl-3 col-md-6 mb-3">
             <div class="kpi-card animate-fade-in" onclick="drillDownKPI('cac')">
-                <div class="kpi-label">?? CAC Estimado</div>
+                <div class="kpi-label">CAC Estimado</div>
                 <div class="kpi-value" id="kpiCAC">Cargando...</div>
-                <div class="kpi-sublabel">Costo de AdquisiciÛn de Cliente</div>
+                <div class="kpi-sublabel">Costo de Adquisici√≥n de Cliente</div>
                 <div class="position-absolute top-0 end-0 m-2">
                     <i class="fas fa-arrow-up text-success" id="kpiCACTrend" style="display: none;"></i>
                 </div>
@@ -267,7 +267,7 @@
         </div>
         <div class="col-xl-3 col-md-6 mb-3">
             <div class="kpi-card animate-fade-in" onclick="drillDownKPI('ltv')">
-                <div class="kpi-label">?? LTV Estimado</div>
+                <div class="kpi-label">LTV Estimado</div>
                 <div class="kpi-value" id="kpiLTV">Cargando...</div>
                 <div class="kpi-sublabel">Valor de Vida del Cliente</div>
                 <div class="position-absolute top-0 end-0 m-2">
@@ -277,7 +277,7 @@
         </div>
         <div class="col-xl-3 col-md-6 mb-3">
             <div class="kpi-card animate-fade-in" onclick="drillDownKPI('conversion')">
-                <div class="kpi-label">?? Conversion Rate</div>
+                <div class="kpi-label">Conversion Rate</div>
                 <div class="kpi-value" id="kpiCR">Cargando...</div>
                 <div class="kpi-sublabel">Pedidos / Visitas</div>
                 <div class="position-absolute top-0 end-0 m-2">
@@ -287,7 +287,7 @@
         </div>
         <div class="col-xl-3 col-md-6 mb-3">
             <div class="kpi-card animate-fade-in" onclick="drillDownKPI('aov')">
-                <div class="kpi-label">?? AOV</div>
+                <div class="kpi-label">AOV</div>
                 <div class="kpi-value" id="kpiAOV">Cargando...</div>
                 <div class="kpi-sublabel">Ticket Promedio</div>
                 <div class="position-absolute top-0 end-0 m-2">
@@ -299,7 +299,7 @@
 
     <!-- INSIGHTS PRINCIPALES -->
     <div id="mainInsights" class="mb-4">
-        <!-- Se llenar· din·micamente -->
+        <!-- Se llenar√° din√°micamente -->
     </div>
 
     <!-- RECOMENDACIONES Y PREDICCIONES -->
@@ -307,7 +307,7 @@
         <div class="col-xl-4 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? Recomendaciones Inteligentes</span>
+                    <span>Recomendaciones Inteligentes</span>
                     <span class="loading-spinner" id="recommendationsLoader" style="display: none;"></span>
                 </div>
                 <div class="p-3">
@@ -322,7 +322,7 @@
         <div class="col-xl-4 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? Predicciones 30 DÌas</span>
+                    <span>Predicciones 30 D√≠as</span>
                     <span class="loading-spinner" id="predictionsLoader" style="display: none;"></span>
                 </div>
                 <div class="p-3">
@@ -337,7 +337,7 @@
         <div class="col-xl-4 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? Oportunidades de Mejora</span>
+                    <span>Oportunidades de Mejora</span>
                     <span class="loading-spinner" id="opportunitiesLoader" style="display: none;"></span>
                 </div>
                 <div class="p-3">
@@ -351,12 +351,12 @@
         </div>
     </div>
 
-    <!-- GR¡FICOS INTERACTIVOS -->
+    <!-- GR√ÅFICOS INTERACTIVOS -->
     <div class="row mb-4">
         <div class="col-xl-6 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? Embudo de ConversiÛn Interactivo</span>
+                    <span>Embudo de Conversi√≥n Interactivo</span>
                     <div class="d-flex gap-2">
                         <button class="btn btn-sm btn-outline-primary" onclick="exportChart('funnel')">
                             <i class="fas fa-download"></i>
@@ -374,7 +374,7 @@
         <div class="col-xl-6 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? ROI por Canal de Marketing</span>
+                    <span>ROI por Canal de Marketing</span>
                     <div class="d-flex gap-2">
                         <button class="btn btn-sm btn-outline-primary" onclick="exportChart('roi')">
                             <i class="fas fa-download"></i>
@@ -391,17 +391,17 @@
         </div>
     </div>
 
-    <!-- GR¡FICO PRINCIPAL DE TR¡FICO -->
+    <!-- GR√ÅFICO PRINCIPAL DE TR√ÅFICO -->
     <div class="row mb-4">
         <div class="col-12">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? Performance Timeline - Tr·fico vs Conversiones vs Ingresos</span>
+                    <span>Performance Timeline - Tr√°fico vs Conversiones vs Ingresos</span>
                     <div class="d-flex gap-2">
                         <select id="timeRange" class="form-select form-select-sm" style="width: auto;">
-                            <option value="30">⁄ltimos 30 dÌas</option>
-                            <option value="7">⁄ltimos 7 dÌas</option>
-                            <option value="90">⁄ltimos 90 dÌas</option>
+                            <option value="30">√öltimos 30 d√≠as</option>
+                            <option value="7">√öltimos 7 d√≠as</option>
+                            <option value="90">√öltimos 90 d√≠as</option>
                         </select>
                         <button class="btn btn-sm btn-outline-primary" onclick="exportChart('traffic')">
                             <i class="fas fa-download"></i>
@@ -415,12 +415,12 @@
         </div>
     </div>
 
-    <!-- GR¡FICOS ADICIONALES -->
+    <!-- GR√ÅFICOS ADICIONALES -->
     <div class="row mb-4">
         <div class="col-xl-6 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? An·lisis de RetenciÛn de Clientes</span>
+                    <span>An√°lisis de Retenci√≥n de Clientes</span>
                     <button class="btn btn-sm btn-outline-info" onclick="showRetentionDetails()">
                         <i class="fas fa-info-circle"></i>
                     </button>
@@ -433,7 +433,7 @@
         <div class="col-xl-6 mb-4">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? Performance por CategorÌa</span>
+                    <span>Performance por Categor√≠a</span>
                     <button class="btn btn-sm btn-outline-info" onclick="showCategoryDetails()">
                         <i class="fas fa-info-circle"></i>
                     </button>
@@ -445,12 +445,12 @@
         </div>
     </div>
 
-    <!-- AN¡LISIS PREDICTIVO -->
+    <!-- AN√ÅLISIS PREDICTIVO -->
     <div class="row mb-4">
         <div class="col-12">
             <div class="chart-card">
                 <div class="chart-header">
-                    <span>?? An·lisis Predictivo y Proyecciones de Ingresos</span>
+                    <span>An√°lisis Predictivo y Proyecciones de Ingresos</span>
                     <div class="d-flex gap-2">
                         <button class="btn btn-sm btn-outline-success" onclick="togglePredictionScenarios()">
                             <i class="fas fa-layer-group"></i> Escenarios
@@ -473,12 +473,12 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="drillDownTitle">An·lisis Detallado</h5>
+                <h5 class="modal-title" id="drillDownTitle">An√°lisis Detallado</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <div id="drillDownContent">
-                    <!-- Contenido din·mico -->
+                    <!-- Contenido din√°mico -->
                 </div>
             </div>
         </div>
@@ -496,7 +496,7 @@
         let activeFilters = { canal: [], etapa: [], fecha: [] };
         const formatter = new Intl.NumberFormat('es-CO', {style: 'currency', currency: 'COP', maximumFractionDigits: 0});
         
-        // ConfiguraciÛn de colores moderna
+        // Configuraci√≥n de colores moderna
         const colorPalette = {
             primary: ['#667eea', '#764ba2', '#f093fb', '#f5576c'],
             success: ['#4facfe', '#00f2fe', '#43e97b', '#38f9d7'],
@@ -510,9 +510,9 @@
             }
         };
 
-        // ========== INICIALIZACI”N ==========
+        // ========== INICIALIZACI√ìN ==========
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('?? Inicializando Marketing Analytics Avanzado...');
+            console.log('Inicializando Marketing Analytics Avanzado...');
             initializeAdvancedAnalytics();
         });
 
@@ -540,7 +540,7 @@
                 }
                 
                 marketingData = await response.json();
-                console.log('?? Datos de marketing cargados:', marketingData);
+                console.log('Datos de marketing cargados:', marketingData);
                 
                 // Procesar datos
                 updateKPIs(marketingData);
@@ -551,18 +551,18 @@
                 
             } catch (error) {
                 console.error('? Error cargando datos:', error);
-                updateConnectionStatus('Error de conexiÛn', 'danger');
+                updateConnectionStatus('Error de conexi√≥n', 'danger');
                 throw error;
             }
         }
 
-        // ========== ACTUALIZACI”N DE KPIs ==========
+        // ========== ACTUALIZACI√ìN DE KPIs ==========
         function updateKPIs(data) {
             const marketing = data.marketing_metrics || {};
             
-            console.log('?? Actualizando KPIs avanzados:', marketing);
+            console.log('Actualizando KPIs avanzados:', marketing);
             
-            // Aplicar filtros a las mÈtricas
+            // Aplicar filtros a las m√©tricas
             let multiplier = calculateFilterMultiplier();
             
             // Actualizar valores
@@ -619,49 +619,49 @@
             const marketing = data.marketing_metrics || {};
             const insights = [];
             
-            // An·lisis de ROI
+            // An√°lisis de ROI
             const roi = marketing.roi || 0;
             if (roi > 5) {
                 insights.push({
                     type: 'success',
-                    title: '?? ROI Excepcional',
-                    message: `ROI de ${roi.toFixed(1)}:1 indica una estrategia muy exitosa. ${marketing.mejor_canal_roi || 'Ciertos canales'} est·n funcionando excepcionalmente bien.`,
-                    action: 'Escalar inversiÛn en canales exitosos'
+                    title: 'ROI Excepcional',
+                    message: `ROI de ${roi.toFixed(1)}:1 indica una estrategia muy exitosa. ${marketing.mejor_canal_roi || 'Ciertos canales'} est√°n funcionando excepcionalmente bien.`,
+                    action: 'Escalar inversi√≥n en canales exitosos'
                 });
             } else if (roi < 2) {
                 insights.push({
                     type: 'danger',
-                    title: '?? ROI CrÌtico',
-                    message: `ROI de ${roi.toFixed(1)}:1 est· por debajo del mÌnimo recomendado. RevisiÛn urgente de estrategia necesaria.`,
-                    action: 'Optimizar campaÒas inmediatamente'
+                    title: 'ROI Cr√≠tico',
+                    message: `ROI de ${roi.toFixed(1)}:1 est√° por debajo del m√≠nimo recomendado. Revisi√≥n urgente de estrategia necesaria.`,
+                    action: 'Optimizar campa√±as inmediatamente'
                 });
             }
             
-            // An·lisis de eficiencia
+            // An√°lisis de eficiencia
             const eficiencia = marketing.eficiencia_presupuesto || 0;
             if (eficiencia > 80) {
                 insights.push({
                     type: 'success',
-                    title: '?? Alta Eficiencia',
-                    message: `Eficiencia de presupuesto del ${eficiencia.toFixed(0)}%. El presupuesto se est· utilizando de manera Ûptima.`,
+                    title: 'Alta Eficiencia',
+                    message: `Eficiencia de presupuesto del ${eficiencia.toFixed(0)}%. El presupuesto se est√° utilizando de manera √≥ptima.`,
                     action: 'Mantener estrategia actual'
                 });
             } else if (eficiencia < 40) {
                 insights.push({
                     type: 'warning',
-                    title: '?? Mejorar Eficiencia',
-                    message: `Eficiencia del ${eficiencia.toFixed(0)}% sugiere oportunidades de optimizaciÛn significativas.`,
+                    title: 'Mejorar Eficiencia',
+                    message: `Eficiencia del ${eficiencia.toFixed(0)}% sugiere oportunidades de optimizaci√≥n significativas.`,
                     action: 'Redistribuir presupuesto'
                 });
             }
             
-            // An·lisis temporal
+            // An√°lisis temporal
             if (marketing.mejor_dia_semana && marketing.mejor_hora_compra) {
                 insights.push({
                     type: 'info',
-                    title: '? PatrÛn Temporal',
+                    title: '? Patr√≥n Temporal',
                     message: `Los ${marketing.mejor_dia_semana} entre las ${marketing.mejor_hora_compra} muestran el mejor rendimiento.`,
-                    action: 'Concentrar campaÒas en horarios Ûptimos'
+                    action: 'Concentrar campa√±as en horarios √≥ptimos'
                 });
             }
             
@@ -681,7 +681,7 @@
                         <div>
                             <h6 class="mb-2">${insight.title}</h6>
                             <p class="mb-2">${insight.message}</p>
-                            <small class="text-muted"><strong>AcciÛn recomendada:</strong> ${insight.action}</small>
+                            <small class="text-muted"><strong>Acci√≥n recomendada:</strong> ${insight.action}</small>
                         </div>
                         <button class="btn btn-sm btn-outline-${insight.type}" onclick="drillDownInsight('${insight.type}')">
                             <i class="fas fa-chevron-right"></i>
@@ -694,20 +694,20 @@
 
         // ========== FUNCIONES DE INTERACTIVIDAD ==========
         function drillDownKPI(kpiType) {
-            console.log('?? Drill down en KPI:', kpiType);
-            // AquÌ implementarÌas el drill down especÌfico para cada KPI
+            console.log('Drill down en KPI:', kpiType);
+            // Aqu√≠ implementar√≠as el drill down espec√≠fico para cada KPI
             showKPIDetails(kpiType);
         }
 
         function drillDownChart(chartType) {
-            console.log('?? Drill down en gr·fico:', chartType);
-            // AquÌ implementarÌas el drill down especÌfico para cada gr·fico
+            console.log('Drill down en gr√°fico:', chartType);
+            // Aqu√≠ implementar√≠as el drill down espec√≠fico para cada gr√°fico
             showChartDetails(chartType);
         }
 
         function exportChart(chartId) {
-            console.log('?? Exportando gr·fico:', chartId);
-            // Implementar exportaciÛn de gr·ficos
+            console.log('Exportando gr√°fico:', chartId);
+            // Implementar exportaci√≥n de gr√°ficos
             if (marketingCharts[chartId]) {
                 const link = document.createElement('a');
                 link.href = marketingCharts[chartId].toBase64Image();
@@ -723,7 +723,7 @@
             // Aplicar efectos de filtros
             if (activeFilters.etapa.length > 0) {
                 if (activeFilters.etapa.includes('COMPRA')) {
-                    multiplier *= 1.15; // Enfoque en conversiÛn
+                    multiplier *= 1.15; // Enfoque en conversi√≥n
                 } else if (activeFilters.etapa.includes('VISITAS')) {
                     multiplier *= 0.85; // Enfoque en awareness
                 }
@@ -803,16 +803,16 @@
 
         function showError(message) {
             console.error('?', message);
-            // Implementar notificaciÛn de error
+            // Implementar notificaci√≥n de error
         }
 
-        // ========== FUNCIONES DE ACTUALIZACI”N ==========
+        // ========== FUNCIONES DE ACTUALIZACI√ìN ==========
         document.getElementById('refreshButton').addEventListener('click', async () => {
             try {
                 showLoader();
                 await loadMarketingData();
                 hideLoader();
-                console.log('?? Datos actualizados correctamente');
+                console.log('Datos actualizados correctamente');
             } catch (error) {
                 hideLoader();
                 showError('Error actualizando datos');
@@ -832,13 +832,13 @@
             }
         }
 
-        // ========== RENDERIZADO DE GR¡FICOS (PLACEHOLDER) ==========
+        // ========== RENDERIZADO DE GR√ÅFICOS (PLACEHOLDER) ==========
         function renderAllCharts(data) {
-            console.log('?? Renderizando todos los gr·ficos...');
-            // AquÌ implementarÌas el renderizado de todos los gr·ficos
+            console.log('Renderizando todos los gr√°ficos...');
+            // Aqu√≠ implementar√≠as el renderizado de todos los gr√°ficos
             // usando los datos reales y la interactividad avanzada
         }
 
-        console.log('?? Marketing Analytics Avanzado cargado completamente');
+        console.log('Marketing Analytics Avanzado cargado completamente');
     </script>
 }

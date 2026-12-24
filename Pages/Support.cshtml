@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model ComputerStore.Pages.SupportModel
 @{
     ViewData["Title"] = "Soporte Técnico";
@@ -9,7 +9,6 @@
     <div class="row mb-5">
         <div class="col-12">
             <div class="hero-section bg-primary text-white p-5 rounded-4 shadow-lg position-relative overflow-hidden">
-                <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(59, 130, 246, 0.7)), url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\"><defs><pattern id=\"grain\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><circle cx=\"50\" cy=\"50\" r=\"1\" fill=\"%23ffffff\" opacity=\"0.1\"/></pattern></defs><rect width=\"100%\" height=\"100%\" fill=\"url(%23grain)\"/></svg>'); z-index: 1;"></div>
                 <div class="position-relative text-center" style="z-index: 2;">
                     <i class="fas fa-tools fa-4x mb-3 text-warning"></i>
                     <h1 class="display-4 fw-bold mb-3">Soporte Técnico Especializado</h1>
@@ -624,26 +623,6 @@
         });
 
         // Animaciones al hacer scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Aplicar animaciones a las tarjetas
-        document.querySelectorAll('.service-card, .pricing-card, .process-step').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
-        });
     </script>
 }

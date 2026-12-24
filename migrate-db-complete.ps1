@@ -1,35 +1,35 @@
-# Script COMPLETO para Migrar TODOS los Datos a Supabase
+ï»¿# Script COMPLETO para Migrar TODOS los Datos a Supabase
 # Este script LIMPIA Supabase y migra TODO desde tu BD local
 
 Write-Host "========================================" -ForegroundColor Green
-Write-Host "?? MIGRACIÓN COMPLETA A SUPABASE" -ForegroundColor Green
+Write-Host "?? MIGRACIÃ“N COMPLETA A SUPABASE" -ForegroundColor Green
 Write-Host "========================================`n" -ForegroundColor Green
 
-# Configuración BD Local
+# ConfiguraciÃ³n BD Local
 $LocalDB = "ComputerStoreDB"
 $LocalHost = "localhost"
 $LocalPort = "5432"
 $LocalUser = "postgres"
-$LocalPassword = "Abcdefghij123"
+$LocalPassword = $env:LOCAL_DB_PASSWORD
 
-# Configuración Supabase
+# ConfiguraciÃ³n Supabase
 $SupabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $SupabaseDB = "postgres"
 $SupabaseUser = "postgres"
-$SupabasePassword = "CwJ4jyBHT2FBX_x"
+$SupabasePassword = $env:SUPABASE_DB_PASSWORD
 $SupabasePort = "5432"
 
 Write-Host "??  ADVERTENCIA:" -ForegroundColor Yellow
-Write-Host "   Este script ELIMINARÁ todos los datos en Supabase" -ForegroundColor Yellow
-Write-Host "   y los reemplazará con los datos de tu BD local.`n" -ForegroundColor Yellow
+Write-Host "   Este script ELIMINARÃ todos los datos en Supabase" -ForegroundColor Yellow
+Write-Host "   y los reemplazarÃ¡ con los datos de tu BD local.`n" -ForegroundColor Yellow
 
-$confirm = Read-Host "¿Deseas continuar? (S/N)"
+$confirm = Read-Host "Â¿Deseas continuar? (S/N)"
 if ($confirm -ne "S" -and $confirm -ne "s") {
-    Write-Host "? Operación cancelada" -ForegroundColor Red
+    Write-Host "? OperaciÃ³n cancelada" -ForegroundColor Red
     exit
 }
 
-# Función para encontrar herramientas PostgreSQL
+# FunciÃ³n para encontrar herramientas PostgreSQL
 function Find-PostgresTool {
     param([string]$ToolName)
     
@@ -83,8 +83,8 @@ if (-not $pgDumpPath -or -not $psqlPath) {
     if (-not $pgDumpPath) { Write-Host "   ? pg_dump no encontrado" -ForegroundColor Red }
     if (-not $psqlPath) { Write-Host "   ? psql no encontrado" -ForegroundColor Red }
     
-    Write-Host "`n?? Solución:" -ForegroundColor Yellow
-    Write-Host "1. Verifica que PostgreSQL esté instalado" -ForegroundColor Gray
+    Write-Host "`n?? SoluciÃ³n:" -ForegroundColor Yellow
+    Write-Host "1. Verifica que PostgreSQL estÃ© instalado" -ForegroundColor Gray
     Write-Host "2. Agrega el directorio bin de PostgreSQL al PATH:" -ForegroundColor Gray
     Write-Host '   $env:Path += ";C:\Program Files\PostgreSQL\17\bin"' -ForegroundColor Cyan
     Write-Host "3. O cierra y abre PowerShell como Administrador`n" -ForegroundColor Gray
@@ -116,7 +116,7 @@ $env:PGSSLMODE = "disable"
 $productCountQuery = 'SELECT COUNT(*) FROM "Productos"'
 $localCheckResult = & $psql -h $LocalHost -p $LocalPort -U $LocalUser -d $LocalDB -t -c $productCountQuery 2>&1
 
-# Filtrar solo números del resultado
+# Filtrar solo nÃºmeros del resultado
 $localProductCount = "0"
 foreach ($line in $localCheckResult) {
     if ($line -match '^\s*\d+\s*$') {
@@ -127,14 +127,14 @@ foreach ($line in $localCheckResult) {
 
 if ($LASTEXITCODE -ne 0 -or [int]$localProductCount -eq 0) {
     Write-Host "`n? No se pudo conectar a la BD local o no hay productos" -ForegroundColor Red
-    Write-Host "Último error:" -ForegroundColor Yellow
+    Write-Host "Ãšltimo error:" -ForegroundColor Yellow
     Write-Host "$localCheckResult`n" -ForegroundColor Gray
 
     Write-Host "   Verifica que:" -ForegroundColor Yellow
-    Write-Host "   1. PostgreSQL esté corriendo (servicio activo)" -ForegroundColor Gray
+    Write-Host "   1. PostgreSQL estÃ© corriendo (servicio activo)" -ForegroundColor Gray
     Write-Host "   2. La base de datos 'ComputerStoreDB' exista" -ForegroundColor Gray
     Write-Host "   3. El usuario 'postgres' tenga acceso" -ForegroundColor Gray
-    Write-Host "   4. La contraseña sea correcta" -ForegroundColor Gray
+    Write-Host "   4. La contraseÃ±a sea correcta" -ForegroundColor Gray
     Write-Host "   5. La tabla 'Productos' exista`n" -ForegroundColor Gray
     
     Write-Host "?? Para verificar el servicio PostgreSQL:" -ForegroundColor Cyan
@@ -145,11 +145,11 @@ if ($LASTEXITCODE -ne 0 -or [int]$localProductCount -eq 0) {
   exit 1
 }
 
-Write-Host "? Conexión a BD local exitosa" -ForegroundColor Green
+Write-Host "? ConexiÃ³n a BD local exitosa" -ForegroundColor Green
 Write-Host "?? Productos en BD local: $localProductCount`n" -ForegroundColor Cyan
 
 if ([int]$localProductCount -eq 0) {
-    Write-Host "??  La BD local no tiene productos. ¿Deseas continuar? (S/N)" -ForegroundColor Yellow
+    Write-Host "??  La BD local no tiene productos. Â¿Deseas continuar? (S/N)" -ForegroundColor Yellow
     $confirmEmpty = Read-Host
     if ($confirmEmpty -ne "S" -and $confirmEmpty -ne "s") {
         Remove-Item Env:\PGPASSWORD
@@ -241,12 +241,12 @@ $env:PGPASSWORD = $SupabasePassword
 
 Write-Host "? Datos importados a Supabase`n" -ForegroundColor Green
 
-# 7. Verificar migración
+# 7. Verificar migraciÃ³n
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "7??  VERIFICANDO MIGRACIÓN" -ForegroundColor Cyan
+Write-Host "7??  VERIFICANDO MIGRACIÃ“N" -ForegroundColor Cyan
 Write-Host "========================================`n" -ForegroundColor Cyan
 
-Write-Host "?? Datos en Supabase después de migración:" -ForegroundColor Yellow
+Write-Host "?? Datos en Supabase despuÃ©s de migraciÃ³n:" -ForegroundColor Yellow
 
 $verificationQuery = 'SELECT (SELECT COUNT(*) FROM "AspNetUsers") as usuarios, (SELECT COUNT(*) FROM "AspNetRoles") as roles, (SELECT COUNT(*) FROM "Productos") as productos, (SELECT COUNT(*) FROM "Categorias") as categorias, (SELECT COUNT(*) FROM "Pedidos") as pedidos, (SELECT COUNT(*) FROM "DetallesPedido") as detalles_pedido, (SELECT COUNT(*) FROM "__EFMigrationsHistory") as migraciones;'
 
@@ -257,7 +257,7 @@ Write-Host ""
 
 # 8. Comparar Local vs Supabase
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "8??  COMPARACIÓN FINAL" -ForegroundColor Cyan
+Write-Host "8??  COMPARACIÃ“N FINAL" -ForegroundColor Cyan
 Write-Host "========================================`n" -ForegroundColor Cyan
 
 Write-Host "Comparando cantidades de registros...`n" -ForegroundColor Yellow
@@ -352,29 +352,29 @@ Remove-Item Env:\PGPASSWORD
 
 # Resultado Final
 Write-Host "`n========================================" -ForegroundColor Green
-Write-Host "? MIGRACIÓN COMPLETADA" -ForegroundColor Green
+Write-Host "? MIGRACIÃ“N COMPLETADA" -ForegroundColor Green
 Write-Host "========================================`n" -ForegroundColor Green
 
 Write-Host "?? Resumen:" -ForegroundColor Cyan
-Write-Host "   • Productos migrados: $supabaseProducts" -ForegroundColor White
-Write-Host "• Usuarios migrados: $supabaseUsers" -ForegroundColor White
-Write-Host "   • Backup guardado: backup-complete.sql`n" -ForegroundColor White
+Write-Host "   â€¢ Productos migrados: $supabaseProducts" -ForegroundColor White
+Write-Host "â€¢ Usuarios migrados: $supabaseUsers" -ForegroundColor White
+Write-Host "   â€¢ Backup guardado: backup-complete.sql`n" -ForegroundColor White
 
 if ($localProducts -eq $supabaseProducts -and [int]$supabaseProducts -gt 0) {
-    Write-Host "?? ¡Migración exitosa! Todos los datos fueron transferidos.`n" -ForegroundColor Green
+    Write-Host "?? Â¡MigraciÃ³n exitosa! Todos los datos fueron transferidos.`n" -ForegroundColor Green
     
-    Write-Host "?? Próximos pasos:" -ForegroundColor Yellow
+    Write-Host "?? PrÃ³ximos pasos:" -ForegroundColor Yellow
     Write-Host "   1??  Ejecuta: .\fix-azure-connection.ps1" -ForegroundColor Cyan
     Write-Host "   2??  Ejecuta: .\deploy-app.ps1" -ForegroundColor Cyan
     Write-Host "   3??  Abre: https://compuhipermegared.azurewebsites.net`n" -ForegroundColor Cyan
 } else {
-    Write-Host "??  La migración completó pero hay diferencias." -ForegroundColor Yellow
+    Write-Host "??  La migraciÃ³n completÃ³ pero hay diferencias." -ForegroundColor Yellow
     Write-Host "   Revisa los mensajes anteriores.`n" -ForegroundColor Yellow
     
  Write-Host "?? Para investigar:" -ForegroundColor Cyan
-    Write-Host "   • Revisa backup-complete.sql" -ForegroundColor Gray
-    Write-Host "   • Ejecuta este script nuevamente`n" -ForegroundColor Gray
+    Write-Host "   â€¢ Revisa backup-complete.sql" -ForegroundColor Gray
+    Write-Host "   â€¢ Ejecuta este script nuevamente`n" -ForegroundColor Gray
 }
 
-Write-Host "?? Nota: El backup local se guardó como 'backup-complete.sql'" -ForegroundColor Gray
-Write-Host "         Puedes eliminarlo si la migración fue exitosa.`n" -ForegroundColor Gray
+Write-Host "?? Nota: El backup local se guardÃ³ como 'backup-complete.sql'" -ForegroundColor Gray
+Write-Host "         Puedes eliminarlo si la migraciÃ³n fue exitosa.`n" -ForegroundColor Gray

@@ -1,4 +1,4 @@
-# Script para Migrar Base de Datos Local a Supabase
+ï»¿# Script para Migrar Base de Datos Local a Supabase
 # Ejecutar ANTES de deploy-app.ps1
 
 Write-Host "???  Migrando Base de Datos a Supabase..." -ForegroundColor Green
@@ -6,12 +6,12 @@ Write-Host "???  Migrando Base de Datos a Supabase..." -ForegroundColor Green
 $LocalDB = "ComputerStoreDB"
 $LocalHost = "localhost"
 $LocalUser = "postgres"
-$LocalPassword = "Abcdefghij123"
+$LocalPassword = $env:LOCAL_DB_PASSWORD
 
 $SupabaseHost = "db.xakfuxhafqbelwankypo.supabase.co"
 $SupabaseDB = "postgres"
 $SupabaseUser = "postgres"
-$SupabasePassword = "CwJ4jyBHT2FBX_x"
+$SupabasePassword = $env:SUPABASE_DB_PASSWORD
 $SupabasePort = "5432"
 
 # Verificar si pg_dump existe
@@ -47,8 +47,8 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "? Base de datos migrada exitosamente" -ForegroundColor Green
 }
 
-# 3. Verificar migración
-Write-Host "`n?? Verificando migración..." -ForegroundColor Cyan
+# 3. Verificar migraciÃ³n
+Write-Host "`n?? Verificando migraciÃ³n..." -ForegroundColor Cyan
 $verification = @"
 SELECT 
     (SELECT COUNT(*) FROM ""AspNetUsers"") as usuarios,
@@ -59,7 +59,7 @@ SELECT
 $env:PGPASSWORD = $SupabasePassword
 $verification | psql -h $SupabaseHost -U $SupabaseUser -d $SupabaseDB -p $SupabasePort
 
-Write-Host "`n? Migración completada!" -ForegroundColor Green
+Write-Host "`n? MigraciÃ³n completada!" -ForegroundColor Green
 Write-Host "`n??  Siguiente paso: Ejecutar deploy-app.ps1" -ForegroundColor Magenta
 
 # Cleanup

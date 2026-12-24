@@ -75,11 +75,11 @@ namespace ComputerStore.Models
 
         public DateTime? FechaActualizacion { get; set; }
 
-        // Especificaciones tÈcnicas como JSON
+        // Especificaciones t√©cnicas como JSON
         [Column(TypeName = "text")]
         public string? DetailsJson { get; set; }
 
-        // Campos especÌficos para Laptops/Computadores
+        // Campos espec√≠ficos para Laptops/Computadores
         [StringLength(200)]
         public string? Procesador { get; set; }
 
@@ -98,7 +98,7 @@ namespace ComputerStore.Models
         [StringLength(100)]
         public string? SistemaOperativo { get; set; }
 
-        // Campos especÌficos para PerifÈricos - Mouse
+        // Campos espec√≠ficos para Perif√©ricos - Mouse
         [StringLength(50)]
         public string? DPI { get; set; }
 
@@ -108,7 +108,7 @@ namespace ComputerStore.Models
         [StringLength(50)]
         public string? Peso { get; set; }
 
-        // Campos especÌficos para PerifÈricos - Teclado
+        // Campos espec√≠ficos para Perif√©ricos - Teclado
         [StringLength(100)]
         public string? Switch { get; set; }
 
@@ -118,7 +118,7 @@ namespace ComputerStore.Models
         [StringLength(50)]
         public string? Layout { get; set; }
 
-        // Campos especÌficos para Monitores
+        // Campos espec√≠ficos para Monitores
         [StringLength(100)]
         public string? Resolucion { get; set; }
 
@@ -151,7 +151,7 @@ namespace ComputerStore.Models
                 if (!TieneDescuento || !PorcentajeDescuento.HasValue)
                     return Price;
 
-                // Verificar si el descuento est· vigente
+                // Verificar si el descuento est√° vigente
                 var ahora = DateTime.UtcNow;
                 if (FechaInicioDescuento.HasValue && ahora < FechaInicioDescuento.Value)
                     return Price;
@@ -164,7 +164,7 @@ namespace ComputerStore.Models
             }
         }
 
-        // ?? NUEVO: Verificar si el descuento est· activo
+        // ?? NUEVO: Verificar si el descuento est√° activo
         [NotMapped]
         public bool DescuentoActivo
         {
@@ -193,7 +193,7 @@ namespace ComputerStore.Models
             {
                 var details = new Dictionary<string, string>();
 
-                // Agregar campos especÌficos seg˙n la categorÌa
+                // Agregar campos espec√≠ficos seg√∫n la categor√≠a
                 if (!string.IsNullOrEmpty(Category))
                 {
                     switch (Category.ToLower())
@@ -204,12 +204,12 @@ namespace ComputerStore.Models
                             if (!string.IsNullOrEmpty(Procesador)) details["Procesador"] = Procesador;
                             if (!string.IsNullOrEmpty(RAM)) details["RAM"] = RAM;
                             if (!string.IsNullOrEmpty(Almacenamiento)) details["Almacenamiento"] = Almacenamiento;
-                            if (!string.IsNullOrEmpty(TarjetaGrafica)) details["Tarjeta Gr·fica"] = TarjetaGrafica;
+                            if (!string.IsNullOrEmpty(TarjetaGrafica)) details["Tarjeta Gr√°fica"] = TarjetaGrafica;
                             if (!string.IsNullOrEmpty(Pantalla)) details["Pantalla"] = Pantalla;
                             if (!string.IsNullOrEmpty(SistemaOperativo)) details["Sistema Operativo"] = SistemaOperativo;
                             break;
 
-                        case "perifÈricos":
+                        case "perif√©ricos":
                             // Para mouse
                             if (!string.IsNullOrEmpty(DPI)) details["DPI"] = DPI;
                             if (!string.IsNullOrEmpty(Botones)) details["Botones"] = Botones;
@@ -217,23 +217,23 @@ namespace ComputerStore.Models
                             
                             // Para teclado
                             if (!string.IsNullOrEmpty(Switch)) details["Switch"] = Switch;
-                            if (!string.IsNullOrEmpty(Retroiluminacion)) details["RetroiluminaciÛn"] = Retroiluminacion;
+                            if (!string.IsNullOrEmpty(Retroiluminacion)) details["Retroiluminaci√≥n"] = Retroiluminacion;
                             if (!string.IsNullOrEmpty(Layout)) details["Layout"] = Layout;
                             break;
 
                         case "monitores":
-                            if (!string.IsNullOrEmpty(Resolucion)) details["ResoluciÛn"] = Resolucion;
+                            if (!string.IsNullOrEmpty(Resolucion)) details["Resoluci√≥n"] = Resolucion;
                             if (!string.IsNullOrEmpty(Frecuencia)) details["Frecuencia"] = Frecuencia;
                             if (!string.IsNullOrEmpty(Panel)) details["Panel"] = Panel;
                             if (!string.IsNullOrEmpty(HDR)) details["HDR"] = HDR;
-                            if (!string.IsNullOrEmpty(Pantalla)) details["TamaÒo"] = Pantalla;
+                            if (!string.IsNullOrEmpty(Pantalla)) details["Tama√±o"] = Pantalla;
                             break;
                     }
                 }
 
                 // Campos comunes
                 if (!string.IsNullOrEmpty(Conectividad)) details["Conectividad"] = Conectividad;
-                if (!string.IsNullOrEmpty(Garantia)) details["GarantÌa"] = Garantia;
+                if (!string.IsNullOrEmpty(Garantia)) details["Garant√≠a"] = Garantia;
 
                 // Si hay JSON adicional, agregarlo
                 if (!string.IsNullOrEmpty(DetailsJson))
@@ -254,7 +254,7 @@ namespace ComputerStore.Models
                     }
                     catch
                     {
-                        // Ignorar errores de deserializaciÛn
+                        // Ignorar errores de deserializaci√≥n
                     }
                 }
 
@@ -264,7 +264,7 @@ namespace ComputerStore.Models
             {
                 if (value == null)
                 {
-                    // Limpiar todos los campos especÌficos
+                    // Limpiar todos los campos espec√≠ficos
                     Procesador = null;
                     RAM = null;
                     Almacenamiento = null;
@@ -287,7 +287,7 @@ namespace ComputerStore.Models
                     return;
                 }
 
-                // Separar campos especÌficos del JSON general
+                // Separar campos espec√≠ficos del JSON general
                 var jsonDetails = new Dictionary<string, string>();
 
                 foreach (var kvp in value)
@@ -303,12 +303,12 @@ namespace ComputerStore.Models
                         case "almacenamiento":
                             Almacenamiento = kvp.Value;
                             break;
-                        case "tarjeta gr·fica":
+                        case "tarjeta gr√°fica":
                         case "tarjetagrafica":
                             TarjetaGrafica = kvp.Value;
                             break;
                         case "pantalla":
-                        case "tamaÒo":
+                        case "tama√±o":
                             Pantalla = kvp.Value;
                             break;
                         case "sistema operativo":
@@ -327,14 +327,14 @@ namespace ComputerStore.Models
                         case "switch":
                             Switch = kvp.Value;
                             break;
-                        case "retroiluminaciÛn":
+                        case "retroiluminaci√≥n":
                         case "retroiluminacion":
                             Retroiluminacion = kvp.Value;
                             break;
                         case "layout":
                             Layout = kvp.Value;
                             break;
-                        case "resoluciÛn":
+                        case "resoluci√≥n":
                         case "resolucion":
                             Resolucion = kvp.Value;
                             break;
@@ -350,12 +350,12 @@ namespace ComputerStore.Models
                         case "conectividad":
                             Conectividad = kvp.Value;
                             break;
-                        case "garantÌa":
+                        case "garant√≠a":
                         case "garantia":
                             Garantia = kvp.Value;
                             break;
                         default:
-                            // Campos que no tienen columna especÌfica van al JSON
+                            // Campos que no tienen columna espec√≠fica van al JSON
                             jsonDetails[kvp.Key] = kvp.Value;
                             break;
                     }
@@ -368,7 +368,7 @@ namespace ComputerStore.Models
             }
         }
 
-        // MÈtodo para convertir a Products (modelo existente)
+        // M√©todo para convertir a Products (modelo existente)
         public Products ToProducts()
         {
             // Calcular precio final considerando descuentos activos

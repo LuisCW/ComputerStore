@@ -1,4 +1,4 @@
-# Azure Deployment Script para ComputerStore
+ï»¿# Azure Deployment Script para ComputerStore
 # Ejecutar en PowerShell como Administrador
 
 Write-Host "?? Iniciando Despliegue en Azure..." -ForegroundColor Green
@@ -11,7 +11,7 @@ $WebAppName = "compuhipermegared"
 $Runtime = "DOTNETCORE:8.0"
 
 # 1. Login en Azure
-Write-Host "`n?? Iniciando sesión en Azure..." -ForegroundColor Cyan
+Write-Host "`n?? Iniciando sesiÃ³n en Azure..." -ForegroundColor Cyan
 az login --use-device-code
 
 # 2. Crear Resource Group
@@ -39,7 +39,7 @@ Write-Host "`n?? Configurando Connection String..." -ForegroundColor Cyan
 az webapp config connection-string set `
     --resource-group $ResourceGroup `
     --name $WebAppName `
-    --settings DefaultConnection="Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=CwJ4jyBHT2FBX_x;Port=5432;SSL Mode=Require;Trust Server Certificate=true" `
+    --settings DefaultConnection="Host=db.xakfuxhafqbelwankypo.supabase.co;Database=postgres;Username=postgres;Password=$($env:SUPABASE_DB_PASSWORD);Port=5432;SSL Mode=Require;Trust Server Certificate=true" `
  --connection-string-type PostgreSQL
 
 # 6. Configurar App Settings (PayU, Email, Encryption)
@@ -61,11 +61,11 @@ az webapp config appsettings set `
         "EmailSettings__SmtpPort=587" `
         "EmailSettings__FromEmail=lugapemu98@gmail.com" `
       "EmailSettings__FromName=CompuHiperMegaRed" `
-        "EmailSettings__Password=cqlnnaavreoahunu" `
+        "EmailSettings__Password=$($env:SMTP_PASSWORD)" `
         "Encryption__Key=$EncryptionKey" `
         "ASPNETCORE_ENVIRONMENT=Production"
 
-Write-Host "`n? Configuración de Azure completada!" -ForegroundColor Green
+Write-Host "`n? ConfiguraciÃ³n de Azure completada!" -ForegroundColor Green
 Write-Host "`n?? Encryption Key generada: $EncryptionKey" -ForegroundColor Yellow
-Write-Host "`n?? URL de la aplicación: https://$WebAppName.azurewebsites.net" -ForegroundColor Cyan
-Write-Host "`n??  Siguiente paso: Ejecutar deploy-app.ps1 para publicar la aplicación" -ForegroundColor Magenta
+Write-Host "`n?? URL de la aplicaciÃ³n: https://$WebAppName.azurewebsites.net" -ForegroundColor Cyan
+Write-Host "`n??  Siguiente paso: Ejecutar deploy-app.ps1 para publicar la aplicaciÃ³n" -ForegroundColor Magenta

@@ -31,7 +31,7 @@ namespace ComputerStore.Pages.Admin.Api
                     type = "Producto",
                     id = p.Id,
                     label = p.Name,
-                    sub = $"SKU: {p.SKU ?? "N/A"} · {p.Brand}",
+                    sub = $"SKU: {p.SKU ?? "N/A"} Â· {p.Brand}",
                     url = $"/Admin/EditProduct?id={p.Id}"
                 })
                 .ToListAsync();
@@ -46,7 +46,7 @@ namespace ComputerStore.Pages.Admin.Api
                     type = "Pedido",
                     id = o.Id,
                     label = o.ReferenceCode,
-                    sub = $"Usuario: {o.UserId} · Estado: {o.Estado}",
+                    sub = $"Usuario: {o.UserId} Â· Estado: {o.Estado}",
                     url = $"/Admin/Orders?search={o.ReferenceCode}"
                 })
                 .ToListAsync();
@@ -70,7 +70,7 @@ namespace ComputerStore.Pages.Admin.Api
                 .OrderByDescending(s => s.FechaCreacion)
                 .Take(5)
                 .Select(s => new {
-                    type = "Envío",
+                    type = "EnvÃ­o",
                     id = s.Id,
                     label = s.NumeroGuia,
                     sub = s.Estado,

@@ -19,16 +19,16 @@ public class PayUService : IPayUService
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly UserManager<ApplicationUser> _userManager;
 
-    // Cache est·tico para transacciones y envÌos
+    // Cache est√°tico para transacciones y env√≠os
     private static readonly ConcurrentDictionary<string, TransaccionInfo> _transacciones = new();
     private static readonly ConcurrentDictionary<long, EnvioInfo> _enviosCache = new();
     private static readonly ConcurrentDictionary<string, Dictionary<string, object>> _pseDataCache = new();
     private static readonly ConcurrentDictionary<string, Dictionary<string, object>> _cardDataCache = new(); // NUEVO cache TARJETA
     
-    // ? CORREGIDO: Lista est·tica unificada para envÌos
+    // ? CORREGIDO: Lista est√°tica unificada para env√≠os
     private static readonly List<EnvioInfo> _enviosLista = new();
 
-    // ? NUEVO: ConfiguraciÛn de zona horaria est·tica
+    // ? NUEVO: Configuraci√≥n de zona horaria est√°tica
     private static TimeZoneInfo? _zonaHorariaConfigurada = null;
 
     public PayUService(HttpClient httpClient, IOptions<PayUSettings> settings, LittleCarService carritoService, 
@@ -46,10 +46,10 @@ public class PayUService : IPayUService
         // Formatear el amount con dos decimales para asegurar consistencia
         string amountFormatted = amount.ToString("0.00").Replace(",", ".");
 
-        // Concatenar valores seg˙n el formato de firma requerido por la API
+        // Concatenar valores seg√∫n el formato de firma requerido por la API
         string dataToSign = $"{apiKey}~{merchantId}~{referenceCode}~{amountFormatted}~{currency}";
 
-        // Calcular el hash de la firma (usando SHA-256 o MD5 seg˙n lo que requiera la API)
+        // Calcular el hash de la firma (usando SHA-256 o MD5 seg√∫n lo que requiera la API)
         using (var sha256 = System.Security.Cryptography.SHA256.Create())
         {
             byte[] hash = sha256.ComputeHash(Encoding.UTF8.GetBytes(dataToSign));
@@ -57,10 +57,10 @@ public class PayUService : IPayUService
         }
     }
 
-    // MÈtodo para validar tarjetas de prueba que deben ser rechazadas
+    // M√©todo para validar tarjetas de prueba que deben ser rechazadas
     private bool EsTarjetaParaRechazo(string numeroTarjeta, string cvv, string nombreTarjeta)
     {
-        // Tarjetas especÌficas de PayU para generar rechazos
+        // Tarjetas espec√≠ficas de PayU para generar rechazos
         var tarjetasRechazo = new Dictionary<string, string[]>
         {
             { "4111111111111111", new[] { "666" } }, // Visa rechazo
@@ -69,7 +69,7 @@ public class PayUService : IPayUService
             { "374245455400001", new[] { "6666" } }  // American Express rechazo
         };
 
-        // Verificar si la tarjeta est· en la lista de rechazo
+        // Verificar si la tarjeta est√° en la lista de rechazo
         if (tarjetasRechazo.ContainsKey(numeroTarjeta))
         {
             return tarjetasRechazo[numeroTarjeta].Contains(cvv);
@@ -99,7 +99,7 @@ public class PayUService : IPayUService
         return $"Order_{Guid.NewGuid().ToString().Replace("-", "").Substring(0, 8)}";
     }
 
-    // Agregar el par·metro nombreTarjeta que falta en la implementaciÛn
+    // Agregar el par√°metro nombreTarjeta que falta en la implementaci√≥n
     public async Task<string> RealizarPago(Pedido pedido,
         string MetodoPago,
         string numeroTarjeta,
@@ -114,17 +114,17 @@ public class PayUService : IPayUService
         string celularNequi = null,
         string nombreTarjeta = "APRO")
     {
-        // ValidaciÛn de tarjetas de prueba para rechazar
+        // Validaci√≥n de tarjetas de prueba para rechazar
         if (MetodoPago == "TARJETA")
         {
-            // Usar el mÈtodo especÌfico para validar tarjetas de rechazo
+            // Usar el m√©todo espec√≠fico para validar tarjetas de rechazo
             if (EsTarjetaParaRechazo(numeroTarjeta, cvv, nombreTarjeta))
             {
-                Console.WriteLine($"Tarjeta marcada para rechazo - N˙mero: {numeroTarjeta}, Nombre: {nombreTarjeta}, CVV: {cvv}");
+                Console.WriteLine($"Tarjeta marcada para rechazo - N√∫mero: {numeroTarjeta}, Nombre: {nombreTarjeta}, CVV: {cvv}");
                 return $"/ConfirmacionPago?transactionState=REJECTED&message=Tarjeta_rechazada_por_entidad_financiera&paymentMethod={MetodoPago}";
             }
 
-            // Validar que el n˙mero de tarjeta no estÈ vacÌo o sea inv·lido
+            // Validar que el n√∫mero de tarjeta no est√© vac√≠o o sea inv√°lido
             if (string.IsNullOrWhiteSpace(numeroTarjeta) || numeroTarjeta.Length < 13)
             {
                 return $"/ConfirmacionPago?transactionState=REJECTED&message=Numero_de_tarjeta_invalido&paymentMethod={MetodoPago}";
@@ -137,7 +137,7 @@ public class PayUService : IPayUService
             }
         }
 
-        // Resto del cÛdigo existente...
+        // Resto del c√≥digo existente...
         var baseTransaction = new
         {
             order = new
@@ -202,7 +202,7 @@ public class PayUService : IPayUService
                     baseTransaction.cookie,
                     baseTransaction.userAgent,
                     paymentMethod = "PSE",
-                    bank = "BANK_CODE", // CÛdigo del banco especÌfico para PSE
+                    bank = "BANK_CODE", // C√≥digo del banco espec√≠fico para PSE
                     payer = new
                     {
                         merchantPayerId = "1",
@@ -236,7 +236,7 @@ public class PayUService : IPayUService
                     paymentMethod = "EFECTY",
                     extraParameters = new
                     {
-                        EXPIRATION_DATE = DateTime.UtcNow.AddDays(2).ToString("yyyy-MM-dd'T'HH:mm:ss") // Fecha de expiraciÛn del pago
+                        EXPIRATION_DATE = DateTime.UtcNow.AddDays(2).ToString("yyyy-MM-dd'T'HH:mm:ss") // Fecha de expiraci√≥n del pago
                     },
                     payer = new
                     {
@@ -272,7 +272,7 @@ public class PayUService : IPayUService
                 break;
 
             default:
-                throw new InvalidOperationException("MÈtodo de pago no soportado.");
+                throw new InvalidOperationException("M√©todo de pago no soportado.");
         }
 
         var httpClient = new HttpClient();
@@ -290,7 +290,7 @@ public class PayUService : IPayUService
 
         object paymentRequest;
 
-        // Reemplaza el bloque de configuraciÛn de paymentRequest para TARJETA con este:
+        // Reemplaza el bloque de configuraci√≥n de paymentRequest para TARJETA con este:
         if (MetodoPago == "TARJETA")
         {
             paymentRequest = new
@@ -387,7 +387,7 @@ public class PayUService : IPayUService
                             shippingAddress = new
                             {
                                 street1 = "Calle falsa 123",
-                                city = "Bogot·",
+                                city = "Bogot√°",
                                 state = "Cundinamarca",
                                 country = "CO",
                                 postalCode = "0000000",
@@ -519,20 +519,20 @@ public class PayUService : IPayUService
         }
         else
         {
-            throw new InvalidOperationException("MÈtodo de pago no soportado.");
+            throw new InvalidOperationException("M√©todo de pago no soportado.");
         }
 
-        // ConfiguraciÛn de HttpClient
+        // Configuraci√≥n de HttpClient
         httpClient.Timeout = TimeSpan.FromMinutes(2);
 
-        // Generar un ID de referencia ˙nico y un nuevo orderId
+        // Generar un ID de referencia √∫nico y un nuevo orderId
         string GenerateUniqueReferenceId() => $"PagoCarrito_{Guid.NewGuid().ToString().Replace("-", "").Substring(0, 8)}";
         referenceCode = GenerateUniqueReferenceId();
 
         // Convertir paymentRequest a JSON
         var requestContent = new StringContent(JsonSerializer.Serialize(paymentRequest), Encoding.UTF8, "application/json");
 
-        // En el mÈtodo RealizarPago, reemplaza el bloque try-catch final con este:
+        // En el m√©todo RealizarPago, reemplaza el bloque try-catch final con este:
         try
         {
             var response = await httpClient.PostAsync("https://sandbox.api.payulatam.com/payments-api/4.0/service.cgi", requestContent);
@@ -546,15 +546,15 @@ public class PayUService : IPayUService
                 if (jsonResponse.RootElement.TryGetProperty("transactionResponse", out JsonElement transactionResponse))
                 {
                     var state = transactionResponse.GetProperty("state").GetString();
-                    Console.WriteLine($"Estado de la transacciÛn: {state}");
+                    Console.WriteLine($"Estado de la transacci√≥n: {state}");
 
-                    // Obtener informaciÛn b·sica de la transacciÛn
+                    // Obtener informaci√≥n b√°sica de la transacci√≥n
                     var orderId = transactionResponse.TryGetProperty("orderId", out var orderIdElement) ? orderIdElement.GetInt64() : 0;
                     var transactionId = transactionResponse.TryGetProperty("transactionId", out var transactionIdElement) ? transactionIdElement.GetString() : "N/A";
                     var responseMessage = transactionResponse.TryGetProperty("responseMessage", out var messageElement) ? messageElement.GetString() : "No message provided";
                     var trazabilityCode = transactionResponse.TryGetProperty("trazabilityCode", out var trazabilidadElement) ? trazabilidadElement.GetString() : "N/A";
 
-                    // Guardar informaciÛn de la transacciÛn independientemente del estado
+                    // Guardar informaci√≥n de la transacci√≥n independientemente del estado
                     if (transactionId != "N/A")
                     {
                         GuardarTransaccion(transactionId, orderId, referenceCode, state, MetodoPago, total, 
@@ -614,16 +614,16 @@ public class PayUService : IPayUService
                             return $"/ConfirmacionPago?transactionState={state}&message={responseMessage}&paymentMethod={MetodoPago}&orderId={orderId}&transactionId={transactionId}";
                         }
                     }
-                    // Para otros mÈtodos de pago (PSE, EFECTY, NEQUI)
+                    // Para otros m√©todos de pago (PSE, EFECTY, NEQUI)
                     else if (state == "PENDING")
                     {
-                        // IMPORTANTE: Para PSE, EFECTY, NEQUI NO crear envÌo hasta que estÈ aprobado
-                        // Solo guardar los datos para recuperar despuÈs
+                        // IMPORTANTE: Para PSE, EFECTY, NEQUI NO crear env√≠o hasta que est√© aprobado
+                        // Solo guardar los datos para recuperar despu√©s
 
-                        // Crear envÌo con n˙mero de orden generado si no existe
+                        // Crear env√≠o con n√∫mero de orden generado si no existe
                         if (orderId == 0)
                         {
-                            orderId = DateTimeOffset.UtcNow.ToUnixTimeSeconds(); // Generar un orderId ˙nico
+                            orderId = DateTimeOffset.UtcNow.ToUnixTimeSeconds(); // Generar un orderId √∫nico
                             Console.WriteLine($"Generando OrderId para {MetodoPago}: {orderId}");
                         }
 
@@ -631,14 +631,14 @@ public class PayUService : IPayUService
                         {
                             var billingCode = transactionResponse.GetProperty("extraParameters").GetProperty("URL_PAYMENT_RECEIPT_HTML").GetString();
                             
-                            // Para EFECTY, redirigir directamente al cÛdigo de pago
+                            // Para EFECTY, redirigir directamente al c√≥digo de pago
                             return billingCode;
                         }
                         else if (MetodoPago == "PSE")
                         {
                             var pseUrl = transactionResponse.GetProperty("extraParameters").GetProperty("BANK_URL").GetString();
                             
-                            // Guardar informaciÛn del PSE para recuperar despuÈs
+                            // Guardar informaci√≥n del PSE para recuperar despu√©s
                             var pseKey = $"PSE_{orderId}_{transactionId}";
                             var pseData = new Dictionary<string, object>
                             {
@@ -648,14 +648,14 @@ public class PayUService : IPayUService
                                 ["responseMessage"] = responseMessage,
                                 ["paymentMethod"] = MetodoPago,
                                 ["timestamp"] = DateTime.UtcNow,
-                                ["carrito"] = _carritoService.ObtenerCarrito() // Guardar carrito para crear envÌo despuÈs
+                                ["carrito"] = _carritoService.ObtenerCarrito() // Guardar carrito para crear env√≠o despu√©s
                             };
                             
                             _pseDataCache[pseKey] = pseData;
                             
-                            // Para PSE, redirigir directamente al banco SIN crear envÌo
+                            // Para PSE, redirigir directamente al banco SIN crear env√≠o
                             Console.WriteLine($"PSE - Redirigiendo directamente al banco: {pseUrl}");
-                            Console.WriteLine($"PSE - Datos almacenados con key: {pseKey} (sin crear envÌo a˙n)");
+                            Console.WriteLine($"PSE - Datos almacenados con key: {pseKey} (sin crear env√≠o a√∫n)");
                             return pseUrl;
                         }
                         else if (MetodoPago == "NEQUI")
@@ -685,8 +685,8 @@ public class PayUService : IPayUService
                 return $"/ConfirmacionPago?transactionState=ERROR&message=Error_HTTP_{response.StatusCode}&paymentMethod={MetodoPago}";
             }
 
-            // Si llegamos aquÌ, algo saliÛ mal
-            Console.WriteLine("La transacciÛn no se completÛ correctamente");
+            // Si llegamos aqu√≠, algo sali√≥ mal
+            Console.WriteLine("La transacci√≥n no se complet√≥ correctamente");
             return "/ConfirmacionPago?transactionState=ERROR&message=Error_en_la_transaccion";
         }
         catch (Exception ex)
@@ -694,19 +694,19 @@ public class PayUService : IPayUService
             Console.WriteLine($"Error en el procesamiento del pago: {ex.Message}");
             return "/ConfirmacionPago?transactionState=ERROR&message=Error_procesando_pago";
         }
-        // En caso de no redirecciÛn o procesamiento, retorna null
+        // En caso de no redirecci√≥n o procesamiento, retorna null
         return null;
     }
 
-    // MÈtodo actualizado para crear envÌos cuando se actualiza el estado
+    // M√©todo actualizado para crear env√≠os cuando se actualiza el estado
     private async Task ActualizarEstadoEnvio(long orderId, string transactionId, string nuevoEstado)
     {
         try
         {
-            Console.WriteLine($"Actualizando envÌo con OrderId: {orderId}, TransactionId: {transactionId}, Nuevo Estado: {nuevoEstado}");
+            Console.WriteLine($"Actualizando env√≠o con OrderId: {orderId}, TransactionId: {transactionId}, Nuevo Estado: {nuevoEstado}");
 
-            // Obtener informaciÛn del usuario autenticado
-            string direccionCompleta = "Calle 60b sur # 74-27, Bogot·, Cundinamarca, Colombia";
+            // Obtener informaci√≥n del usuario autenticado
+            string direccionCompleta = "Calle 60b sur # 74-27, Bogot√°, Cundinamarca, Colombia";
             string telefonoContacto = "+57 323 768 4390";
             string userId = "";
             
@@ -721,26 +721,26 @@ public class PayUService : IPayUService
                         var usuario = await _userManager.FindByIdAsync(userId);
                         if (usuario != null)
                         {
-                            // Construir direcciÛn completa del usuario
+                            // Construir direcci√≥n completa del usuario
                             direccionCompleta = usuario.Direccion;
                             if (!string.IsNullOrEmpty(usuario.DireccionSecundaria))
                             {
                                 direccionCompleta += $", {usuario.DireccionSecundaria}";
                             }
                             direccionCompleta += $", {usuario.Ciudad}, {usuario.Departamento}, Colombia";
-                            Console.WriteLine($"DirecciÛn real del usuario obtenida: {direccionCompleta}");
+                            Console.WriteLine($"Direcci√≥n real del usuario obtenida: {direccionCompleta}");
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error obteniendo informaciÛn del usuario: {ex.Message}");
-                // Usar direcciÛn por defecto si hay error
-                direccionCompleta = "Calle 60b sur # 74-27, Bogot·, Cundinamarca, Colombia";
+                Console.WriteLine($"Error obteniendo informaci√≥n del usuario: {ex.Message}");
+                // Usar direcci√≥n por defecto si hay error
+                direccionCompleta = "Calle 60b sur # 74-27, Bogot√°, Cundinamarca, Colombia";
             }
 
-            // Crear o actualizar en el cache de envÌos
+            // Crear o actualizar en el cache de env√≠os
             var envioInfo = _enviosCache.GetOrAdd(orderId, id => new EnvioInfo
             {
                 OrderId = id,
@@ -749,7 +749,7 @@ public class PayUService : IPayUService
                 DireccionEnvio = direccionCompleta,
                 FechaCreacion = GetColombiaTime(), // ? Usar hora de Colombia
                 FechaEstimadaEntrega = GetColombiaTime().AddDays(3),
-                UserId = userId // ? CRÕTICO: Asignar userId para privacidad
+                UserId = userId // ? CR√çTICO: Asignar userId para privacidad
             });
 
             envioInfo.Estado = nuevoEstado;
@@ -757,7 +757,7 @@ public class PayUService : IPayUService
             envioInfo.DireccionEnvio = direccionCompleta;
             envioInfo.UserId = userId; // ? Asegurar que siempre tenga userId
 
-            // Actualizar fechas seg˙n el estado con zona horaria de Colombia
+            // Actualizar fechas seg√∫n el estado con zona horaria de Colombia
             var colombiaTime = GetColombiaTime();
             switch (nuevoEstado)
             {
@@ -769,7 +769,7 @@ public class PayUService : IPayUService
                     break;
             }
 
-            // Obtener productos del carrito actual (antes de vaciarlo) o de la ˙ltima compra
+            // Obtener productos del carrito actual (antes de vaciarlo) o de la √∫ltima compra
             List<Products> productosParaEnvio = null;
             
             // Primero intentar obtener del carrito actual
@@ -781,12 +781,12 @@ public class PayUService : IPayUService
             }
             else
             {
-                // Si no hay carrito actual, obtener de la ˙ltima compra
+                // Si no hay carrito actual, obtener de la √∫ltima compra
                 productosParaEnvio = _carritoService.ObtenerUltimaCompra();
-                Console.WriteLine($"Obteniendo productos de la ˙ltima compra: {productosParaEnvio?.Count ?? 0} productos");
+                Console.WriteLine($"Obteniendo productos de la √∫ltima compra: {productosParaEnvio?.Count ?? 0} productos");
             }
 
-            // Agregar productos al envÌo si est·n disponibles
+            // Agregar productos al env√≠o si est√°n disponibles
             if (productosParaEnvio != null && productosParaEnvio.Any())
             {
                 envioInfo.Productos = productosParaEnvio.Select(p => new ProductoEnvio
@@ -796,16 +796,16 @@ public class PayUService : IPayUService
                     Cantidad = 1
                 }).ToList();
 
-                // ? CRÕTICO: Establecer informaciÛn principal del envÌo BASADA EN LOS PRODUCTOS
+                // ? CR√çTICO: Establecer informaci√≥n principal del env√≠o BASADA EN LOS PRODUCTOS
                 if (envioInfo.Productos.Any())
                 {
                     envioInfo.NombreProducto = envioInfo.Productos.Count == 1 
                         ? envioInfo.Productos.First().Nombre 
-                        : $"Compra m˙ltiple ({envioInfo.Productos.Count} productos)";
+                        : $"Compra m√∫ltiple ({envioInfo.Productos.Count} productos)";
                     envioInfo.PrecioTotal = envioInfo.Productos.Sum(p => p.Precio * p.Cantidad);
                 }
 
-                Console.WriteLine($"Productos agregados al envÌo:");
+                Console.WriteLine($"Productos agregados al env√≠o:");
                 foreach (var producto in envioInfo.Productos)
                 {
                     Console.WriteLine($"- {producto.Nombre}: {producto.Precio:C0}");
@@ -813,7 +813,7 @@ public class PayUService : IPayUService
             }
             else
             {
-                Console.WriteLine("No se encontraron productos para agregar al envÌo");
+                Console.WriteLine("No se encontraron productos para agregar al env√≠o");
                 // Crear un producto por defecto si no hay productos
                 envioInfo.Productos = new List<ProductoEnvio>
                 {
@@ -828,11 +828,11 @@ public class PayUService : IPayUService
                 envioInfo.PrecioTotal = 0;
             }
 
-            Console.WriteLine($"EnvÌo actualizado correctamente con direcciÛn real: {direccionCompleta}");
+            Console.WriteLine($"Env√≠o actualizado correctamente con direcci√≥n real: {direccionCompleta}");
         }
         catch (Exception ex)
         {
-            Console.WriteLine("Error al actualizar el estado del envÌo: " + ex.Message);
+            Console.WriteLine("Error al actualizar el estado del env√≠o: " + ex.Message);
         }
     }
 
@@ -867,18 +867,18 @@ public class PayUService : IPayUService
         };
     }
 
-    // ? M…TODO MEJORADO: Zona horaria de Colombia GMT-5 con configuraciÛn persistente
+    // ? M√âTODO MEJORADO: Zona horaria de Colombia GMT-5 con configuraci√≥n persistente
     private DateTime GetColombiaTime()
     {
         try
         {
-            // Usar zona horaria configurada si est· disponible
+            // Usar zona horaria configurada si est√° disponible
             if (_zonaHorariaConfigurada != null)
             {
                 return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, _zonaHorariaConfigurada);
             }
 
-            // Fallback: detectar zona horaria autom·ticamente
+            // Fallback: detectar zona horaria autom√°ticamente
             TimeZoneInfo colombiaTimeZone;
             try
             {
@@ -917,7 +917,7 @@ public class PayUService : IPayUService
         }
     }
 
-    // MÈtodo para guardar informaciÛn de transacciÛn
+    // M√©todo para guardar informaci√≥n de transacci√≥n
     private void GuardarTransaccion(string transactionId, long orderId, string referenceCode, 
         string estado, string metodoPago, decimal monto, string responseMessage = "", 
         string trazabilityCode = "", string authorizationCode = "")
@@ -946,24 +946,24 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al guardar transacciÛn: {ex.Message}");
+            Console.WriteLine($"Error al guardar transacci√≥n: {ex.Message}");
         }
     }
 
-    // ? IMPLEMENTAR M…TODOS FALTANTES DE LA INTERFAZ
+    // ? IMPLEMENTAR M√âTODOS FALTANTES DE LA INTERFAZ
 
-    // ? CORREGIDO: Obtener todos los envÌos
+    // ? CORREGIDO: Obtener todos los env√≠os
     public List<EnvioInfo> ObtenerTodosLosEnvios()
     {
         try
         {
-            // Combinar envÌos del cache y de la lista legacy
+            // Combinar env√≠os del cache y de la lista legacy
             var todosLosEnvios = new List<EnvioInfo>();
 
             // Agregar del cache
             todosLosEnvios.AddRange(_enviosCache.Values);
 
-            // Agregar de la lista est·tica si no est·n ya en el cache
+            // Agregar de la lista est√°tica si no est√°n ya en el cache
             foreach (var envio in _enviosLista)
             {
                 if (!todosLosEnvios.Any(e => e.OrderId == envio.OrderId))
@@ -976,7 +976,7 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al obtener envÌos: {ex.Message}");
+            Console.WriteLine($"Error al obtener env√≠os: {ex.Message}");
             return new List<EnvioInfo>();
         }
     }
@@ -996,12 +996,12 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al obtener envÌo por orden {orderId}: {ex.Message}");
+            Console.WriteLine($"Error al obtener env√≠o por orden {orderId}: {ex.Message}");
             return null;
         }
     }
 
-    // ? IMPLEMENTAR: Obtener envÌo por guÌa (requerido por interfaz)
+    // ? IMPLEMENTAR: Obtener env√≠o por gu√≠a (requerido por interfaz)
     public EnvioInfo? ObtenerEnvioPorGuia(string numeroGuia)
     {
         try
@@ -1018,27 +1018,27 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al obtener envÌo por guÌa {numeroGuia}: {ex.Message}");
+            Console.WriteLine($"Error al obtener env√≠o por gu√≠a {numeroGuia}: {ex.Message}");
             return null;
         }
     }
 
-    // ? IMPLEMENTAR: Consultar estado de envÌo (requerido por interfaz)
+    // ? IMPLEMENTAR: Consultar estado de env√≠o (requerido por interfaz)
     public string ConsultarEstadoEnvio(string numeroGuia)
     {
         try
         {
             var envio = ObtenerEnvioPorGuia(numeroGuia);
-            return envio?.Estado ?? "EnvÌo no encontrado";
+            return envio?.Estado ?? "Env√≠o no encontrado";
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al consultar estado de envÌo {numeroGuia}: {ex.Message}");
+            Console.WriteLine($"Error al consultar estado de env√≠o {numeroGuia}: {ex.Message}");
             return "ERROR";
         }
     }
 
-    // ? CORREGIDO: Actualizar estado de envÌo SIN corrupciÛn de datos
+    // ? CORREGIDO: Actualizar estado de env√≠o SIN corrupci√≥n de datos
     public string ActualizarEstadoEnvio(string numeroGuia)
     {
         try
@@ -1057,28 +1057,28 @@ public class PayUService : IPayUService
                 return ActualizarEstadoEnvioSeguro(envioLegacy);
             }
 
-            return "EnvÌo no encontrado";
+            return "Env√≠o no encontrado";
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"? Error actualizando estado de envÌo {numeroGuia}: {ex.Message}");
+            Console.WriteLine($"? Error actualizando estado de env√≠o {numeroGuia}: {ex.Message}");
             return "ERROR";
         }
     }
 
-    // ? M…TODO SEGURO: Actualizar estado sin corromper datos
+    // ? M√âTODO SEGURO: Actualizar estado sin corromper datos
     private string ActualizarEstadoEnvioSeguro(EnvioInfo envio)
     {
         try
         {
-            // ? GUARDAR datos originales para evitar corrupciÛn
+            // ? GUARDAR datos originales para evitar corrupci√≥n
             var nombreOriginal = envio.NombreProducto;
             var precioOriginal = envio.PrecioTotal;
             var userIdOriginal = envio.UserId;
             var fechaOriginal = envio.FechaCreacion;
             var productosOriginales = envio.Productos?.ToList(); // Copia segura
 
-            // Simular progresiÛn de estados realista
+            // Simular progresi√≥n de estados realista
             var estadosProgresion = new[]
             {
                 "PREPARANDO",
@@ -1095,7 +1095,7 @@ public class PayUService : IPayUService
             {
                 envio.Estado = estadosProgresion[estadoActualIndex + 1];
                 
-                // ? PRESERVAR datos originales - NO permitir corrupciÛn
+                // ? PRESERVAR datos originales - NO permitir corrupci√≥n
                 envio.NombreProducto = nombreOriginal;
                 envio.PrecioTotal = precioOriginal;
                 envio.UserId = userIdOriginal;
@@ -1140,12 +1140,12 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"? Error en actualizaciÛn segura: {ex.Message}");
+            Console.WriteLine($"? Error en actualizaci√≥n segura: {ex.Message}");
             return "ERROR";
         }
     }
 
-    // ? M…TODO MEJORADO: Crear envÌo con privacidad por usuario
+    // ? M√âTODO MEJORADO: Crear env√≠o con privacidad por usuario
     public string CrearEnvio(string userId, string nombreProducto, decimal precioTotal, string ciudadDestino)
     {
         try
@@ -1154,12 +1154,12 @@ public class PayUService : IPayUService
             var direccionOrigen = new DireccionEnvio
             {
                 Direccion = "Carrera 15 #93-47",
-                Ciudad = "Bogot·",
+                Ciudad = "Bogot√°",
                 Departamento = "Cundinamarca",
                 CodigoPostal = "110221"
             };
 
-            // Obtener direcciÛn del usuario desde la base de datos o usar direcciÛn por defecto
+            // Obtener direcci√≥n del usuario desde la base de datos o usar direcci√≥n por defecto
             var direccionDestino = ObtenerDireccionUsuario(userId) ?? new DireccionEnvio
             {
                 Direccion = "Calle 80 #11-42",
@@ -1171,7 +1171,7 @@ public class PayUService : IPayUService
             var envio = new EnvioInfo
             {
                 NumeroGuia = numeroGuia,
-                UserId = userId, // ? CRÕTICO: Asociar envÌo al usuario
+                UserId = userId, // ? CR√çTICO: Asociar env√≠o al usuario
                 NombreProducto = nombreProducto,
                 PrecioTotal = precioTotal,
                 Estado = "PREPARANDO",
@@ -1179,16 +1179,16 @@ public class PayUService : IPayUService
                 DireccionOrigen = direccionOrigen,
                 DireccionDestino = direccionDestino,
                 PesoKg = 2.5m,
-                Observaciones = "EnvÌo est·ndar - Entrega 3-5 dÌas h·biles",
-                OrderId = DateTimeOffset.UtcNow.ToUnixTimeSeconds() // Generar OrderId ˙nico
+                Observaciones = "Env√≠o est√°ndar - Entrega 3-5 d√≠as h√°biles",
+                OrderId = DateTimeOffset.UtcNow.ToUnixTimeSeconds() // Generar OrderId √∫nico
             };
 
             // ? IMPORTANTE: Agregar a ambas listas para compatibilidad
             _enviosLista.Add(envio);
             _enviosCache.TryAdd(envio.OrderId, envio);
 
-            Console.WriteLine($"? EnvÌo creado exitosamente:");
-            Console.WriteLine($"   ?? GuÌa: {numeroGuia}");
+            Console.WriteLine($"? Env√≠o creado exitosamente:");
+            Console.WriteLine($"   ?? Gu√≠a: {numeroGuia}");
             Console.WriteLine($"   ?? Usuario: {userId}");
             Console.WriteLine($"   ?? Producto: {nombreProducto}");
             Console.WriteLine($"   ?? Precio: ${precioTotal:N0}");
@@ -1199,12 +1199,12 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"? Error creando envÌo: {ex.Message}");
+            Console.WriteLine($"? Error creando env√≠o: {ex.Message}");
             throw;
         }
     }
 
-    // ? M…TODO MEJORADO: Eliminar envÌo con verificaciÛn de usuario
+    // ? M√âTODO MEJORADO: Eliminar env√≠o con verificaci√≥n de usuario
     public void EliminarEnvio(string numeroGuia)
     {
         try
@@ -1214,7 +1214,7 @@ public class PayUService : IPayUService
             if (envioCache != null)
             {
                 _enviosCache.TryRemove(envioCache.OrderId, out _);
-                Console.WriteLine($"? EnvÌo {numeroGuia} eliminado del cache");
+                Console.WriteLine($"? Env√≠o {numeroGuia} eliminado del cache");
             }
 
             // Eliminar de la lista legacy
@@ -1222,17 +1222,17 @@ public class PayUService : IPayUService
             if (envioLegacy != null)
             {
                 _enviosLista.Remove(envioLegacy);
-                Console.WriteLine($"? EnvÌo {numeroGuia} eliminado de la lista legacy");
+                Console.WriteLine($"? Env√≠o {numeroGuia} eliminado de la lista legacy");
             }
 
             if (envioCache == null && envioLegacy == null)
             {
-                Console.WriteLine($"?? EnvÌo {numeroGuia} no encontrado para eliminar");
+                Console.WriteLine($"?? Env√≠o {numeroGuia} no encontrado para eliminar");
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"? Error eliminando envÌo {numeroGuia}: {ex.Message}");
+            Console.WriteLine($"? Error eliminando env√≠o {numeroGuia}: {ex.Message}");
             throw;
         }
     }
@@ -1260,7 +1260,7 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al obtener transacciÛn {transactionId}: {ex.Message}");
+            Console.WriteLine($"Error al obtener transacci√≥n {transactionId}: {ex.Message}");
             return null;
         }
     }
@@ -1298,11 +1298,11 @@ public class PayUService : IPayUService
 
             if (response.IsSuccessStatusCode)
             {
-                return (true, "ConexiÛn exitosa con PayU", responseContent);
+                return (true, "Conexi√≥n exitosa con PayU", responseContent);
             }
             else
             {
-                return (false, $"Error de conexiÛn: {response.StatusCode}", responseContent);
+                return (false, $"Error de conexi√≥n: {response.StatusCode}", responseContent);
             }
         }
         catch (Exception ex)
@@ -1311,7 +1311,7 @@ public class PayUService : IPayUService
         }
     }
 
-    // Mostrar envÌos en la p·gina
+    // Mostrar env√≠os en la p√°gina
     public void MostrarEnviosPagina()
     {
         try
@@ -1320,24 +1320,24 @@ public class PayUService : IPayUService
 
             if (string.IsNullOrWhiteSpace(enviosJson))
             {
-                throw new Exception("No se pudieron obtener los envÌos como JSON.");
+                throw new Exception("No se pudieron obtener los env√≠os como JSON.");
             }
 
-            Console.WriteLine("Datos para la p·gina de envÌos:");
+            Console.WriteLine("Datos para la p√°gina de env√≠os:");
             Console.WriteLine(enviosJson);
         }
         catch (Exception ex)
         {
-            Console.WriteLine("Error al mostrar los envÌos en la p·gina: " + ex.Message);
+            Console.WriteLine("Error al mostrar los env√≠os en la p√°gina: " + ex.Message);
         }
     }
 
-    // Obtener envÌos en JSON
+    // Obtener env√≠os en JSON
     public string ObtenerEnviosComoJson()
     {
         try
         {
-            // Combinar informaciÛn del diccionario legacy y el cache nuevo
+            // Combinar informaci√≥n del diccionario legacy y el cache nuevo
             var enviosCompletos = new Dictionary<string, object>();
             
             // Agregar del cache nuevo
@@ -1356,12 +1356,12 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine("Error al serializar los envÌos a JSON: " + ex.Message);
-            return "{}"; // Retornar un JSON vacÌo en caso de error
+            Console.WriteLine("Error al serializar los env√≠os a JSON: " + ex.Message);
+            return "{}"; // Retornar un JSON vac√≠o en caso de error
         }
     }
 
-    // ? M…TODOS EST¡TICOS PARA PSE - Hacer p˙blicos para acceso desde ConfirmacionPago
+    // ? M√âTODOS EST√ÅTICOS PARA PSE - Hacer p√∫blicos para acceso desde ConfirmacionPago
     public static Dictionary<string, object> RecuperarDatosPSE(long orderId, string transactionId)
     {
         try
@@ -1369,7 +1369,7 @@ public class PayUService : IPayUService
             var pseKey = $"PSE_{orderId}_{transactionId}";
             if (_pseDataCache.TryGetValue(pseKey, out var data))
             {
-                // Limpiar datos despuÈs de recuperarlos
+                // Limpiar datos despu√©s de recuperarlos
                 _pseDataCache.TryRemove(pseKey, out _);
                 return data;
             }
@@ -1391,7 +1391,7 @@ public class PayUService : IPayUService
         }
     }
 
-    // MÈtodo para recuperar clave PSE por transactionId
+    // M√©todo para recuperar clave PSE por transactionId
     public static string RecuperarClaveSegunTransactionId(string transactionId)
     {
         try
@@ -1405,7 +1405,7 @@ public class PayUService : IPayUService
         }
     }
 
-    // MÈtodo para recuperar datos PSE por clave
+    // M√©todo para recuperar datos PSE por clave
     public static Dictionary<string, object> RecuperarDatosPSEPorClave(string pseKey)
     {
         try
@@ -1424,19 +1424,19 @@ public class PayUService : IPayUService
         }
     }
 
-    // MÈtodo para crear envÌo cuando PSE sea aprobado
+    // M√©todo para crear env√≠o cuando PSE sea aprobado
     public static void CrearEnvioAprobado(long orderId, string transactionId, List<ComputerStore.Models.Products> carrito)
     {
         try
         {
-            Console.WriteLine($"Creando envÌo aprobado - OrderId: {orderId}, TransactionId: {transactionId}");
+            Console.WriteLine($"Creando env√≠o aprobado - OrderId: {orderId}, TransactionId: {transactionId}");
             
             var envioInfo = new EnvioInfo
             {
                 OrderId = orderId,
                 TransactionId = transactionId,
                 NumeroGuia = $"GU{orderId:D8}",
-                DireccionEnvio = "DirecciÛn de envÌo por defecto",
+                DireccionEnvio = "Direcci√≥n de env√≠o por defecto",
                 FechaCreacion = DateTime.UtcNow,
                 FechaEstimadaEntrega = DateTime.UtcNow.AddDays(3),
                 Estado = "En Proceso" // Estado aprobado, no pendiente
@@ -1452,21 +1452,21 @@ public class PayUService : IPayUService
                     Cantidad = 1
                 }).ToList();
 
-                Console.WriteLine($"Productos agregados al envÌo aprobado:");
+                Console.WriteLine($"Productos agregados al env√≠o aprobado:");
                 foreach (var producto in envioInfo.Productos)
                 {
                     Console.WriteLine($"- {producto.Nombre}: {producto.Precio:C0}");
                 }
             }
 
-            // Agregar al cache de envÌos
+            // Agregar al cache de env√≠os
             _enviosCache.AddOrUpdate(orderId, envioInfo, (key, old) => envioInfo);
             
-            Console.WriteLine("EnvÌo creado exitosamente despuÈs de aprobaciÛn PSE.");
+            Console.WriteLine("Env√≠o creado exitosamente despu√©s de aprobaci√≥n PSE.");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error al crear envÌo aprobado: {ex.Message}");
+            Console.WriteLine($"Error al crear env√≠o aprobado: {ex.Message}");
         }
     }
 
@@ -1487,7 +1487,7 @@ public class PayUService : IPayUService
                 return new DireccionEnvio
                 {
                     Direccion = usuario.Direccion,
-                    Ciudad = usuario.Ciudad ?? "Bogot·",
+                    Ciudad = usuario.Ciudad ?? "Bogot√°",
                     Departamento = usuario.Departamento ?? "Cundinamarca",
                     CodigoPostal = "000000"
                 };
@@ -1495,7 +1495,7 @@ public class PayUService : IPayUService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error obteniendo direcciÛn del usuario {userId}: {ex.Message}");
+            Console.WriteLine($"Error obteniendo direcci√≥n del usuario {userId}: {ex.Message}");
         }
         return null;
     }
@@ -1504,11 +1504,11 @@ public class PayUService : IPayUService
     {
         return ciudad?.ToLower() switch
         {
-            "bogot·" or "bogota" => "Cundinamarca",
-            "medellÌn" or "medellin" => "Antioquia",
+            "bogot√°" or "bogota" => "Cundinamarca",
+            "medell√≠n" or "medellin" => "Antioquia",
             "cali" => "Valle del Cauca",
-            "barranquilla" => "Atl·ntico",
-            "cartagena" => "BolÌvar",
+            "barranquilla" => "Atl√°ntico",
+            "cartagena" => "Bol√≠var",
             _ => "Cundinamarca"
         };
     }
@@ -1537,11 +1537,11 @@ public class PayUService : IPayUService
             }
         }
         catch { }
-        // Fallback a puerto m·s usado del proyecto
+        // Fallback a puerto m√°s usado del proyecto
         return "https://localhost:7108";
     }
 
-    // MÈtodos est·ticos de acceso al cache de TARJETA
+    // M√©todos est√°ticos de acceso al cache de TARJETA
     public static Dictionary<string, object>? RecuperarDatosTarjetaPorTx(string transactionId)
     {
         try

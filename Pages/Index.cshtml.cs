@@ -2,112 +2,44 @@ using ComputerStore.Models;
 using ComputerStore.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ComputerStore.Pages
 {
+    public record CategoriaPortada(string Nombre, int Cantidad, decimal Desde, Products Muestra);
+
     public class IndexModel : BasePageModel
     {
-        private readonly LittleCarService _carritoService;
-        private readonly IProductService _productService;
+        private static readonly string[] OrdenCategorias = { "Laptops", "Computadores", "Monitores", "Componentes", "Perif√©ricos", "Accesorios" };
+        private readonly CatalogQueryService _catalogo;
 
-        public List<Products> DestacadosProductos { get; set; } = new List<Products>();
-        public List<Products> NuevosProductos { get; set; } = new List<Products>();
-        public List<Products> MasVendidosProductos { get; set; } = new List<Products>();
+        public Products? Destacado { get; private set; }
+        public List<CategoriaPortada> Categorias { get; private set; } = new();
+        public List<Products> MasVendidos { get; private set; } = new();
+        public List<Products> Nuevos { get; private set; } = new();
 
-        public IndexModel(LittleCarService carritoService, SignInManager<ApplicationUser> signInManager, IProductService productService)
-            : base(signInManager)
+        public IndexModel(CatalogQueryService catalogo, SignInManager<ApplicationUser> signInManager) : base(signInManager)
         {
-            _carritoService = carritoService;
-            _productService = productService;
+            _catalogo = catalogo;
         }
 
         public async Task OnGetAsync()
         {
-            await CargarProductosAsync();
+            var disponibles = (await _catalogo.GetAllAsync()).Where(CatalogQueryService.IsAvailable).ToList();
+
+            Categorias = OrdenCategorias
+                .Select(nombre => (nombre, items: disponibles.Where(p => p.Category == nombre).ToList()))
+                .Where(c => c.items.Count > 0)
+                .Select(c => new CategoriaPortada(c.nombre, c.items.Count, c.items.Min(p => p.Price),
+                    c.items.FirstOrDefault(p => !string.IsNullOrEmpty(p.ImageUrl)) ?? c.items[0]))
+                .ToList();
+
+            MasVendidos = (await _catalogo.GetBestSellersAsync(9)).ToList();
+            Destacado = MasVendidos.FirstOrDefault(p => p.Category == "Laptops" && !string.IsNullOrEmpty(p.ImageUrl)) ?? MasVendidos.FirstOrDefault();
+            MasVendidos = MasVendidos.Where(p => p.Id != Destacado?.Id).Take(8).ToList();
+            var yaMostrados = MasVendidos.Select(p => p.Id).ToHashSet();
+            Nuevos = disponibles.Where(p => p.Id != Destacado?.Id && !yaMostrados.Contains(p.Id)).Take(8).ToList();
         }
 
-        public async Task<IActionResult> OnPostLogout(string? returnUrl = null)
-        {
-            return await HandleLogout(returnUrl);
-        }
-
-        // Agregar m·s registros en OnPostAgregarAlCarrito
-        public async Task<IActionResult> OnPostAgregarAlCarrito(int id)
-        {
-         try
-            {
-    Console.WriteLine($"================================");
-    Console.WriteLine($"?? OnPostAgregarAlCarrito llamado con ID: {id}");
-    Console.WriteLine($"?? Usuario autenticado: {User.Identity?.IsAuthenticated ?? false}");
-    Console.WriteLine($"?? HttpContext existe: {HttpContext != null}");
-    Console.WriteLine($"?? Session existe: {HttpContext?.Session != null}");
- 
-    if (HttpContext?.Session != null)
-    {
-        Console.WriteLine($"?? Session ID: {HttpContext.Session.Id}");
-        Console.WriteLine($"?? Session IsAvailable: {HttpContext.Session.IsAvailable}");
-    }
-    Console.WriteLine($"================================");
-
-       var producto = await _productService.GetProductByIdAsync(id);
-         if (producto == null)
-   {
-        Console.WriteLine($"?? Producto {id} no encontrado");
-       return new JsonResult(new { success = false, message = "Producto no encontrado" });
-      }
-
-    // Bloqueo cuando est· agotado (server-side)
-         if (producto.Stock <= 0 || string.Equals(producto.Availability?.Trim(), "Agotado", StringComparison.OrdinalIgnoreCase))
-{
-       Console.WriteLine($"?? Producto {id} agotado");
-     return new JsonResult(new { success = false, message = "Este producto est· agotado y no se puede agregar al carrito." });
-     }
-
-       Console.WriteLine($"? Producto obtenido: ID={producto.Id}, Nombre={producto.Name}, Precio={producto.Price}");
-
-   int nuevaCantidad = _carritoService.AgregarAlCarrito(producto);
-  Console.WriteLine($"? Producto {producto.Name} agregado, nueva cantidad: {nuevaCantidad}");
-       
-var response = new { 
- success = true, 
-          cartCount = nuevaCantidad,
-message = $"{producto.Name} agregado al carrito",
- productName = producto.Name
-   };
-             
-    return new JsonResult(response);
-}
-         catch (Exception ex)
-{
-       Console.WriteLine($"? Error en OnPostAgregarAlCarrito: {ex.Message}");
-          Console.WriteLine($"?? Stack Trace: {ex.StackTrace}");
-        return new JsonResult(new { success = false, message = $"Error: {ex.Message}" });
-        }
-    }
-
-        // Modificar CargarProductosAsync para cargar datos completos como en Products
-        private async Task CargarProductosAsync()
-        {
-            try
-            {
-                (List<Products> productosDestacados, _) = await _productService.GetProductsPagedAsync(1,3);
-                DestacadosProductos = productosDestacados;
-
-                (List<Products> nuevosProductos, _) = await _productService.GetProductsPagedAsync(1,3);
-                NuevosProductos = nuevosProductos;
-
-                (List<Products> masVendidosProductos, _) = await _productService.GetProductsPagedAsync(1,3);
-                MasVendidosProductos = masVendidosProductos;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"? Error al cargar productos: {ex.Message}");
-                Console.WriteLine($"?? Stack Trace: {ex.StackTrace}");
-                DestacadosProductos = new List<Products>();
-                NuevosProductos = new List<Products>();
-                MasVendidosProductos = new List<Products>();
-            }
-        }
+        public Task<IActionResult> OnPostLogout(string? returnUrl = null) => HandleLogout(returnUrl);
     }
 }

@@ -109,7 +109,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cargar estadísticas de transacciones");
+                _logger.LogError(ex, "Error al cargar estadÃ­sticas de transacciones");
             }
         }
 
@@ -124,13 +124,13 @@ namespace ComputerStore.Pages.Admin
                 ProductosInactivos = await _context.Productos
                     .CountAsync(p => !p.IsActive);
                 if (ProductosAgotados > 0)
-                    await AgregarNotificacion($"{ProductosAgotados} productos agotados requieren atención", "warning");
+                    await AgregarNotificacion($"{ProductosAgotados} productos agotados requieren atenciÃ³n", "warning");
                 if (ProductosBajoStock > 0)
                     await AgregarNotificacion($"{ProductosBajoStock} productos con stock bajo", "info");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cargar estadísticas de productos");
+                _logger.LogError(ex, "Error al cargar estadÃ­sticas de productos");
             }
         }
 
@@ -146,7 +146,7 @@ namespace ComputerStore.Pages.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cargar estadísticas de envíos");
+                _logger.LogError(ex, "Error al cargar estadÃ­sticas de envÃ­os");
             }
         }
 

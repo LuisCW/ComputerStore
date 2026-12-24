@@ -1,16 +1,16 @@
-# Script para corregir el ambiente a Production
+ï»¿# Script para corregir el ambiente a Production
 Write-Host "?? Configurando ASPNETCORE_ENVIRONMENT a Production..." -ForegroundColor Green
 
 $ResourceGroup = "CompuHiperMegaRed"
 $WebAppName = "compuhipermegared"
 
-# Método alternativo usando Azure REST API
-Write-Host "`n?? Actualizando configuración..." -ForegroundColor Cyan
+# MÃ©todo alternativo usando Azure REST API
+Write-Host "`n?? Actualizando configuraciÃ³n..." -ForegroundColor Cyan
 
-# Obtener la configuración actual
+# Obtener la configuraciÃ³n actual
 $settings = az webapp config appsettings list --resource-group $ResourceGroup --name $WebAppName | ConvertFrom-Json
 
-# Crear un hashtable con la configuración
+# Crear un hashtable con la configuraciÃ³n
 $newSettings = @{}
 foreach ($setting in $settings) {
 $newSettings[$setting.name] = $setting.value
@@ -27,17 +27,17 @@ foreach ($key in $newSettings.Keys) {
     }
 }
 
-# Aplicar configuración
-Write-Host "`n? Aplicando configuración..." -ForegroundColor Cyan
+# Aplicar configuraciÃ³n
+Write-Host "`n? Aplicando configuraciÃ³n..." -ForegroundColor Cyan
 az webapp config appsettings set `
  --resource-group $ResourceGroup `
     --name $WebAppName `
     --settings $settingsArray
 
 # Reiniciar app
-Write-Host "`n?? Reiniciando aplicación..." -ForegroundColor Cyan
+Write-Host "`n?? Reiniciando aplicaciÃ³n..." -ForegroundColor Cyan
 az webapp restart --name $WebAppName --resource-group $ResourceGroup
 
-Write-Host "`n? ¡Configuración actualizada!" -ForegroundColor Green
+Write-Host "`n? Â¡ConfiguraciÃ³n actualizada!" -ForegroundColor Green
 Write-Host "`n?? Espera 30-60 segundos y recarga: https://compuhipermegared-bfa4huctcxhzbdbk.canadacentral-01.azurewebsites.net" -ForegroundColor Cyan
-Write-Host "`n??  El error de 'Modo de desarrollo' debería desaparecer" -ForegroundColor Magenta
+Write-Host "`n??  El error de 'Modo de desarrollo' deberÃ­a desaparecer" -ForegroundColor Magenta

@@ -37,18 +37,18 @@ namespace ComputerStore.Pages
         {
             try
             {
-                // ? CRÍTICO: Obtener el usuario actual para filtrar envíos
+                // ? CRÃTICO: Obtener el usuario actual para filtrar envÃ­os
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null)
                 {
-                    MensajeError = "Usuario no encontrado. Por favor, inicia sesión nuevamente.";
+                    MensajeError = "Usuario no encontrado. Por favor, inicia sesiÃ³n nuevamente.";
                     Mensaje = MensajeError; // ? Duplicar en Mensaje para compatibilidad
                     return;
                 }
 
-                Console.WriteLine($"?? Buscando envíos para usuario: {user.Id} ({user.UserName})");
+                Console.WriteLine($"?? Buscando envÃ­os para usuario: {user.Id} ({user.UserName})");
 
-                // Cargar envíos desde la base de datos para el usuario
+                // Cargar envÃ­os desde la base de datos para el usuario
                 var enviosDb = await _context.Envios
                     .Include(e => e.Pedido)
                         .ThenInclude(p => p.Detalles)
@@ -59,26 +59,26 @@ namespace ComputerStore.Pages
 
                 Envios = enviosDb.Select(e => e.ToEnvioInfo()).ToList();
 
-                Console.WriteLine($"?? Envíos encontrados para {user.UserName}: {Envios.Count}");
+                Console.WriteLine($"?? EnvÃ­os encontrados para {user.UserName}: {Envios.Count}");
 
                 if (!Envios.Any())
                 {
-                    MensajeError = "No tienes envíos registrados aún. Realiza una compra para ver tus envíos aquí.";
+                    MensajeError = "No tienes envÃ­os registrados aÃºn. Realiza una compra para ver tus envÃ­os aquÃ­.";
                     Mensaje = MensajeError; // ? Duplicar en Mensaje para compatibilidad
                 }
                 else
                 {
-                    Mensaje = $"Se encontraron {Envios.Count} envío(s) registrados.";
-                    // Log de envíos encontrados
+                    Mensaje = $"Se encontraron {Envios.Count} envÃ­o(s) registrados.";
+                    // Log de envÃ­os encontrados
                     foreach (var envio in Envios)
                     {
-                        Console.WriteLine($"   ?? Guía: {envio.NumeroGuia} | Estado: {envio.Estado} | Producto: {envio.NombreProducto}");
+                        Console.WriteLine($"   ?? GuÃ­a: {envio.NumeroGuia} | Estado: {envio.Estado} | Producto: {envio.NombreProducto}");
                     }
                 }
             }
             catch (Exception ex)
             {
-                MensajeError = $"Error al cargar envíos: {ex.Message}";
+                MensajeError = $"Error al cargar envÃ­os: {ex.Message}";
                 Mensaje = MensajeError; // ? Duplicar en Mensaje para compatibilidad
                 Console.WriteLine($"? Error en OnGetAsync: {ex.Message}");
             }
@@ -88,15 +88,15 @@ namespace ComputerStore.Pages
         {
             try
             {
-                // ? VERIFICAR que el envío pertenece al usuario actual
+                // ? VERIFICAR que el envÃ­o pertenece al usuario actual
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null)
                 {
-                    TempData["ErrorMessage"] = "Usuario no encontrado. Por favor, inicia sesión nuevamente.";
+                    TempData["ErrorMessage"] = "Usuario no encontrado. Por favor, inicia sesiÃ³n nuevamente.";
                     return RedirectToPage();
                 }
 
-                Console.WriteLine($"?? Actualizando estado de envío {numeroGuia} para usuario {user.UserName}");
+                Console.WriteLine($"?? Actualizando estado de envÃ­o {numeroGuia} para usuario {user.UserName}");
 
                 // Validar y actualizar en BD
                 var envio = await _context.Envios
@@ -105,8 +105,8 @@ namespace ComputerStore.Pages
 
                 if (envio == null)
                 {
-                    TempData["ErrorMessage"] = "Envío no encontrado o no tienes permisos para consultarlo.";
-                    Console.WriteLine($"?? Intento de acceso no autorizado al envío {numeroGuia} por usuario {user.UserName}");
+                    TempData["ErrorMessage"] = "EnvÃ­o no encontrado o no tienes permisos para consultarlo.";
+                    Console.WriteLine($"?? Intento de acceso no autorizado al envÃ­o {numeroGuia} por usuario {user.UserName}");
                     return RedirectToPage();
                 }
 
@@ -132,11 +132,11 @@ namespace ComputerStore.Pages
 
                 if (envio.Estado != estadoAnterior)
                 {
-                    TempData["SuccessMessage"] = $"Estado actualizado de '{estadoAnterior}' a '{envio.Estado}' para envío {numeroGuia}";
+                    TempData["SuccessMessage"] = $"Estado actualizado de '{estadoAnterior}' a '{envio.Estado}' para envÃ­o {numeroGuia}";
                 }
                 else
                 {
-                    TempData["InfoMessage"] = $"El envío {numeroGuia} ya está en el estado más reciente: {envio.Estado}";
+                    TempData["InfoMessage"] = $"El envÃ­o {numeroGuia} ya estÃ¡ en el estado mÃ¡s reciente: {envio.Estado}";
                 }
             }
             catch (Exception ex)
@@ -148,7 +148,7 @@ namespace ComputerStore.Pages
             return RedirectToPage();
         }
 
-        // ? NUEVO: Método para buscar envío por número de guía
+        // ? NUEVO: MÃ©todo para buscar envÃ­o por nÃºmero de guÃ­a
         public async Task<IActionResult> OnPostBuscarEnvioAsync()
         {
             try
@@ -156,17 +156,17 @@ namespace ComputerStore.Pages
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null)
                 {
-                    TempData["ErrorMessage"] = "Usuario no encontrado. Por favor, inicia sesión nuevamente.";
+                    TempData["ErrorMessage"] = "Usuario no encontrado. Por favor, inicia sesiÃ³n nuevamente.";
                     return RedirectToPage();
                 }
 
                 if (string.IsNullOrEmpty(NumeroGuia))
                 {
-                    TempData["ErrorMessage"] = "Por favor, ingresa un número de guía válido.";
+                    TempData["ErrorMessage"] = "Por favor, ingresa un nÃºmero de guÃ­a vÃ¡lido.";
                     return RedirectToPage();
                 }
 
-                Console.WriteLine($"?? Buscando envío {NumeroGuia} para usuario {user.UserName}");
+                Console.WriteLine($"?? Buscando envÃ­o {NumeroGuia} para usuario {user.UserName}");
 
                 var envio = await _context.Envios
                     .Include(e => e.Pedido)
@@ -174,22 +174,22 @@ namespace ComputerStore.Pages
                 
                 if (envio == null)
                 {
-                    TempData["ErrorMessage"] = "No se encontró ningún envío con ese número de guía.";
+                    TempData["ErrorMessage"] = "No se encontrÃ³ ningÃºn envÃ­o con ese nÃºmero de guÃ­a.";
                     return RedirectToPage();
                 }
 
-                TempData["SuccessMessage"] = $"Envío {NumeroGuia} encontrado - Estado: {envio.Estado}";
+                TempData["SuccessMessage"] = $"EnvÃ­o {NumeroGuia} encontrado - Estado: {envio.Estado}";
                 return RedirectToPage();
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Error al buscar envío: {ex.Message}";
+                TempData["ErrorMessage"] = $"Error al buscar envÃ­o: {ex.Message}";
                 Console.WriteLine($"? Error en OnPostBuscarEnvioAsync: {ex.Message}");
                 return RedirectToPage();
             }
         }
 
-        // ? NUEVO: Método para mostrar detalles del envío (solo del usuario actual)
+        // ? NUEVO: MÃ©todo para mostrar detalles del envÃ­o (solo del usuario actual)
         public async Task<IActionResult> OnGetDetalleEnvioAsync(string numeroGuia)
         {
             try
@@ -208,13 +208,13 @@ namespace ComputerStore.Pages
 
                 if (envio == null)
                 {
-                    TempData["ErrorMessage"] = "Envío no encontrado o no tienes permisos para verlo.";
+                    TempData["ErrorMessage"] = "EnvÃ­o no encontrado o no tienes permisos para verlo.";
                     return RedirectToPage();
                 }
 
                 var info = envio.ToEnvioInfo();
 
-                // Retornar JSON con detalles del envío para mostrar en modal
+                // Retornar JSON con detalles del envÃ­o para mostrar en modal
                 return new JsonResult(new
                 {
                     success = true,
@@ -239,8 +239,8 @@ namespace ComputerStore.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"? Error obteniendo detalle de envío: {ex.Message}");
-                return new JsonResult(new { success = false, message = "Error al obtener detalles del envío" });
+                Console.WriteLine($"? Error obteniendo detalle de envÃ­o: {ex.Message}");
+                return new JsonResult(new { success = false, message = "Error al obtener detalles del envÃ­o" });
             }
         }
     }

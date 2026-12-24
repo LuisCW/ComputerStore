@@ -20,18 +20,18 @@ public class MarketingCost
 
     [Required]
     [StringLength(200)]
-    public string Campana { get; set; } = string.Empty; // Nombre de la campaña
+    public string Campana { get; set; } = string.Empty; // Nombre de la campaÃ±a
 
     [Required]
     [Column(TypeName = "decimal(18,2)")]
-    public decimal CostoTotal { get; set; } // Gasto total del día en esta campaña
+    public decimal CostoTotal { get; set; } // Gasto total del dÃ­a en esta campaÃ±a
 
     [Column(TypeName = "decimal(18,2)")]
     public decimal? CostoPorClick { get; set; } // CPC promedio
 
-    public int? Clicks { get; set; } // Número de clicks
+    public int? Clicks { get; set; } // NÃºmero de clicks
 
-    public int? Impresiones { get; set; } // Número de impresiones
+    public int? Impresiones { get; set; } // NÃºmero de impresiones
 
     [StringLength(50)]
     public string? TipoCampana { get; set; } // PPC, Display, Social, Email, etc.
@@ -39,14 +39,14 @@ public class MarketingCost
     [StringLength(500)]
     public string? Notas { get; set; } // Notas adicionales
 
-    // Campos para integración con APIs de publicidad
+    // Campos para integraciÃ³n con APIs de publicidad
     [StringLength(100)]
     public string? CampanaIdExterna { get; set; } // ID de Google Ads, Facebook Ads, etc.
 
     [StringLength(100)]
     public string? PlataformaPublicidad { get; set; } // google_ads, facebook_ads, etc.
 
-    // ?? NUEVO: Campos de descuento por categoría
+    // ?? NUEVO: Campos de descuento por categorÃ­a
     public bool AplicaDescuento { get; set; } = false;
 
     [Column(TypeName = "decimal(5,2)")]

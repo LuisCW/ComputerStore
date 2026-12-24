@@ -1,14 +1,14 @@
 @page
 @model ComputerStore.Pages.Admin.UsersModel
 @{
-    ViewData["Title"] = "Gestión de Usuarios";
+    ViewData["Title"] = "GestiÃ³n de Usuarios";
     Layout = "_AdminLayout";
 }
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">
         <i class="fas fa-users me-2"></i>
-        Gestión de Usuarios
+        GestiÃ³n de Usuarios
     </h1>
     <div>
         <!-- ?? NUEVOS: Botones de Excel -->
@@ -24,7 +24,7 @@
                 </li>
                 <li>
                     <a class="dropdown-item" href="?handler=ExportUsersAnalysis">
-                        <i class="fas fa-chart-pie me-2"></i>Tabla Dinámica y Análisis
+                        <i class="fas fa-chart-pie me-2"></i>Tabla DinÃ¡mica y AnÃ¡lisis
                     </a>
                 </li>
             </ul>
@@ -58,7 +58,7 @@
     </div>
 }
 
-<!-- Estadísticas de Usuarios -->
+<!-- EstadÃ­sticas de Usuarios -->
 <div class="row mb-4">
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-primary shadow h-100 py-2">
@@ -166,7 +166,7 @@
                                         <form method="post" asp-page-handler="ToggleUserRole" class="d-inline">
                                             <input type="hidden" name="userId" value="@admin.Id" />
                                             <button type="submit" class="btn btn-sm btn-outline-warning" 
-                                                    onclick="return confirm('¿Remover rol de administrador a @admin.UserName?')">
+                                                    onclick="return confirm('Â¿Remover rol de administrador a @admin.UserName?')">
                                                 <i class="fas fa-user-minus"></i> Remover Admin
                                             </button>
                                         </form>
@@ -200,7 +200,7 @@
         <div class="card-header-info">
             <small class="text-muted">
                 <i class="fas fa-info-circle me-1"></i>
-                Exportar Excel incluye análisis por ciudades, departamentos y estadísticas completas
+                Exportar Excel incluye anÃ¡lisis por ciudades, departamentos y estadÃ­sticas completas
             </small>
         </div>
     </div>
@@ -213,7 +213,7 @@
                         <th>Nombre</th>
                         <th>Email</th>
                         <th>Documento</th>
-                        <th>Teléfono</th>
+                        <th>TelÃ©fono</th>
                         <th>Roles</th>
                         <th>Estado</th>
                         <th>Acciones</th>
@@ -249,7 +249,7 @@
                                     <form method="post" asp-page-handler="ToggleUserRole" class="d-inline">
                                         <input type="hidden" name="userId" value="@user.Id" />
                                         <button type="submit" class="btn btn-sm btn-outline-success" 
-                                                onclick="return confirm('¿Hacer administrador a @user.UserName?')">
+                                                onclick="return confirm('Â¿Hacer administrador a @user.UserName?')">
                                             <i class="fas fa-user-plus"></i> Hacer Admin
                                         </button>
                                     </form>
@@ -290,9 +290,9 @@
                         </div>
                         <div class="col-12">
                             <div class="form-group mb-3">
-                                <label asp-for="NewAdmin.Password" class="form-label">Contraseña *</label>
+                                <label asp-for="NewAdmin.Password" class="form-label">ContraseÃ±a *</label>
                                 <input asp-for="NewAdmin.Password" type="password" class="form-control" required />
-                                <div class="form-text">Mínimo 6 caracteres, debe incluir mayúsculas, minúsculas y números</div>
+                                <div class="form-text">MÃ­nimo 6 caracteres, debe incluir mayÃºsculas, minÃºsculas y nÃºmeros</div>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -323,21 +323,21 @@
                             <div class="form-group mb-3">
                                 <label asp-for="NewAdmin.TipoDocumento" class="form-label">Tipo Documento *</label>
                                 <select asp-for="NewAdmin.TipoDocumento" class="form-select" required>
-                                    <option value="CC">Cédula de Ciudadanía</option>
-                                    <option value="CE">Cédula de Extranjería</option>
+                                    <option value="CC">CÃ©dula de CiudadanÃ­a</option>
+                                    <option value="CE">CÃ©dula de ExtranjerÃ­a</option>
                                     <option value="PP">Pasaporte</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group mb-3">
-                                <label asp-for="NewAdmin.NumeroDocumento" class="form-label">Número Documento *</label>
+                                <label asp-for="NewAdmin.NumeroDocumento" class="form-label">NÃºmero Documento *</label>
                                 <input asp-for="NewAdmin.NumeroDocumento" class="form-control" required />
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="form-group mb-3">
-                                <label asp-for="NewAdmin.PhoneNumber" class="form-label">Teléfono</label>
+                                <label asp-for="NewAdmin.PhoneNumber" class="form-label">TelÃ©fono</label>
                                 <input asp-for="NewAdmin.PhoneNumber" type="tel" class="form-control" placeholder="+57 300 123 4567" />
                             </div>
                         </div>
@@ -368,7 +368,7 @@
                 }
             });
 
-            // ?? NUEVO: Toast notifications para exportación
+            // ?? NUEVO: Toast notifications para exportaciÃ³n
             @if (TempData["SuccessMessage"] != null && TempData["SuccessMessage"].ToString().Contains("exportar"))
             {
                 <text>

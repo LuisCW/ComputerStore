@@ -1,7 +1,7 @@
 # FastAPI service for analytics endpoints
 # Requires: pip install fastapi uvicorn psycopg[binary] pandas numpy
 # Environment:
-#   DATABASE_URL=host=127.0.0.1 port=5432 dbname=ComputerStoreDB user=postgres password=Abcdefghij123 connect_timeout=10 sslmode=prefer
+#   DATABASE_URL=host=127.0.0.1 port=5432 dbname=ComputerStoreDB user=postgres password=TU_CLAVE connect_timeout=10 sslmode=prefer
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
@@ -52,7 +52,7 @@ def _cn_from_appsettings() -> str | None:
                 continue
     return None
 
-DB_DSN = os.getenv('DATABASE_URL') or _cn_from_appsettings() or 'host=127.0.0.1 port=5432 dbname=ComputerStoreDB user=postgres password=Abcdefghij123 connect_timeout=10 sslmode=prefer'
+DB_DSN = os.getenv('DATABASE_URL') or _cn_from_appsettings()
 
 
 def fetch_df(sql: str) -> pd.DataFrame:
