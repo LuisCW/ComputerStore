@@ -189,6 +189,7 @@ main>.container,main>.container-fluid{margin-top:1.75rem!important}
 .hp a{color:var(--ink);font-weight:650;font-size:.92rem;line-height:1.3;text-decoration:none}.hp a:hover{text-decoration:underline}
 .hp small{color:var(--muted);line-height:1.35}
 .hp div.row2{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.25rem}
+.hp .advice{grid-column:1/-1;margin:.35rem 0 0;padding-left:.7rem;border-left:3px solid var(--tag);font-size:.9rem;line-height:1.4}
 .hipo-chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .hipo-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:.4rem .8rem;font-size:.88rem;font-weight:550}
 .hipo-chips button:hover{border-color:var(--brand)}

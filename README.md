@@ -64,6 +64,8 @@ Cada producto indica en `priceBasis` de dónde salió su precio:
 
 `Services/Assistant/AssistantEngine.cs` entiende la petición con reglas y consulta la base de datos. Productos, precios, stock y carrito salen siempre de ahí, así que funciona sin ningún modelo de IA y responde al instante.
 
+Cada computador, monitor y tarjeta gráfica lleva además un consejo según el uso: para qué alcanza y dónde se queda corto. Las reglas están en `Services/Assistant/ProductAdvice.cs`.
+
 De forma opcional, un modelo abierto puede añadir un comentario debajo de los productos. Sirve cualquier servidor compatible con la API de OpenAI. Las frases con cifras que no estén en los datos se descartan.
 
 Con [Ollama](https://ollama.com), en un equipo con tarjeta gráfica:
@@ -82,7 +84,9 @@ Con un modelo abierto alojado, por ejemplo en [Groq](https://console.groq.com/do
 "Assistant": { "Enabled": true, "BaseUrl": "https://api.groq.com/openai/v1", "Model": "openai/gpt-oss-20b", "ApiKey": "TU_CLAVE", "MaxTokens": 600 }
 ```
 
-En ese caso, el mensaje del cliente se envía al proveedor. En un portátil sin gráfica, Qwen3 1.7B tardó más de 20 segundos en empezar a responder, por eso viene desactivado.
+En ese caso, el mensaje del cliente se envía al proveedor.
+
+Viene desactivado porque sin tarjeta gráfica es lento. Medido en un Ryzen 3 2200U con llama.cpp, por comentario completo: Gemma 4 E2B, de 15 a 26 segundos; Qwen3 1.7B, de 16 a 30; Qwen3.5 2B, de 25 a 39.
 
 ## Estructura
 

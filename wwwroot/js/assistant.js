@@ -41,6 +41,7 @@
     add.setAttribute('aria-label', 'Agregar ' + product.name);
     row.append(add);
     card.append(photo(product), link, el('small', '', product.reason), row);
+    if (product.advice) card.append(el('p', 'advice', product.advice));
     return card;
   }
 

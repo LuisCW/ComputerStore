@@ -7,7 +7,7 @@ using static ComputerStore.Services.CatalogQueryService;
 namespace ComputerStore.Services.Assistant;
 
 public record AssistantProduct(
-    int Id, string Name, string Brand, decimal Price, string PriceText, string? Image, string Url, bool Available, string Reason);
+    int Id, string Name, string Brand, decimal Price, string PriceText, string? Image, string Url, bool Available, string Reason, string? Advice);
 
 public record AssistantLink(string Text, string Url);
 
@@ -682,7 +682,7 @@ public class AssistantEngine
         return m.Success ? int.Parse(m.Groups[1].Value) : 0;
     }
 
-    private static int Number(string text)
+    public static int Number(string text)
     {
         var m = Regex.Match(text, @"\d+");
         return m.Success ? int.Parse(m.Value) : 0;
@@ -715,7 +715,8 @@ public class AssistantEngine
             Reply = text,
             Products = products.Select(p => new AssistantProduct(
                 p.Id, p.Name, p.Brand, p.Price, Money(p.Price), string.IsNullOrEmpty(p.ImageUrl) ? null : p.ImageUrl,
-                $"/Product/{p.Id}", IsAvailable(p), Reason(p))).ToList(),
+                $"/Product/{p.Id}", IsAvailable(p), Reason(p),
+                state.IsBundle ? null : ProductAdvice.For(p, state.Use))).ToList(),
             Chips = chips.ToList(),
             CanExplain = products.Count > 1
         };
